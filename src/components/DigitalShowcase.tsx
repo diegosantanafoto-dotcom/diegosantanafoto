@@ -460,20 +460,20 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
     <section id="digital" className="pt-52 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#0F0F12]">
       
       {/* AMBIENT BACKGROUND GLOW */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,168,255,0.14),transparent_70%)] pointer-events-none"></div>
+      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,181,218,0.14),transparent_70%)] pointer-events-none"></div>
 
       <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-14 lg:px-16 space-y-20 relative z-10">
         
         {/* UNIFIED EDITORIAL HEADER */}
         <div className="border-b border-gray-200 pb-10 max-w-4xl space-y-4">
-          <div className="inline-flex items-center space-x-2.5 text-sm font-sans uppercase tracking-[0.2em] text-[#007BFF] font-extrabold">
+          <div className="inline-flex items-center space-x-2.5 text-sm font-sans uppercase tracking-[0.2em] text-[#00B5DA] font-extrabold">
             <Layers className="w-4 h-4" />
             <span>{t('digital.tag')}</span>
           </div>
           
           <h1 className="text-4xl sm:text-6xl font-extrabold text-[#0F0F12] font-outfit tracking-tight leading-tight">
             {isDe ? 'Integrierte Digitale Lösungen:' : 'Integrated Digital Services:'} <br />
-            <span className="font-editorial-italic font-normal text-4xl sm:text-6xl text-[#007BFF]">
+            <span className="font-editorial-italic font-normal text-4xl sm:text-6xl text-[#00B5DA]">
               {isDe ? 'KI, Marke, Web & Social Media' : 'AI, Brand, Web & Social Media'}
             </span>
           </h1>
@@ -491,7 +491,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
             return (
               <div
                 key={service.id}
-                className="bg-white border border-gray-200 shadow-sm rounded-none overflow-hidden transition-all duration-500 flex flex-col justify-between group hover:shadow-2xl hover:border-[#007BFF]"
+                className="bg-white border border-gray-200 shadow-sm rounded-none overflow-hidden transition-all duration-500 flex flex-col justify-between group hover:shadow-2xl hover:border-[#00B5DA]"
               >
                 <div>
                   {/* IMAGE HEADER */}
@@ -509,7 +509,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                       {service.num} • {service.tag}
                     </div>
 
-                    <div className="absolute bottom-4 right-4 bg-[#007BFF] text-white px-3 py-1.5 text-xs font-sans font-extrabold uppercase tracking-wider shadow-lg">
+                    <div className="absolute bottom-4 right-4 bg-[#00B5DA] text-white px-3 py-1.5 text-xs font-sans font-extrabold uppercase tracking-wider shadow-lg">
                       {service.badge}
                     </div>
                   </div>
@@ -519,10 +519,10 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                     
                     <div className="flex items-center space-x-3.5">
                       <div className="p-3 bg-[#FAFAFC] border border-gray-200 text-[#0F0F12] shrink-0">
-                        <IconComponent className="w-6 h-6 text-[#007BFF]" />
+                        <IconComponent className="w-6 h-6 text-[#00B5DA]" />
                       </div>
                       <div>
-                        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F0F12] font-outfit leading-snug group-hover:text-[#007BFF] transition-colors">
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F0F12] font-outfit leading-snug group-hover:text-[#00B5DA] transition-colors">
                           {service.title}
                         </h2>
                         <p className="text-xs font-sans text-gray-500 font-medium pt-0.5">
@@ -543,7 +543,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                       <div className="space-y-2.5 text-xs sm:text-sm font-sans">
                         {service.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start space-x-2.5 text-[#0F0F12]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#007BFF] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#00B5DA] shrink-0 mt-0.5" />
                             <span className="font-light text-xs sm:text-sm leading-snug">
                               {feat}
                             </span>
@@ -559,7 +559,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                 <div className="p-7 pt-0">
                   <button
                     onClick={() => openPacksModalWithTab(service.packType)}
-                    className="w-full py-4 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                    className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
                   >
                     <Zap className="w-4 h-4" />
                     <span>{t('digital.viewPack')}</span>
@@ -574,8 +574,8 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
         {/* FEATURED BANNER FOR PACK 360º VIP */}
         <div className="p-8 sm:p-14 bg-white border border-gray-200 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center md:text-left">
-            <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#007BFF] font-extrabold">
-              <Sparkles className="w-4 h-4 text-[#007BFF]" />
+            <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#00B5DA] font-extrabold">
+              <Sparkles className="w-4 h-4 text-[#00B5DA]" />
               <span>{PACK_360.name}</span>
             </div>
             
@@ -591,7 +591,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <button
               onClick={() => openPacksModalWithTab('360')}
-              className="px-8 py-4.5 bg-[#007BFF] hover:bg-[#0F0F12] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md whitespace-nowrap flex items-center justify-center space-x-2"
+              className="px-8 py-4.5 bg-[#00B5DA] hover:bg-[#0F0F12] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md whitespace-nowrap flex items-center justify-center space-x-2"
             >
               <Sparkles className="w-4 h-4" />
               <span>{isDe ? 'Details Pack 360º' : 'View Pack 360º Details'}</span>
@@ -599,7 +599,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
 
             <button
               onClick={() => onOpenBooking(isDe ? 'Buchung Pack 360º (CHF 5.000)' : 'Booking Pack 360º (CHF 5,000)')}
-              className="px-8 py-4.5 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2 whitespace-nowrap"
+              className="px-8 py-4.5 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2 whitespace-nowrap"
             >
               <span>{isDe ? 'Pack 360º anfragen' : 'Request Pack 360º'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -630,7 +630,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
 
             {/* MODAL HEADER */}
             <div className="border-b border-gray-100 pb-5 space-y-2">
-              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#007BFF] font-extrabold">
+              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#00B5DA] font-extrabold">
                 <Layers className="w-4 h-4" />
                 <span>{isDe ? 'Offizielle Tarife & Digitale Pakete (in CHF)' : 'Official Tariffs & Digital Packages (in CHF)'}</span>
               </div>
@@ -666,10 +666,10 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
             {/* TAB CONTENT 1: PACK 360º VIP */}
             {activeModalTab === '360' && (
               <div className="space-y-6 animate-in fade-in duration-200">
-                <div className="p-8 sm:p-10 bg-[#FAFAFC] border-2 border-[#007BFF] shadow-xl relative space-y-6">
+                <div className="p-8 sm:p-10 bg-[#FAFAFC] border-2 border-[#00B5DA] shadow-xl relative space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5">
                     <div>
-                      <span className="text-xs font-bold text-[#007BFF] uppercase tracking-widest block font-sans">
+                      <span className="text-xs font-bold text-[#00B5DA] uppercase tracking-widest block font-sans">
                         {PACK_360.categoryTag}
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-extrabold font-outfit text-[#0F0F12] pt-1">
@@ -696,7 +696,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                     {PACK_360.features.map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-center justify-between text-[#0F0F12] bg-white p-4 border border-gray-200">
                         <div className="flex items-center space-x-2.5">
-                          <Check className="w-4 h-4 text-[#007BFF] shrink-0" />
+                          <Check className="w-4 h-4 text-[#00B5DA] shrink-0" />
                           <span className="font-semibold text-sm">{feat.text}</span>
                         </div>
 
@@ -704,7 +704,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                           <button
                             type="button"
                             onClick={() => setPreviewVideoUrl('https://player.vimeo.com/video/1126177678?autoplay=1')}
-                            className="px-3 py-1 bg-[#007BFF] hover:bg-[#0F0F12] text-white text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer flex items-center space-x-1 shrink-0 ml-2"
+                            className="px-3 py-1 bg-[#00B5DA] hover:bg-[#0F0F12] text-white text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer flex items-center space-x-1 shrink-0 ml-2"
                           >
                             <span>{t('video.watch')}</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -726,7 +726,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         setIsPacksModalOpen(false);
                         onOpenBooking(isDe ? 'Buchung Pack 360º (CHF 5.000)' : 'Booking Pack 360º (CHF 5,000)');
                       }}
-                      className="w-full sm:w-auto px-10 py-4.5 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-xl inline-flex items-center justify-center space-x-2"
+                      className="w-full sm:w-auto px-10 py-4.5 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs sm:text-sm uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-xl inline-flex items-center justify-center space-x-2"
                     >
                       <span>{isDe ? 'Pack 360º anfragen (CHF 5.000)' : 'Request Pack 360º (CHF 5,000)'}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -744,11 +744,11 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                   <div
                     key={pack.id}
                     className={`border p-7 flex flex-col justify-between relative transition-all duration-300 ${
-                      pack.isPopular ? 'border-[#007BFF] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
+                      pack.isPopular ? 'border-[#00B5DA] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
                     }`}
                   >
                     {pack.badge && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#007BFF] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5DA] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
                         {pack.badge}
                       </div>
                     )}
@@ -779,7 +779,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         {pack.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start justify-between text-[#0F0F12] py-1 border-b border-gray-100 last:border-b-0">
                             <div className="flex items-start space-x-2">
-                              <Check className="w-4 h-4 text-[#007BFF] shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-[#00B5DA] shrink-0 mt-0.5" />
                               <span className="font-light leading-snug">{feat.text}</span>
                             </div>
                           </div>
@@ -793,7 +793,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                           setIsPacksModalOpen(false);
                           onOpenBooking(`${isDe ? 'Anfrage KI:' : 'AI Inquiry:'} ${pack.name} (CHF ${pack.priceCHF})`);
                         }}
-                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
                       >
                         <span>{isDe ? `${pack.name} anfragen` : `Request ${pack.name}`}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -811,11 +811,11 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                   <div
                     key={pack.id}
                     className={`border p-7 flex flex-col justify-between relative transition-all duration-300 ${
-                      pack.isPopular ? 'border-[#007BFF] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
+                      pack.isPopular ? 'border-[#00B5DA] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
                     }`}
                   >
                     {pack.badge && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#007BFF] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5DA] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
                         {pack.badge}
                       </div>
                     )}
@@ -846,7 +846,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         {pack.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start justify-between text-[#0F0F12] py-1 border-b border-gray-100 last:border-b-0">
                             <div className="flex items-start space-x-2">
-                              <Check className="w-4 h-4 text-[#007BFF] shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-[#00B5DA] shrink-0 mt-0.5" />
                               <span className="font-light leading-snug">{feat.text}</span>
                             </div>
 
@@ -854,7 +854,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                               <button
                                 type="button"
                                 onClick={() => setPreviewVideoUrl('https://player.vimeo.com/video/1126177678?autoplay=1')}
-                                className="px-2.5 py-0.5 bg-[#007BFF] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#0F0F12] transition-colors cursor-pointer flex items-center space-x-0.5 shrink-0 ml-2"
+                                className="px-2.5 py-0.5 bg-[#00B5DA] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#0F0F12] transition-colors cursor-pointer flex items-center space-x-0.5 shrink-0 ml-2"
                               >
                                 <span>{t('video.watch')}</span>
                                 <ArrowUpRight className="w-3 h-3" />
@@ -871,7 +871,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                           setIsPacksModalOpen(false);
                           onOpenBooking(`${isDe ? 'Anfrage Web:' : 'Web Inquiry:'} ${pack.name} (CHF ${pack.priceCHF})`);
                         }}
-                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
                       >
                         <span>{isDe ? `${pack.name} anfragen` : `Request ${pack.name}`}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -889,11 +889,11 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                   <div
                     key={pack.id}
                     className={`border p-8 sm:p-10 flex flex-col justify-between relative transition-all duration-300 ${
-                      pack.isPopular ? 'border-[#007BFF] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
+                      pack.isPopular ? 'border-[#00B5DA] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
                     }`}
                   >
                     {pack.badge && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#007BFF] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5DA] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
                         {pack.badge}
                       </div>
                     )}
@@ -923,7 +923,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         </span>
                         {pack.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start space-x-2.5 text-[#0F0F12]">
-                            <Check className="w-4 h-4 text-[#007BFF] shrink-0 mt-0.5" />
+                            <Check className="w-4 h-4 text-[#00B5DA] shrink-0 mt-0.5" />
                             <span className="font-light leading-relaxed">{feat.text}</span>
                           </div>
                         ))}
@@ -936,7 +936,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                           setIsPacksModalOpen(false);
                           onOpenBooking(`${isDe ? 'Anfrage Branding:' : 'Branding Inquiry:'} ${pack.name} (CHF ${pack.priceCHF})`);
                         }}
-                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
                       >
                         <span>{isDe ? `${pack.name} anfragen` : `Request ${pack.name}`}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -954,11 +954,11 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                   <div
                     key={pack.id}
                     className={`border p-7 flex flex-col justify-between relative transition-all duration-300 ${
-                      pack.isPopular ? 'border-[#007BFF] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
+                      pack.isPopular ? 'border-[#00B5DA] bg-[#FAFAFC] shadow-xl' : 'border-gray-200 bg-white'
                     }`}
                   >
                     {pack.badge && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#007BFF] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5DA] text-white px-3 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest shadow-md">
                         {pack.badge}
                       </div>
                     )}
@@ -990,7 +990,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         {pack.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start justify-between text-[#0F0F12] py-1 border-b border-gray-100 last:border-b-0">
                             <div className="flex items-start space-x-2">
-                              <Check className="w-4 h-4 text-[#007BFF] shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-[#00B5DA] shrink-0 mt-0.5" />
                               <span className="font-light leading-snug">{feat.text}</span>
                             </div>
 
@@ -998,7 +998,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                               <button
                                 type="button"
                                 onClick={() => setPreviewVideoUrl('https://player.vimeo.com/video/1126177678?autoplay=1')}
-                                className="px-2.5 py-0.5 bg-[#007BFF] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#0F0F12] transition-colors cursor-pointer flex items-center space-x-0.5 shrink-0 ml-2"
+                                className="px-2.5 py-0.5 bg-[#00B5DA] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#0F0F12] transition-colors cursor-pointer flex items-center space-x-0.5 shrink-0 ml-2"
                               >
                                 <span>{t('video.watch')}</span>
                                 <ArrowUpRight className="w-3 h-3" />
@@ -1015,7 +1015,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                           setIsPacksModalOpen(false);
                           onOpenBooking(`${isDe ? 'Anfrage Social Media:' : 'Social Media Inquiry:'} ${pack.name} (CHF ${pack.priceCHF})`);
                         }}
-                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#007BFF] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                        className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
                       >
                         <span>{isDe ? `${pack.name} anfragen` : `Request ${pack.name}`}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -1038,7 +1038,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
         >
           <button
             onClick={() => setPreviewVideoUrl(null)}
-            className="absolute top-6 right-6 z-50 p-2 text-white hover:text-[#38D6FF] transition-colors focus:outline-none cursor-pointer"
+            className="absolute top-6 right-6 z-50 p-2 text-white hover:text-[#33D1F0] transition-colors focus:outline-none cursor-pointer"
             aria-label={t('video.close')}
           >
             <X className="w-8 h-8" />

@@ -227,9 +227,9 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
           
           <button
             onClick={() => onOpenBooking(isDe ? 'Projekt reservieren' : 'Book Project')}
-            className="flex items-center space-x-2 font-bold text-[#0F0F12] hover:text-[#007BFF] transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center space-x-2 font-bold text-[#0F0F12] hover:text-[#00B5DA] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span className="w-2 h-2 rounded-full bg-[#00C2FF] shadow-[0_0_10px_#00C2FF] animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_10px_#00B5DA] animate-pulse"></span>
             <span>{isDe ? 'Projekt anfragen' : 'Book Project'}</span>
           </button>
 
@@ -237,7 +237,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
 
           <button
             onClick={() => onOpenBooking(isDe ? 'Express-Briefing' : 'Express Briefing')}
-            className="font-bold text-[#0F0F12] hover:text-[#007BFF] uppercase transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap"
+            className="font-bold text-[#0F0F12] hover:text-[#00B5DA] uppercase transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap"
           >
             <span>{isDe ? 'Express-Briefing' : 'Express Briefing'}</span>
           </button>

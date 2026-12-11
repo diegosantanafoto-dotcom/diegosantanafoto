@@ -96,16 +96,16 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
     <div className="relative space-y-16 sm:space-y-20">
       {/* APPLE LIQUID GLASS AMBIENT NEON-BLUE LIGHT ORBS */}
       <div className="pointer-events-none fixed inset-x-0 top-24 h-[520px] overflow-hidden -z-0 opacity-75">
-        <div className="absolute -top-12 left-[8%] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,194,255,0.20),transparent_68%)] blur-3xl"></div>
-        <div className="absolute top-12 right-[6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(0,123,255,0.18),transparent_68%)] blur-3xl"></div>
+        <div className="absolute -top-12 left-[8%] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,181,218,0.20),transparent_68%)] blur-3xl"></div>
+        <div className="absolute top-12 right-[6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(0,181,218,0.18),transparent_68%)] blur-3xl"></div>
       </div>
 
       {/* MODERN ASYMMETRIC LIQUID GLASS EDITORIAL HERO */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
-            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full apple-glass-panel text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#007BFF]">
-              <span className="w-2 h-2 rounded-full bg-[#00C2FF] shadow-[0_0_12px_#00C2FF] animate-pulse"></span>
+            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full apple-glass-panel text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
+              <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_12px_#00B5DA] animate-pulse"></span>
               <span>{isDe ? session.dateDe : session.dateEn}</span>
               <span className="text-gray-300">•</span>
               <span className="text-[#666670] font-semibold">{isDe ? session.locationDe : session.locationEn}</span>
@@ -113,7 +113,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F0F12] font-outfit tracking-tight leading-[1.06]">
               {isDe ? session.titleDe : session.titleEn}
-              <span className="block font-editorial-italic font-normal text-2xl sm:text-4xl lg:text-5xl mt-2 bg-gradient-to-r from-[#0066FF] via-[#0099FF] to-[#00C2FF] bg-clip-text text-transparent">
+              <span className="block font-editorial-italic font-normal text-2xl sm:text-4xl lg:text-5xl mt-2 bg-gradient-to-r from-[#0099B8] via-[#00B5DA] to-[#00B5DA] bg-clip-text text-transparent">
                 {isDe ? session.subtitleDe : session.subtitleEn}
               </span>
             </h1>
@@ -122,11 +122,11 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           {/* METADATA GLASS CHIPS */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <span className="px-4 py-2 rounded-full apple-glass-panel text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
-              <Camera className="w-3.5 h-3.5 text-[#007BFF]" />
+              <Camera className="w-3.5 h-3.5 text-[#00B5DA]" />
               <span>{session.galleryImages.length} {isDe ? 'Aufnahmen in HD' : 'HD Frames'}</span>
             </span>
             <span className="px-4 py-2 rounded-full apple-glass-panel text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#00A8FF]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#00B5DA]" />
               <span>{isDe ? '7 Fahrzeug- & Model-Sets' : '7 Vehicle & Model Sets'}</span>
             </span>
           </div>
@@ -140,8 +140,8 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
             ))}
           </div>
 
-          <div className="pt-2 flex items-center justify-between border-t border-[#0084FF]/10">
-            <span className="text-[11px] font-sans uppercase tracking-widest font-bold text-[#007BFF]">
+          <div className="pt-2 flex items-center justify-between border-t border-[#00B5DA]/10">
+            <span className="text-[11px] font-sans uppercase tracking-widest font-bold text-[#00B5DA]">
               {isDe ? 'Kampagnen-Journal' : 'Campaign Journal'}
             </span>
             <button
@@ -152,7 +152,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
                     : `Campaign Inquiry (${session.titleEn})`
                 )
               }
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#00AEFF] text-white text-[11px] font-bold uppercase tracking-widest neon-blue-glow hover:brightness-110 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white text-[11px] font-bold uppercase tracking-widest neon-blue-glow hover:brightness-110 transition-all cursor-pointer"
             >
               {isDe ? 'Produktion buchen' : 'Book Production'}
             </button>
@@ -162,7 +162,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
 
       {/* WIDESCREEN APPLE LIQUID GLASS HORIZONTAL SLIDESHOW (2800PX RETINA FRAMES) */}
       <div className="relative z-10 space-y-5">
-        <div className="relative w-full aspect-[3/2] max-h-[80vh] rounded-3xl bg-[#090D16] overflow-hidden neon-blue-glow border border-[#00C2FF]/25 group">
+        <div className="relative w-full aspect-[3/2] max-h-[80vh] rounded-3xl bg-[#090D16] overflow-hidden neon-blue-glow border border-[#00B5DA]/25 group">
           <img
             src={currentSlide.imageUrl}
             alt={isDe ? currentSlide.captionDe : currentSlide.captionEn}
@@ -176,7 +176,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           {/* TOP FLOATING LIQUID GLASS HUD */}
           <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 flex items-center justify-between pointer-events-none">
             <div className="apple-glass-hud rounded-full px-4 py-2 text-white flex items-center space-x-3 pointer-events-auto">
-              <span className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_10px_#00D4FF]"></span>
+              <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_10px_#00B5DA]"></span>
               <span className="text-[11px] font-sans font-extrabold uppercase tracking-widest">
                 {String(slideIndex + 1).padStart(2, '0')} / {String(session.slides.length).padStart(2, '0')}
               </span>
@@ -189,7 +189,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
             <div className="flex items-center space-x-2 pointer-events-auto">
               <button
                 onClick={() => setIsAutoPlaying((prev) => !prev)}
-                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#007BFF]/80 transition-all cursor-pointer"
+                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA]/80 transition-all cursor-pointer"
                 aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
                 title={isAutoPlaying ? 'Pause' : 'Play'}
               >
@@ -197,7 +197,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               </button>
               <button
                 onClick={() => openSlideInLightbox(currentSlide.imageUrl)}
-                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#007BFF]/80 transition-all cursor-pointer"
+                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA]/80 transition-all cursor-pointer"
                 aria-label="Open full view"
                 title={isDe ? 'Vollbild öffnen' : 'Open full screen'}
               >
@@ -210,7 +210,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           <button
             onClick={handlePrevSlide}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#0084FF] hover:scale-105 transition-all cursor-pointer"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -218,7 +218,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           <button
             onClick={handleNextSlide}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#0084FF] hover:scale-105 transition-all cursor-pointer"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -242,7 +242,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
                   aria-label={`Slide ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === slideIndex
-                      ? 'w-7 bg-[#00D4FF] shadow-[0_0_10px_#00D4FF]'
+                      ? 'w-7 bg-[#00B5DA] shadow-[0_0_10px_#00B5DA]'
                       : 'w-2 bg-white/40 hover:bg-white/75'
                   }`}
                 />
@@ -262,7 +262,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               }}
               className={`aspect-[3/2] rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer ${
                 idx === slideIndex
-                  ? 'ring-2 ring-[#00A8FF] shadow-[0_0_20px_rgba(0,168,255,0.45)] opacity-100 scale-[1.03]'
+                  ? 'ring-2 ring-[#00B5DA] shadow-[0_0_20px_rgba(0,181,218,0.45)] opacity-100 scale-[1.03]'
                   : 'opacity-55 hover:opacity-100 ring-1 ring-gray-200'
               }`}
               aria-label={`Slide ${idx + 1}`}
@@ -281,7 +281,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
       <div className="relative z-10 space-y-8 pt-8 border-t border-gray-100">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-1">
-            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#007BFF]">
+            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
               {isDe ? 'Komplette Serie in HD' : 'Full High-Res Gallery'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F0F12] font-outfit tracking-tight">
@@ -297,7 +297,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               onClick={() => setGalleryFilter('all')}
               className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 galleryFilter === 'all'
-                  ? 'bg-gradient-to-r from-[#0066FF] to-[#00AEFF] text-white shadow-[0_4px_16px_rgba(0,123,255,0.35)]'
+                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
                   : 'text-[#666670] hover:text-[#0F0F12]'
               }`}
             >
@@ -307,7 +307,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               onClick={() => setGalleryFilter('horizontal')}
               className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 galleryFilter === 'horizontal'
-                  ? 'bg-gradient-to-r from-[#0066FF] to-[#00AEFF] text-white shadow-[0_4px_16px_rgba(0,123,255,0.35)]'
+                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
                   : 'text-[#666670] hover:text-[#0F0F12]'
               }`}
             >
@@ -317,7 +317,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               onClick={() => setGalleryFilter('vertical')}
               className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 galleryFilter === 'vertical'
-                  ? 'bg-gradient-to-r from-[#0066FF] to-[#00AEFF] text-white shadow-[0_4px_16px_rgba(0,123,255,0.35)]'
+                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
                   : 'text-[#666670] hover:text-[#0F0F12]'
               }`}
             >

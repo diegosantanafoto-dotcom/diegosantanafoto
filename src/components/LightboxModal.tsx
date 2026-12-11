@@ -87,7 +87,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               e.stopPropagation();
               onClose();
             }}
-            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#007BFF] transition-colors cursor-pointer focus:outline-none"
+            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#00B5DA] transition-colors cursor-pointer focus:outline-none"
             aria-label="Close"
           >
             <X className="w-7 h-7 stroke-[1.5]" />

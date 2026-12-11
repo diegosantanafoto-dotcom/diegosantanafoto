@@ -4,8 +4,8 @@
   :root {
     --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
-    --color-accent: #007BFF;
-    --color-neon-blue: #00C2FF;
+    --color-accent: #00B5DA;
+    --color-neon-blue: #00B5DA;
   }
 
   body {
@@ -24,15 +24,15 @@
   }
 
   .text-accent {
-    color: #007BFF;
+    color: #00B5DA;
   }
 
   .bg-accent {
-    background-color: #007BFF;
+    background-color: #00B5DA;
   }
 
   .border-accent {
-    border-color: #007BFF;
+    border-color: #00B5DA;
   }
 }
 
@@ -54,7 +54,7 @@ img {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #007BFF;
+  background: #00B5DA;
 }
 
 /* Apple Liquid Glass Header Light */
@@ -62,8 +62,8 @@ img {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(0, 153, 255, 0.14);
-  box-shadow: 0 8px 32px rgba(0, 132, 255, 0.06);
+  border-bottom: 1px solid rgba(0,181,218, 0.14);
+  box-shadow: 0 8px 32px rgba(0,181,218, 0.06);
 }
 
 /* Apple Liquid Glass Panel */
@@ -73,7 +73,7 @@ img {
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 20px 60px rgba(0, 118, 255, 0.10),
+    0 20px 60px rgba(0,181,218, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -84,12 +84,12 @@ img {
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 8px 32px rgba(0, 168, 255, 0.18),
+    0 8px 32px rgba(0,181,218, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .neon-blue-glow {
-  box-shadow: 0 0 28px rgba(0, 168, 255, 0.32), 0 10px 30px rgba(0, 118, 255, 0.22);
+  box-shadow: 0 0 28px rgba(0,181,218, 0.32), 0 10px 30px rgba(0,181,218, 0.22);
 }
 
 .photo-card-hover {
@@ -98,5 +98,5 @@ img {
 
 .photo-card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(0, 123, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(0,181,218, 0.14);
 }

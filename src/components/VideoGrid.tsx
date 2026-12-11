@@ -90,7 +90,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
     <section id="videos" className="pt-56 pb-20 bg-white w-full border-0 cursor-default">
       
       {/* BACKGROUND LENS FLARE */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,168,255,0.12),transparent_70%)] pointer-events-none"></div>
+      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,181,218,0.12),transparent_70%)] pointer-events-none"></div>
 
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-16 relative z-10">
         
@@ -108,30 +108,34 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
                     className="group cursor-default space-y-3 border-0"
                   >
                     
-                    {/* SHARP 0PX CORNER FRAMELESS VIDEO THUMBNAIL WITH TOP-RIGHT CATEGORY GLASS BADGE */}
-                    <div className="aspect-[16/9] w-full relative overflow-hidden bg-black rounded-none shadow-sm group-hover:shadow-2xl group-hover:-translate-y-1 transition-all duration-500 border-0">
+                    {/* MODERN APPLE LIQUID GLASS VIDEO CARD WITH ROUNDED GLASS PLAY ICON */}
+                    <div className="aspect-[16/9] w-full relative overflow-hidden bg-[#090D16] rounded-2xl shadow-sm group-hover:shadow-[0_20px_50px_rgba(0,181,218,0.22)] group-hover:-translate-y-1 transition-all duration-500 border border-gray-100 cursor-pointer">
                       <img
                         src={video.thumbnailUrl}
                         alt={video.title}
-                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 rounded-none border-0 cursor-default"
+                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       
-                      {/* PLAY BUTTON OVERLAY */}
-                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                        <div className="w-14 h-14 rounded-none bg-white/90 group-hover:bg-[#007BFF] text-[#0F0F12] group-hover:text-white flex items-center justify-center transition-all group-hover:scale-110 shadow-xl border-0">
-                          <Play className="w-6 h-6 fill-current ml-1" />
+                      {/* SPECULAR RIM & SUBTLE VIGNETTE */}
+                      <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20 bg-gradient-to-t from-black/35 via-transparent to-black/10"></div>
+
+                      {/* MODERN FLOATING APPLE LIQUID GLASS PLAY BUTTON */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="relative w-16 h-16 rounded-full apple-glass-hud bg-white/20 border border-white/50 text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-[#00B5DA]/90 group-hover:border-white/80 group-hover:shadow-[0_0_32px_rgba(0,181,218,0.65)]">
+                          <span className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/40"></span>
+                          <Play className="w-6 h-6 fill-current ml-0.5 drop-shadow" strokeWidth={1.75} />
                         </div>
                       </div>
 
-                      {/* CATEGORY GLASS BADGE IN TOP RIGHT CORNER INSIDE THUMBNAIL */}
-                      <div className="absolute top-3 right-3 z-10 bg-black/80 backdrop-blur-md px-3 py-1 rounded-none text-[11px] font-sans text-white uppercase tracking-widest font-extrabold border border-white/20 shadow-md select-none">
+                      {/* CATEGORY GLASS PILL IN TOP RIGHT CORNER */}
+                      <div className="absolute top-3.5 right-3.5 z-10 apple-glass-hud px-3.5 py-1 rounded-full text-[10px] font-sans text-white uppercase tracking-widest font-extrabold select-none">
                         <span>{getCategoryBadge(video.category)}</span>
                       </div>
                     </div>
 
                     {/* CLEAN MINIMAL DESCRIPTION TEXT BELOW */}
                     <div className="space-y-1.5 pt-1 border-0">
-                      <h3 className="text-xl font-bold text-[#0F0F12] group-hover:text-[#007BFF] transition-colors font-outfit leading-snug cursor-default">
+                      <h3 className="text-xl font-bold text-[#0F0F12] group-hover:text-[#00B5DA] transition-colors font-outfit leading-snug cursor-pointer">
                         {video.title}
                       </h3>
 
@@ -159,7 +163,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
           {/* TOP RIGHT CLOSE BUTTON */}
           <button
             onClick={() => setSelectedVideo(null)}
-            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#007BFF] transition-colors cursor-pointer focus:outline-none"
+            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#00B5DA] transition-colors cursor-pointer focus:outline-none"
             aria-label={t('video.close')}
           >
             <X className="w-7 h-7 stroke-[1.5]" />
