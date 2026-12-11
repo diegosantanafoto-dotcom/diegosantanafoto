@@ -1,6 +1,6 @@
 # Diego Santana Foto — Visual Direction, Editorial Photography & Film Production
 
-> Studio led by Diego Santana & Jessi in St. Gallen, Switzerland (`diegosantanafoto.com`). Editorial photography, commercial cinema, brand design, web development, and AI workflow implementation for discerning couples and international brands.
+> Studio led by Diego Sánchez Santana in St. Gallen, Switzerland (`diegosantanafoto.com`). Editorial photography, commercial cinema, brand design, web development, and AI workflow implementation for discerning couples and international brands.
 
 ## Services & Portfolio
 
@@ -9,13 +9,13 @@
 - **Studio Journal (`/projects`)**: Lighting craft, chiaroscuro product photography, medium format color depth, and tethered Capture One studio workflows.
 - **Digital & AI (`/digital`)**: Custom AI virtual assistants, automated appointment booking, brand identity systems, high-speed web platforms, and full 360-degree production packages (CHF pricing).
 
-## About Diego & Jessi (`/about`)
+## About Diego Sánchez Santana (`/about`)
 
-We are Diego Santana & Jessi, partners in life and the creative duo behind **Diego Santana Foto**. From our base in **St. Gallen, Switzerland**, we work across Switzerland, Europe, and worldwide for clients seeking timeless visual storytelling, architectural precision, and distinctive brand identity.
+**Diego Sánchez Santana** is the photographer, filmmaker, and creative director behind **Diego Santana Foto**. From the studio base in **St. Gallen, Switzerland**, he works across Switzerland, Europe, and worldwide for clients seeking timeless visual storytelling, architectural precision, and distinctive brand identity.
 
 ## Direct Contact (`/contact`)
 
-- **Email**: [hallomatices@gmail.com](mailto:hallomatices@gmail.com)
+- **Email**: [diegosantanaphoto@gmail.com](mailto:diegosantanaphoto@gmail.com)
 - **Phone / WhatsApp**: [+41 76 215 52 03](tel:+41762155203)
 - **Location**: St. Gallen, Switzerland
 - **Facebook**: [facebook.com/matices.ch](https://www.facebook.com/matices.ch)

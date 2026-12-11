@@ -66,14 +66,14 @@ export const Header: React.FC<HeaderProps> = ({
     }`}>
       <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-16 flex items-center justify-between">
         
-        {/* LEFT: BRAND LOGO IN LOWERCASE (diego santana - ACTS AS HOME BUTTON) */}
+        {/* LEFT: BRAND WORDMARK (Diego Santana - ACTS AS HOME BUTTON) */}
         <button
           onClick={() => onSelectTab('HOME')}
           className="group flex items-center space-x-2 focus:outline-none text-left cursor-pointer"
           title={t('header.homeTitle')}
         >
-          <span className="font-outfit text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111] lowercase group-hover:opacity-75 transition-opacity">
-            diego santana
+          <span className="font-outfit text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111] group-hover:opacity-75 transition-opacity">
+            Diego Santana
           </span>
         </button>
 

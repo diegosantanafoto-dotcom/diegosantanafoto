@@ -15,7 +15,7 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'nav.videos': { DE: 'VIDEOS', EN: 'VIDEOS' },
   'nav.merch': { DE: 'DRUCK & STICKEREI', EN: 'PRINT & EMBROIDERY' },
   'nav.digital': { DE: 'DIGITAL & KI', EN: 'DIGITAL & AI' },
-  'nav.info': { DE: 'ÜBER UNS', EN: 'ABOUT US' },
+  'nav.info': { DE: 'ÜBER MICH', EN: 'ABOUT' },
 
   // Submenu & Filter Categories
   'sub.todos': { DE: 'ALLE PROJEKTE', EN: 'ALL PROJECTS' },
@@ -49,14 +49,14 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'contact.rights': { DE: 'Alle Rechte vorbehalten.', EN: 'All rights reserved.' },
 
   // About Section
-  'about.tag': { DE: 'Über uns', EN: 'About Us' },
+  'about.tag': { DE: 'Über mich', EN: 'About Me' },
   'about.role': { DE: 'Regie & Fotografie', EN: 'Direction & Photography' },
-  'about.headlinePart1': { DE: 'Diego & Jessi', EN: 'Diego & Jessi' },
-  'about.headlinePart2': { DE: 'Zwei Blicke, eine visuelle Vision', EN: 'Two gazes, one single visual vision' },
+  'about.headlinePart1': { DE: 'Diego Sánchez Santana', EN: 'Diego Sánchez Santana' },
+  'about.headlinePart2': { DE: 'Eine klare visuelle Vision', EN: 'One cohesive visual vision' },
   'about.operationsBase': { DE: 'Standort', EN: 'Location' },
   'about.bio1': {
-    DE: 'Wir sind Diego Santana und Jessi, visuelle Gestalter mit Sitz in St. Gallen, Schweiz. Wir verbinden filmische Ästhetik, redaktionelle Fotografie und emotionale Bildregie für anspruchsvolle Marken und Paare.',
-    EN: 'We are Diego Santana and Jessi, visual creators based in St. Gallen, Switzerland. We merge cinematic aesthetics, editorial photography, and emotive direction for discerning brands and couples.'
+    DE: 'Ich bin Diego Sánchez Santana, visueller Gestalter mit Sitz in St. Gallen, Schweiz. Ich verbinde filmische Ästhetik, redaktionelle Fotografie und emotionale Bildregie für anspruchsvolle Marken und Paare.',
+    EN: 'I am Diego Sánchez Santana, a visual creator based in St. Gallen, Switzerland. I merge cinematic aesthetics, editorial photography, and emotive direction for discerning brands and couples.'
   },
   'about.bio2': {
     DE: 'Von Autorenhochzeiten und Markenkampagnen bis hin zu Werbespots und redaktionellen Porträts widmen wir jedem Frame höchste Aufmerksamkeit, natürliches Licht und zeitlose Poesie.',

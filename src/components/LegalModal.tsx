@@ -111,9 +111,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                       Gemäß den Bestimmungen des Schweizerischen Obligationenrechts (OR) und den geltenden Vorschriften für den elektronischen Geschäftsverkehr werden folgende Angaben zum Betreiber dieser Website gemacht:
                     </p>
                     <div className="mt-3 p-4 bg-gray-50 border border-gray-100 space-y-1 font-mono text-xs text-[#0F0F12]">
-                      <p><strong>Inhaber der Domain & Marke:</strong> diegosantanafoto.com (Diego Santana Visual Studio)</p>
+                      <p><strong>Inhaber der Domain & Marke:</strong> Diego Sánchez Santana (diegosantanafoto.com / Diego Santana Visual Studio)</p>
                       <p><strong>Standort / Sitz:</strong> St. Gallen, Schweiz / Weltweite Einsätze</p>
-                      <p><strong>Kontakt-E-Mail:</strong> hallomatices@gmail.com</p>
+                      <p><strong>Kontakt-E-Mail:</strong> diegosantanaphoto@gmail.com</p>
                       <p><strong>Telefon / WhatsApp:</strong> +41 76 215 52 03</p>
                       <p><strong>Tätigkeitsfeld:</strong> Kommerzielle Fotografie, audiovisuelle Filmproduktion, Art Direction und digitale Lösungen.</p>
                     </div>
@@ -147,9 +147,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                       In compliance with the Swiss Code of Obligations (OR) and international e-commerce guidelines, the following identifying details of the website owner are provided:
                     </p>
                     <div className="mt-3 p-4 bg-gray-50 border border-gray-100 space-y-1 font-mono text-xs text-[#0F0F12]">
-                      <p><strong>Domain & Brand Holder:</strong> diegosantanafoto.com (Diego Santana Visual Studio)</p>
+                      <p><strong>Domain & Brand Holder:</strong> Diego Sánchez Santana (diegosantanafoto.com / Diego Santana Visual Studio)</p>
                       <p><strong>Registered Base:</strong> St. Gallen, Switzerland / Worldwide Coverage</p>
-                      <p><strong>Contact Email:</strong> hallomatices@gmail.com</p>
+                      <p><strong>Contact Email:</strong> diegosantanaphoto@gmail.com</p>
                       <p><strong>Phone / WhatsApp:</strong> +41 76 215 52 03</p>
                       <p><strong>Activity:</strong> Commercial photography, cinema audiovisual production, art direction, and digital solutions.</p>
                     </div>
@@ -214,7 +214,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                       3. Ihre Rechte (Auskunft, Berichtigung & Löschung)
                     </h3>
                     <p>
-                      Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Kontaktieren Sie uns hierzu unter <strong>hallomatices@gmail.com</strong>.
+                      Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Kontaktieren Sie uns hierzu unter <strong>diegosantanaphoto@gmail.com</strong>.
                     </p>
                   </div>
                 </>
@@ -243,7 +243,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                       3. Your Rights (Access, Correction & Deletion)
                     </h3>
                     <p>
-                      You have the right to request free information at any time about your stored personal data, its origin, recipient, and the purpose of data processing, as well as the right to correction or deletion of such data. Contact us at <strong>hallomatices@gmail.com</strong>.
+                      You have the right to request free information at any time about your stored personal data, its origin, recipient, and the purpose of data processing, as well as the right to correction or deletion of such data. Contact us at <strong>diegosantanaphoto@gmail.com</strong>.
                     </p>
                   </div>
                 </>

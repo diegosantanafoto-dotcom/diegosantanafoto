@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, Film, Heart, ArrowRight } from 'lucide-react';
+import { Camera, Film, MapPin, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AboutGearProps {
@@ -15,16 +15,16 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
     <section id="about" className="pt-56 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 cursor-default">
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-24">
         
-        {/* HERO SECTION: DIEGO & JESSI */}
+        {/* HERO SECTION: DIEGO SÁNCHEZ SANTANA */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* EDITORIAL SINGLE PORTRAIT OF DIEGO & JESSI */}
+          {/* EDITORIAL SINGLE PORTRAIT OF DIEGO SÁNCHEZ SANTANA */}
           <div className="lg:col-span-5 relative group">
             
             <div className="aspect-[4/5] w-full overflow-hidden rounded-none shadow-xl bg-gray-200 relative border-0">
               <img
-                src="/images/team/diego-y-jessi.jpg"
-                alt="Diego & Jessi — Diego Santana Foto"
+                src="/images/team/diego-santana.jpg"
+                alt="Diego Sánchez Santana — Diego Santana Foto"
                 className="w-full h-full object-cover object-top rounded-none hover:scale-105 transition-all duration-700 select-none cursor-default"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
@@ -32,14 +32,14 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                   {t('about.role')}
                 </span>
                 <h4 className="text-xl font-bold font-outfit text-white">
-                  Diego & Jessi
+                  Diego Sánchez Santana
                 </h4>
               </div>
             </div>
 
             {/* DECORATIVE BADGE */}
             <div className="absolute -bottom-5 -right-5 bg-white p-3.5 shadow-xl border border-gray-100 hidden sm:flex items-center space-x-3 rounded-none z-10">
-              <Heart className="w-4 h-4 text-[#A594F9] fill-current" />
+              <MapPin className="w-4 h-4 text-[#A594F9]" />
               <div className="text-left font-sans">
                 <span className="text-[9px] uppercase font-bold text-gray-400 block tracking-widest">
                   {t('about.operationsBase')}
@@ -51,7 +51,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
             </div>
           </div>
 
-          {/* EDITORIAL STORYTELLING & BIO OF DIEGO & JESSI */}
+          {/* EDITORIAL STORYTELLING & BIO OF DIEGO SÁNCHEZ SANTANA */}
           <div className="lg:col-span-7 space-y-6">
             
             <div className="space-y-3">
@@ -70,11 +70,11 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
             <p className="text-sm sm:text-base font-sans text-[#666670] leading-relaxed font-light">
               {isDe ? (
                 <>
-                  Wir sind <strong>Diego &amp; Jessi</strong>, Lebenspartner und das kreative Team hinter <strong>Diego Santana Foto</strong>. Wir haben dieses Studio mit der festen Überzeugung gegründet, dass Fotografie und Film nicht nur technisch einwandfreie Bilder sein dürfen, sondern zeitlose Erinnerungen mit Seele, Tiefe und unverwechselbarem Charakter schaffen müssen.
+                  Ich bin <strong>Diego Sánchez Santana</strong>, Fotograf, Filmemacher und Creative Director hinter <strong>Diego Santana Foto</strong>. Ich habe dieses Studio mit der festen Überzeugung gegründet, dass Fotografie und Film nicht nur technisch einwandfreie Bilder sein dürfen, sondern zeitlose Erinnerungen mit Seele, Tiefe und unverwechselbarem Charakter schaffen müssen.
                 </>
               ) : (
                 <>
-                  We are <strong>Diego &amp; Jessi</strong>, partners in life and the creative duo behind <strong>Diego Santana Foto</strong>. We founded this studio on the belief that photography and film should not merely capture scenes, but craft timeless memories infused with soul, depth, and unmistakable visual character.
+                  I am <strong>Diego Sánchez Santana</strong>, the photographer, filmmaker, and creative director behind <strong>Diego Santana Foto</strong>. I founded this studio on the belief that photography and cinema should not merely capture scenes, but craft timeless visual stories infused with soul, depth, and unmistakable character.
                 </>
               )}
             </p>
@@ -84,13 +84,13 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
                   <Camera className="w-4 h-4 text-[#A594F9]" />
                   <span>
-                    {isDe ? 'Diego — Technische Regie & Kamera' : 'Diego — Technical Direction & Cinema'}
+                    {isDe ? 'Fotografie & Kamera-Regie' : 'Photography & Camera Direction'}
                   </span>
                 </div>
                 <p className="text-xs font-sans text-gray-500 font-light leading-relaxed">
                   {isDe
-                    ? 'Leidenschaft für natürliches Licht, optische Physik und filmische Bildsprache. Führt Kamera, Beleuchtungskonzept und Color Grading.'
-                    : 'Passionate about natural light, optical physics, and cinematic storytelling. Leads camera direction, lighting design, and color grading.'}
+                    ? 'Leidenschaft für natürliches Licht, optische Präzision und redaktionelle Bildsprache — von Porträts und Mode bis hin zu Hochzeiten und Marken.'
+                    : 'Dedicated to natural light, optical precision, and editorial storytelling — spanning portraits, fashion, weddings, and commercial brands.'}
                 </p>
               </div>
 
@@ -98,30 +98,30 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
                   <Film className="w-4 h-4 text-[#A594F9]" />
                   <span>
-                    {isDe ? 'Jessi — Art Direction & Emotion' : 'Jessi — Art Direction & Emotion'}
+                    {isDe ? 'Filmproduktion & Visuelle Vision' : 'Cinema & Art Direction'}
                   </span>
                 </div>
                 <p className="text-xs font-sans text-gray-500 font-light leading-relaxed">
                   {isDe
-                    ? 'Art Direktorin mit feinem Gespür für Styling, visuelle Komposition und authentische emotionale Momente bei Hochzeiten und Markenkampagnen.'
-                    : 'Art director with an eye for styling, aesthetic composition, and genuine human connection across weddings and commercial campaigns.'}
+                    ? 'Kommerzielle 4K/6K-Filmproduktion, Color Grading, Konzeption und maßgeschneiderte digitale Lösungen aus einer Hand.'
+                    : 'Commercial 4K/6K cinema production, color grading, creative direction, and tailored digital solutions from a single cohesive vision.'}
                 </p>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm font-sans text-[#666670] leading-relaxed font-light">
               {isDe
-                ? 'Von unserem Studio in St. Gallen, Schweiz aus arbeiten wir weltweit für anspruchsvolle Paare und internationale Marken, die eine markante visuelle Handschrift suchen.'
-                : 'Based in St. Gallen, Switzerland, we produce work worldwide for couples and international brands seeking an authentic, signature visual identity.'}
+                ? 'Von meinem Studio in St. Gallen, Schweiz aus arbeite ich weltweit für anspruchsvolle Paare und internationale Marken, die eine markante visuelle Handschrift suchen.'
+                : 'Based in St. Gallen, Switzerland, I produce work worldwide for discerning couples and international brands seeking an authentic, signature visual identity.'}
             </p>
 
             {onOpenBooking && (
               <div className="pt-4">
                 <button
-                  onClick={() => onOpenBooking(isDe ? 'Beratungsgespräch mit Diego & Jessi' : 'Consultation with Diego & Jessi')}
+                  onClick={() => onOpenBooking(isDe ? 'Beratungsgespräch mit Diego Santana' : 'Consultation with Diego Santana')}
                   className="px-8 py-4 bg-[#0F0F12] hover:bg-[#A594F9] text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer flex items-center space-x-3 rounded-none shadow-xl"
                 >
-                  <span>{isDe ? 'Mit Diego & Jessi sprechen' : 'Connect with Diego & Jessi'}</span>
+                  <span>{isDe ? 'Mit Diego Santana sprechen' : 'Connect with Diego Santana'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

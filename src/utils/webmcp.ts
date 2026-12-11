@@ -31,10 +31,10 @@ export function registerStudioWebMcpTools(): void {
       },
       execute: async () => ({
         name: 'Diego Santana Foto',
-        founders: ['Diego Santana', 'Jessi'],
+        founder: 'Diego Sánchez Santana',
         location: 'St. Gallen, Switzerland',
         languages: ['de', 'en'],
-        email: 'hallomatices@gmail.com',
+        email: 'diegosantanaphoto@gmail.com',
         phone: '+41 76 215 52 03',
         website: 'https://diegosantanafoto.com',
         services: ['Editorial Photography', 'Cinema & Commercial Video', 'Digital, Branding & AI Solutions'],
