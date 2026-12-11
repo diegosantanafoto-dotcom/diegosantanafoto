@@ -23,6 +23,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
   const getCategoryBadge = (cat: string) => {
     const c = cat.toUpperCase();
     if (c === 'MODA') return isDe ? 'MODE' : 'FASHION';
+    if (c === 'BODA') return isDe ? 'HOCHZEIT' : 'WEDDING';
     if (c === 'MUSICAL') return isDe ? 'MUSIK' : 'MUSIC';
     if (c === 'MARCA') return isDe ? 'MARKE' : 'BRAND';
     if (c === 'PUBLICIDAD') return isDe ? 'WERBUNG' : 'COMMERCIAL';
@@ -55,6 +56,18 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
       'v2-3': {
         DE: 'Filmische Dokumentation und unvergessliche Momente.',
         EN: 'Cinematic event documentary and memorable highlights.'
+      },
+      'v3-1': {
+        DE: 'Hochzeitsteaser und filmische Begleitung von Iris & Dario in Málaga.',
+        EN: 'Wedding teaser and cinematic coverage for Iris & Dario in Málaga.'
+      },
+      'v3-2': {
+        DE: 'Werbespot für das Einkaufszentrum Único Outlet mit Carolina Cruz — Kamera, Licht und Bildregie.',
+        EN: 'Commercial spot for Único Outlet Shopping Center with Carolina Cruz — cinematography, lighting, and camera direction.'
+      },
+      'v3-3': {
+        DE: 'Offizielles Musikvideo für Elite Music — filmische Regie, Lichtsetzung und Color Grading.',
+        EN: 'Official music video for Elite Music — cinematic direction, lighting design, and color grading.'
       }
     };
 
