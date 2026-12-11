@@ -21,6 +21,7 @@
 - Email: mailto:diegosantanaphoto@gmail.com
 - Phone / WhatsApp: tel:+41762155203
 - Location: St. Gallen, Switzerland
+- Instagram: https://www.instagram.com/diegosantanagtr
 - Facebook: https://www.facebook.com/matices.ch
 - Markdown Alternate: https://diegosantanafoto.com/index.md
 - MCP Server Card: https://diegosantanafoto.com/.well-known/mcp/server-card.json
