@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -16,6 +16,24 @@ export const Header: React.FC<HeaderProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isPortfolioHovered, setIsPortfolioHovered] = useState(false);
+  const portfolioCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openPortfolioMenu = () => {
+    if (portfolioCloseTimer.current) {
+      clearTimeout(portfolioCloseTimer.current);
+      portfolioCloseTimer.current = null;
+    }
+    setIsPortfolioHovered(true);
+  };
+
+  const closePortfolioMenuDelayed = () => {
+    if (portfolioCloseTimer.current) {
+      clearTimeout(portfolioCloseTimer.current);
+    }
+    portfolioCloseTimer.current = setTimeout(() => {
+      setIsPortfolioHovered(false);
+    }, 180);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,6 +42,13 @@ export const Header: React.FC<HeaderProps> = ({
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   const { lang, setLang, t } = useLanguage();
 
@@ -61,8 +86,13 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
+    <>
     <header className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-      isScrolled ? 'glass-header-clean py-5 shadow-sm' : 'bg-white py-8 border-b border-gray-100'
+      isMobileMenuOpen
+        ? 'bg-white py-5 border-b border-gray-100'
+        : isScrolled
+          ? 'glass-header-clean py-5 shadow-sm'
+          : 'bg-white py-8 border-b border-gray-100'
     }`}>
       <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-16 flex items-center justify-between">
         
@@ -87,14 +117,15 @@ export const Header: React.FC<HeaderProps> = ({
               return (
                 <div
                   key={item}
-                  className="relative group py-1"
-                  onMouseEnter={() => setIsPortfolioHovered(true)}
-                  onMouseLeave={() => setIsPortfolioHovered(false)}
+                  className="relative group py-2"
+                  onMouseEnter={openPortfolioMenu}
+                  onMouseLeave={closePortfolioMenuDelayed}
                 >
                   <button
                     onClick={() => {
                       onSelectTab('PORTFOLIO');
                       if (onSelectCategory) onSelectCategory('todos');
+                      setIsPortfolioHovered(false);
                     }}
                     className={`flex items-center space-x-1 transition-colors duration-200 cursor-pointer uppercase ${
                       isActive 
@@ -103,21 +134,27 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     <span>{displayLabel}</span>
-                    <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180 text-gray-400" />
+                    <ChevronDown className={`w-3 h-3 transition-transform text-gray-400 ${isPortfolioHovered ? 'rotate-180' : ''}`} />
                   </button>
 
-                  {/* SUBMENU DROPDOWN BOX */}
+                  {/* SUBMENU DROPDOWN WITH HOVER BRIDGE (NO DEAD GAP) */}
                   {isPortfolioHovered && (
-                    <div className="absolute top-full left-0 mt-2 w-52 bg-white border border-gray-100 shadow-2xl py-3 z-50 rounded-none animate-in fade-in duration-200">
-                      {portfolioSubmenu.map((sub) => (
-                        <button
-                          key={sub.id}
-                          onClick={() => handleSubmenuClick(sub.id)}
-                          className="block w-full text-left px-5 py-2.5 text-[11px] font-sans font-semibold uppercase tracking-widest text-[#666670] hover:text-[#A594F9] hover:bg-gray-50 transition-colors"
-                        >
-                          {t(sub.labelKey)}
-                        </button>
-                      ))}
+                    <div
+                      className="absolute top-full left-0 pt-2 w-56 z-50"
+                      onMouseEnter={openPortfolioMenu}
+                      onMouseLeave={closePortfolioMenuDelayed}
+                    >
+                      <div className="bg-white border border-gray-100 shadow-2xl py-2 rounded-none">
+                        {portfolioSubmenu.map((sub) => (
+                          <button
+                            key={sub.id}
+                            onClick={() => handleSubmenuClick(sub.id)}
+                            className="block w-full text-left px-5 py-3 text-[11px] font-sans font-semibold uppercase tracking-widest text-[#666670] hover:text-[#A594F9] hover:bg-gray-50 transition-colors cursor-pointer"
+                          >
+                            {t(sub.labelKey)}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -248,74 +285,74 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
       </div>
-
-      {/* MOBILE SLIDE-OVER DRAWER */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[65px] bg-white z-50 p-6 flex flex-col justify-between border-t border-gray-100">
-          <nav className="space-y-4 pt-4 font-sans text-sm tracking-widest">
-            {navItems.map((item) => (
-              <div key={item}>
-                <button
-                  onClick={() => {
-                    onSelectTab(item);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className={`block w-full text-left py-3 border-b border-gray-100 ${
-                    activeTab === item 
-                      ? 'font-bold text-[#A594F9]' 
-                      : 'text-[#666670]'
-                  }`}
-                >
-                  {t(navItemKeyMap[item] || item)}
-                </button>
-                {item === 'PORTFOLIO' && (
-                  <div className="pl-4 py-2 space-y-2 border-b border-gray-100 bg-gray-50">
-                    {portfolioSubmenu.map((sub) => (
-                      <button
-                        key={sub.id}
-                        onClick={() => handleSubmenuClick(sub.id)}
-                        className="block w-full text-left py-1 text-xs text-gray-600 hover:text-[#A594F9]"
-                      >
-                        • {t(sub.labelKey)}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-
-          <div className="pt-6 border-t border-gray-100 space-y-4 font-sans">
-            {/* MOBILE LANGUAGE SWITCHER */}
-            <div className="flex items-center justify-center space-x-4 py-2 border border-gray-200 text-xs font-bold uppercase tracking-widest">
-              <span className="text-gray-400 text-[10px]"><Globe className="w-3.5 h-3.5 inline mr-1" /> Sprache / Language:</span>
-              <button
-                onClick={() => setLang('DE')}
-                className={`cursor-pointer ${lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#A594F9]' : 'text-gray-400'}`}
-              >
-                DEUTSCH (DE)
-              </button>
-              <span className="text-gray-300">|</span>
-              <button
-                onClick={() => setLang('EN')}
-                className={`cursor-pointer ${lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#A594F9]' : 'text-gray-400'}`}
-              >
-                ENGLISH (EN)
-              </button>
-            </div>
-
-            <a
-              href="https://wa.me/41762155203"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 bg-[#A594F9] text-white text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2"
-            >
-              <span>{t('header.whatsappDirect')}</span>
-            </a>
-          </div>
-        </div>
-      )}
-
     </header>
+
+    {/* MOBILE SLIDE-OVER DRAWER (OUTSIDE HEADER SO BACKDROP-FILTER NEVER CONTAINS FIXED OVERLAY) */}
+    {isMobileMenuOpen && (
+      <div className="lg:hidden fixed inset-x-0 bottom-0 top-[68px] sm:top-[76px] bg-white z-[60] p-6 pb-8 flex flex-col justify-between border-t border-gray-100 overflow-y-auto shadow-2xl">
+        <nav className="space-y-4 pt-2 font-sans text-sm tracking-widest">
+          {navItems.map((item) => (
+            <div key={item}>
+              <button
+                onClick={() => {
+                  onSelectTab(item);
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`block w-full text-left py-3 border-b border-gray-100 ${
+                  activeTab === item 
+                    ? 'font-bold text-[#A594F9]' 
+                    : 'text-[#666670]'
+                }`}
+              >
+                {t(navItemKeyMap[item] || item)}
+              </button>
+              {item === 'PORTFOLIO' && (
+                <div className="pl-4 py-2 space-y-2 border-b border-gray-100 bg-gray-50">
+                  {portfolioSubmenu.map((sub) => (
+                    <button
+                      key={sub.id}
+                      onClick={() => handleSubmenuClick(sub.id)}
+                      className="block w-full text-left py-1 text-xs text-gray-600 hover:text-[#A594F9]"
+                    >
+                      • {t(sub.labelKey)}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+
+        <div className="pt-6 border-t border-gray-100 space-y-4 font-sans">
+          {/* MOBILE LANGUAGE SWITCHER */}
+          <div className="flex items-center justify-center space-x-4 py-2 border border-gray-200 text-xs font-bold uppercase tracking-widest">
+            <span className="text-gray-400 text-[10px]"><Globe className="w-3.5 h-3.5 inline mr-1" /> Sprache / Language:</span>
+            <button
+              onClick={() => setLang('DE')}
+              className={`cursor-pointer ${lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#A594F9]' : 'text-gray-400'}`}
+            >
+              DEUTSCH (DE)
+            </button>
+            <span className="text-gray-300">|</span>
+            <button
+              onClick={() => setLang('EN')}
+              className={`cursor-pointer ${lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#A594F9]' : 'text-gray-400'}`}
+            >
+              ENGLISH (EN)
+            </button>
+          </div>
+
+          <a
+            href="https://wa.me/41762155203"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-3.5 bg-[#A594F9] text-white text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2"
+          >
+            <span>{t('header.whatsappDirect')}</span>
+          </a>
+        </div>
+      </div>
+    )}
+    </>
   );
 };
