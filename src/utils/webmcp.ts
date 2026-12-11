@@ -52,20 +52,20 @@ export function registerStudioWebMcpTools(): void {
       },
       execute: async () => ({
         photography: ['bodas', 'lifestyle', 'retratos', 'moda', 'marcas'],
-        sections: ['portfolio', 'projects', 'videos', 'digital', 'about', 'contact'],
+        sections: ['portfolio', 'videos', 'digital', 'about', 'contact'],
         currency: 'CHF',
       }),
     });
 
     mc.registerTool({
       name: 'navigate_section',
-      description: 'Navigate diegosantanafoto.com to a specific section such as portfolio, projects, videos, digital, about, or contact.',
+      description: 'Navigate diegosantanafoto.com to a specific section such as portfolio, videos, digital, about, or contact.',
       inputSchema: {
         type: 'object',
         properties: {
           section: {
             type: 'string',
-            enum: ['home', 'portfolio', 'projects', 'videos', 'digital', 'about', 'contact'],
+            enum: ['home', 'portfolio', 'videos', 'digital', 'about', 'contact'],
           },
         },
         required: ['section'],

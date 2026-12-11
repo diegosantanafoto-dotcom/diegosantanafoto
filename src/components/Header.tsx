@@ -3,8 +3,8 @@ import { Menu, X, ChevronDown, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
-  activeTab: 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'DIGITAL' | '+INFO';
-  onSelectTab: (tab: 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'DIGITAL' | '+INFO') => void;
+  activeTab: 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO';
+  onSelectTab: (tab: 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO') => void;
   onSelectCategory?: (category: string) => void;
 }
 
@@ -52,9 +52,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   const { lang, setLang, t } = useLanguage();
 
-  const navItems: Array<'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'DIGITAL' | '+INFO'> = [
+  const navItems: Array<'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO'> = [
     'PORTFOLIO',
-    'PROYECTOS',
     'VÍDEOS',
     'DIGITAL',
     '+INFO'
@@ -62,7 +61,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navItemKeyMap: Record<string, string> = {
     'PORTFOLIO': 'nav.portfolio',
-    'PROYECTOS': 'nav.proyectos',
     'VÍDEOS': 'nav.videos',
     'DIGITAL': 'nav.digital',
     '+INFO': 'nav.info',

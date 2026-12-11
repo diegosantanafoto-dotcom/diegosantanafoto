@@ -4,19 +4,17 @@ import { HomeGallery } from './components/HomeGallery';
 import { PortfolioGrid } from './components/PortfolioGrid';
 import { VideoGrid } from './components/VideoGrid';
 import { DigitalShowcase } from './components/DigitalShowcase';
-import { BlogGrid } from './components/BlogGrid';
 import { AboutGear } from './components/AboutGear';
 import { ContactDock } from './components/ContactDock';
 import { BriefingModal } from './components/BriefingModal';
 import { LegalModal } from './components/LegalModal';
 import type { LegalTab } from './components/LegalModal';
 
-type AppTab = 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'DIGITAL' | '+INFO';
+type AppTab = 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO';
 
 const TAB_TO_PATH: Record<AppTab, string> = {
   HOME: '/',
   PORTFOLIO: '/portfolio',
-  PROYECTOS: '/projects',
   'VÍDEOS': '/videos',
   DIGITAL: '/digital',
   '+INFO': '/about',
@@ -26,7 +24,6 @@ function resolveInitialRoute(): { tab: AppTab; legalTab?: LegalTab; scrollToCont
   if (typeof window === 'undefined') return { tab: 'HOME' };
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
   if (path === '/portfolio') return { tab: 'PORTFOLIO' };
-  if (path === '/projects' || path === '/proyectos') return { tab: 'PROYECTOS' };
   if (path === '/videos') return { tab: 'VÍDEOS' };
   if (path === '/digital') return { tab: 'DIGITAL' };
   if (path === '/about' || path === '/info') return { tab: '+INFO' };
@@ -96,7 +93,6 @@ export function App() {
       const map: Record<string, AppTab> = {
         home: 'HOME',
         portfolio: 'PORTFOLIO',
-        projects: 'PROYECTOS',
         videos: 'VÍDEOS',
         digital: 'DIGITAL',
         about: '+INFO',
@@ -140,10 +136,6 @@ export function App() {
             onSelectCategory={setSelectedCategory}
             onOpenBooking={handleOpenBooking}
           />
-        )}
-
-        {activeTab === 'PROYECTOS' && (
-          <BlogGrid />
         )}
 
         {activeTab === 'VÍDEOS' && (

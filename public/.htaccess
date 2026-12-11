@@ -33,5 +33,5 @@ AddType text/plain;charset=UTF-8 .txt
   RewriteRule ^ - [L]
 
   # Rewrite only known SPA routes; unknown URLs fall through to HTTP 404
-  RewriteRule ^(portfolio|projects|proyectos|videos|digital|about|info|contact|impressum|privacy|cookies)/?$ /index.html [L]
+  RewriteRule ^(portfolio|videos|digital|about|info|contact|impressum|privacy|cookies)/?$ /index.html [L]
 </IfModule>

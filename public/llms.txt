@@ -5,7 +5,6 @@
 ## Core Services
 
 - [Portfolio](https://diegosantanafoto.com/portfolio): Editorial weddings, lifestyle, portraits, fashion, and brand campaigns.
-- [Projects & Studio Notes](https://diegosantanafoto.com/projects): Editorial journal, lighting methodology, medium format production, and color workflow.
 - [Videos & Cinema](https://diegosantanafoto.com/videos): Commercials, brand films, podcasts, fashion spots, and music videos in 4K/6K.
 - [Digital & AI Solutions](https://diegosantanafoto.com/digital): AI assistants, automated booking workflows, bespoke branding, web development, and social media production in CHF.
 

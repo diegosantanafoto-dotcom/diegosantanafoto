@@ -6,7 +6,6 @@
 
 - **Editorial Photography (`/portfolio`)**: Bespoke Weddings (Hochzeiten), Lifestyle, Editorial Portraits (Porträts), Fashion (Mode), and Commercial Brands (Marken).
 - **Cinema & Video (`/videos`)**: Commercial spots, luxury brand films, studio podcasts, fashion coverage, and music videos shot on RED and Sony Cinema Line cameras.
-- **Studio Journal (`/projects`)**: Lighting craft, chiaroscuro product photography, medium format color depth, and tethered Capture One studio workflows.
 - **Digital & AI (`/digital`)**: Custom AI virtual assistants, automated appointment booking, brand identity systems, high-speed web platforms, and full 360-degree production packages (CHF pricing).
 
 ## About Diego Sánchez Santana (`/about`)

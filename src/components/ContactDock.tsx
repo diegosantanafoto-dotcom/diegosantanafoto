@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 interface ContactDockProps {
   onOpenBooking: (type?: string) => void;
   onOpenLegal?: (tab?: 'IMPRESSUM' | 'PRIVACY' | 'COOKIES') => void;
-  onSelectTab?: (tab: 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'DIGITAL' | '+INFO') => void;
+  onSelectTab?: (tab: 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO') => void;
 }
 
 export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenLegal, onSelectTab }) => {
