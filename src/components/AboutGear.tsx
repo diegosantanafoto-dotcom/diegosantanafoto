@@ -45,7 +45,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                   {t('about.operationsBase')}
                 </span>
                 <span className="text-xs font-bold text-[#0F0F12]">
-                  {t('contact.location')}
+                  St. Gallen · 15+ {isDe ? 'Jahre' : 'Years'}
                 </span>
               </div>
             </div>
@@ -70,11 +70,11 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
             <p className="text-sm sm:text-base font-sans text-[#666670] leading-relaxed font-light">
               {isDe ? (
                 <>
-                  Ich bin <strong>Diego Sánchez Santana</strong>, Fotograf, Filmemacher und Creative Director hinter <strong>Diego Santana Foto</strong>. Ich habe dieses Studio mit der festen Überzeugung gegründet, dass Fotografie und Film nicht nur technisch einwandfreie Bilder sein dürfen, sondern zeitlose Erinnerungen mit Seele, Tiefe und unverwechselbarem Charakter schaffen müssen.
+                  Ich bin <strong>Diego Sánchez Santana</strong>, freiberuflicher Fotograf, Videograf und audiovisueller Produzent mit über <strong>15 Jahren Erfahrung</strong>. Mit Sitz in <strong>St. Gallen</strong> spezialisiere ich mich auf Porträts, Unternehmensfotografie und Events — und übernehme dabei den gesamten Produktionsprozess aus einer Hand: Planung, Lichtgestaltung, Aufnahme und Postproduktion.
                 </>
               ) : (
                 <>
-                  I am <strong>Diego Sánchez Santana</strong>, the photographer, filmmaker, and creative director behind <strong>Diego Santana Foto</strong>. I founded this studio on the belief that photography and cinema should not merely capture scenes, but craft timeless visual stories infused with soul, depth, and unmistakable character.
+                  I am <strong>Diego Sánchez Santana</strong>, an independent photographer, videographer, and audiovisual producer with over <strong>15 years of experience</strong>. Based in <strong>St. Gallen, Switzerland</strong>, I specialize in portraits, corporate photography, and events—overseeing every stage from planning and lighting to capture and final editing.
                 </>
               )}
             </p>
@@ -84,13 +84,13 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
                   <Camera className="w-4 h-4 text-[#A594F9]" />
                   <span>
-                    {isDe ? 'Fotografie & Kamera-Regie' : 'Photography & Camera Direction'}
+                    {isDe ? 'Corporate, Porträts & Produktionen' : 'Corporate, Portraits & Productions'}
                   </span>
                 </div>
                 <p className="text-xs font-sans text-gray-500 font-light leading-relaxed">
                   {isDe
-                    ? 'Leidenschaft für natürliches Licht, optische Präzision und redaktionelle Bildsprache — von Porträts und Mode bis hin zu Hochzeiten und Marken.'
-                    : 'Dedicated to natural light, optical precision, and editorial storytelling — spanning portraits, fashion, weddings, and commercial brands.'}
+                    ? 'Für Stadler IT habe ich Teamporträts, Unternehmensvideos, Interviews und Videopodcasts produziert. In Madrid arbeitete ich zudem mit Produktionsfirmen wie Ático Norte, Fluge AV und Monkie Films sowie eigenen Kunden.'
+                    : 'For Stadler IT, I have produced team portraits, corporate films, interviews, and video podcasts. In Madrid, I collaborated with production houses including Ático Norte, Fluge AV, and Monkie Films alongside direct clients.'}
                 </p>
               </div>
 
@@ -98,21 +98,21 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
                   <Film className="w-4 h-4 text-[#A594F9]" />
                   <span>
-                    {isDe ? 'Filmproduktion & Visuelle Vision' : 'Cinema & Art Direction'}
+                    {isDe ? 'Tontechnik & Moderne KI-Workflows' : 'Sound Engineering & AI Workflows'}
                   </span>
                 </div>
                 <p className="text-xs font-sans text-gray-500 font-light leading-relaxed">
                   {isDe
-                    ? 'Kommerzielle 4K/6K-Filmproduktion, Color Grading, Konzeption und maßgeschneiderte digitale Lösungen aus einer Hand.'
-                    : 'Commercial 4K/6K cinema production, color grading, creative direction, and tailored digital solutions from a single cohesive vision.'}
+                    ? 'Neben Kamera und Licht bringe ich fundierte Erfahrung in der Audioproduktion mit und integriere gezielt KI-Tools in meinen Workflow — für präzise, zeitgemässe Resultate.'
+                    : 'Alongside camera direction and lighting, I bring hands-on experience in audio production and integrate modern AI tools directly into my workflow for fast, refined results.'}
                 </p>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm font-sans text-[#666670] leading-relaxed font-light">
               {isDe
-                ? 'Von meinem Studio in St. Gallen, Schweiz aus arbeite ich weltweit für anspruchsvolle Paare und internationale Marken, die eine markante visuelle Handschrift suchen.'
-                : 'Based in St. Gallen, Switzerland, I produce work worldwide for discerning couples and international brands seeking an authentic, signature visual identity.'}
+                ? 'Ausgewählte Stationen & Referenzen: Stadler IT (Schweiz) · Ático Norte · Fluge AV · Monkie Films (Madrid).'
+                : 'Selected clients & collaborations: Stadler IT (Switzerland) · Ático Norte · Fluge AV · Monkie Films (Madrid).'}
             </p>
 
             {onOpenBooking && (

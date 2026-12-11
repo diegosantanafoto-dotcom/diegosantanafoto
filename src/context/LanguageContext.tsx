@@ -35,8 +35,8 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'contact.heading': { DE: 'Haben Sie ein visuelles Projekt', EN: 'Do you have a visual project' },
   'contact.headingItalic': { DE: 'im Sinn?', EN: 'in mind?' },
   'contact.description': { 
-    DE: 'Wir stehen für visuelle Regie, ganzheitliche Produktionen in der Schweiz und weltweite Aufträge zur Verfügung.', 
-    EN: 'We are available for visual direction, full-scale productions in Switzerland, and worldwide assignments.' 
+    DE: 'Über 15 Jahre Erfahrung in Fotografie, Film, Ton und ganzheitlicher Produktion — in St. Gallen, der gesamten Schweiz und weltweit.', 
+    EN: 'Over 15 years of experience in photography, cinema, sound, and end-to-end production — in St. Gallen, across Switzerland, and worldwide.' 
   },
   'contact.location': { DE: 'Schweiz & International', EN: 'Switzerland & International' },
   'contact.newsletterPlaceholder': { DE: 'Ihre E-Mail-Adresse', EN: 'Your email address' },
@@ -50,17 +50,17 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
 
   // About Section
   'about.tag': { DE: 'Über mich', EN: 'About Me' },
-  'about.role': { DE: 'Regie & Fotografie', EN: 'Direction & Photography' },
+  'about.role': { DE: 'Fotograf · Videograf · Produzent', EN: 'Photographer · Videographer · Producer' },
   'about.headlinePart1': { DE: 'Diego Sánchez Santana', EN: 'Diego Sánchez Santana' },
-  'about.headlinePart2': { DE: 'Eine klare visuelle Vision', EN: 'One cohesive visual vision' },
+  'about.headlinePart2': { DE: 'Über 15 Jahre Erfahrung in Bild & Ton', EN: '15+ Years in Visual & Audio Production' },
   'about.operationsBase': { DE: 'Standort', EN: 'Location' },
   'about.bio1': {
-    DE: 'Ich bin Diego Sánchez Santana, visueller Gestalter mit Sitz in St. Gallen, Schweiz. Ich verbinde filmische Ästhetik, redaktionelle Fotografie und emotionale Bildregie für anspruchsvolle Marken und Paare.',
-    EN: 'I am Diego Sánchez Santana, a visual creator based in St. Gallen, Switzerland. I merge cinematic aesthetics, editorial photography, and emotive direction for discerning brands and couples.'
+    DE: 'Freiberuflicher Fotograf, Videograf und audiovisueller Produzent in St. Gallen mit über 15 Jahren Erfahrung in Porträts, Unternehmensfotografie und Events.',
+    EN: 'Independent photographer, videographer, and audiovisual producer in St. Gallen with 15+ years of experience in portraits, corporate photography, and events.'
   },
   'about.bio2': {
-    DE: 'Von Autorenhochzeiten und Markenkampagnen bis hin zu Werbespots und redaktionellen Porträts widmen wir jedem Frame höchste Aufmerksamkeit, natürliches Licht und zeitlose Poesie.',
-    EN: 'From bespoke weddings and brand campaigns to cinematic commercials and editorial portraits, we dedicate the highest attention to detail, natural light, and timeless visual poetry to every frame.'
+    DE: 'Ganzheitliche Produktion von Planung und Licht bis Aufnahme, Ton, Postproduktion und KI-gestützten Workflows — u. a. für Stadler IT sowie Ático Norte, Fluge AV und Monkie Films in Madrid.',
+    EN: 'End-to-end production spanning planning, lighting, capture, sound, editing, and AI-enhanced workflows — including projects for Stadler IT and collaborations in Madrid with Ático Norte, Fluge AV, and Monkie Films.'
   },
   'about.ctaBtn': { DE: 'Session oder Projekt buchen', EN: 'Book Session or Project' },
   'about.gearTag': { DE: 'Technischer Standard', EN: 'Technical Standard' },

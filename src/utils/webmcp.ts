@@ -32,6 +32,8 @@ export function registerStudioWebMcpTools(): void {
       execute: async () => ({
         name: 'Diego Santana Foto',
         founder: 'Diego Sánchez Santana',
+        experience: '15+ years',
+        notableClients: ['Stadler IT', 'Ático Norte', 'Fluge AV', 'Monkie Films'],
         location: 'St. Gallen, Switzerland',
         languages: ['de', 'en'],
         email: 'diegosantanaphoto@gmail.com',
