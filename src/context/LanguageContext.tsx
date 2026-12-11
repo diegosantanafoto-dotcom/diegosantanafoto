@@ -23,6 +23,7 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'sub.retratos': { DE: 'PORTRÄTS', EN: 'PORTRAITS' },
   'sub.moda': { DE: 'MODE', EN: 'FASHION' },
   'sub.marcas': { DE: 'MARKEN', EN: 'BRANDS' },
+  'sub.latest': { DE: 'AKTUELL', EN: 'LATEST' },
   'portfolio.empty': { DE: 'Keine Projekte in dieser Kategorie gefunden.', EN: 'No projects found in this category.' },
 
   // Header

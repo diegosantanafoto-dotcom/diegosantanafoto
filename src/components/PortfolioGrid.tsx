@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_ITEMS } from '../data/portfolioData';
 import { LightboxModal } from './LightboxModal';
+import { LatestSessionBlog } from './LatestSessionBlog';
 import { Maximize2, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -25,6 +26,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
     { id: 'retratos', labelKey: 'sub.retratos' },
     { id: 'moda', labelKey: 'sub.moda' },
     { id: 'marcas', labelKey: 'sub.marcas' },
+    { id: 'latest', labelKey: 'sub.latest' },
   ];
 
   const getCategoryLabel = (cat: string) => {
@@ -60,7 +62,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
     <section id="portfolio" className="pt-56 pb-20 bg-white w-full relative">
       
       {/* AMBIENT LENS FLARE BACKGROUND SPOT IN SOFT LAVENDER */}
-      <div className="absolute top-10 left-1/3 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(31,78,61,0.12),transparent_70%)] pointer-events-none"></div>
+      <div className="absolute top-10 left-1/3 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(150,107,77,0.12),transparent_70%)] pointer-events-none"></div>
 
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 relative z-10">
         
@@ -74,7 +76,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`py-1 transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#1F4E3D] font-bold border-b-2 border-[#1F4E3D] pb-1'
+                    ? 'text-[#966B4D] font-bold border-b-2 border-[#966B4D] pb-1'
                     : 'hover:text-[#0F0F12]'
                 }`}
               >
@@ -84,7 +86,11 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
           })}
         </div>
 
-        {/* CSS MULTI-COLUMN MASONRY (MATCHING ESTUDIOLUMINA.COM DYNAMIC DIAGRAMMING) */}
+        {/* LATEST SESSION BLOG (SLIDESHOW + FULL 129-PHOTO GALLERY) OR MASONRY PORTFOLIO */}
+        {selectedCategory === 'latest' ? (
+          <LatestSessionBlog onOpenBooking={onOpenBooking} />
+        ) : (
+        <>
         <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-2 space-y-2 sm:gap-3.5 sm:space-y-3.5">
           {filteredItems.map((item, index) => (
             <div
@@ -121,7 +127,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     </span>
                     <h3 className="text-sm font-bold text-white flex items-center justify-between font-outfit">
                       <span>{item.title}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#1F4E3D]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#D9BA9F]" />
                     </h3>
                   </div>
 
@@ -137,6 +143,8 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
           <div className="text-center py-20 border-0 rounded-none bg-gray-50">
             <p className="text-gray-500 font-sans text-xs">{t('portfolio.empty')}</p>
           </div>
+        )}
+        </>
         )}
 
       </div>

@@ -86,7 +86,7 @@ export const HomeGallery: React.FC<HomeGalleryProps> = ({ onOpenBooking }) => {
                     </span>
                     <h3 className="text-xs sm:text-sm font-bold text-white flex items-center justify-between font-outfit">
                       <span className="truncate pr-2">{item.title}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#1F4E3D] shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#D9BA9F] shrink-0" />
                     </h3>
                   </div>
                 </div>

@@ -28,7 +28,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 className="w-full h-auto block rounded-none hover:scale-105 transition-all duration-700 select-none cursor-default"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white pointer-events-none">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#8CC0A4]">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#D9BA9F]">
                   {t('about.role')}
                 </span>
                 <h4 className="text-xl font-bold font-outfit text-white">
@@ -39,7 +39,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
 
             {/* DECORATIVE BADGE */}
             <div className="absolute -bottom-5 -right-5 bg-white p-3.5 shadow-xl border border-gray-100 hidden sm:flex items-center space-x-3 rounded-none z-10">
-              <MapPin className="w-4 h-4 text-[#1F4E3D]" />
+              <MapPin className="w-4 h-4 text-[#966B4D]" />
               <div className="text-left font-sans">
                 <span className="text-[9px] uppercase font-bold text-gray-400 block tracking-widest">
                   {t('about.operationsBase')}
@@ -55,13 +55,13 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
           <div className="lg:col-span-7 space-y-6">
             
             <div className="space-y-3">
-              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#1F4E3D] font-bold">
+              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#966B4D] font-bold">
                 <span>{t('about.tag')}</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F0F12] font-outfit leading-tight tracking-tight">
                 {t('about.headlinePart1')} <br />
-                <span className="font-editorial-italic font-normal text-3xl sm:text-5xl text-[#1F4E3D]">
+                <span className="font-editorial-italic font-normal text-3xl sm:text-5xl text-[#966B4D]">
                   {t('about.headlinePart2')}
                 </span>
               </h1>
@@ -82,7 +82,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               <div className="p-5 bg-white border border-gray-100 space-y-2 rounded-none shadow-sm">
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
-                  <Camera className="w-4 h-4 text-[#1F4E3D]" />
+                  <Camera className="w-4 h-4 text-[#966B4D]" />
                   <span>
                     {isDe ? 'Corporate, Porträts & Produktionen' : 'Corporate, Portraits & Productions'}
                   </span>
@@ -96,7 +96,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
 
               <div className="p-5 bg-white border border-gray-100 space-y-2 rounded-none shadow-sm">
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#0F0F12]">
-                  <Film className="w-4 h-4 text-[#1F4E3D]" />
+                  <Film className="w-4 h-4 text-[#966B4D]" />
                   <span>
                     {isDe ? 'Tontechnik & Moderne KI-Workflows' : 'Sound Engineering & AI Workflows'}
                   </span>
@@ -119,7 +119,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
               <div className="pt-4">
                 <button
                   onClick={() => onOpenBooking(isDe ? 'Beratungsgespräch mit Diego Santana' : 'Consultation with Diego Santana')}
-                  className="px-8 py-4 bg-[#0F0F12] hover:bg-[#1F4E3D] text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer flex items-center space-x-3 rounded-none shadow-xl"
+                  className="px-8 py-4 bg-[#0F0F12] hover:bg-[#966B4D] text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer flex items-center space-x-3 rounded-none shadow-xl"
                 >
                   <span>{isDe ? 'Mit Diego Santana sprechen' : 'Connect with Diego Santana'}</span>
                   <ArrowRight className="w-4 h-4" />
