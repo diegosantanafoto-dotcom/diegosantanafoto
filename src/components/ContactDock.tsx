@@ -41,11 +41,11 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8 font-sans text-xs font-medium pt-4">
             <a
-              href="mailto:diegosantanaphoto@gmail.com"
+              href="mailto:diegosantanafoto@gmail.com"
               className="flex items-center space-x-2 text-[#0F0F12] hover:text-gray-500 transition-colors font-bold text-sm"
             >
               <Mail className="w-4 h-4 text-gray-400" />
-              <span>diegosantanaphoto@gmail.com</span>
+              <span>diegosantanafoto@gmail.com</span>
             </a>
 
             <span className="hidden sm:inline text-gray-300">•</span>
@@ -150,7 +150,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
             </a>
 
             <a
-              href="mailto:diegosantanaphoto@gmail.com"
+              href="mailto:diegosantanafoto@gmail.com"
               className="p-3 text-[#0F0F12] hover:text-gray-400 hover:scale-110 transition-all"
               title="Email Diego Santana Foto"
             >

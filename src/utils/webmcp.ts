@@ -36,7 +36,7 @@ export function registerStudioWebMcpTools(): void {
         notableClients: ['Stadler IT', 'Ático Norte', 'Fluge AV', 'Monkie Films'],
         location: 'St. Gallen, Switzerland',
         languages: ['de', 'en'],
-        email: 'diegosantanaphoto@gmail.com',
+        email: 'diegosantanafoto@gmail.com',
         phone: '+41 76 215 52 03',
         website: 'https://diegosantanafoto.com',
         services: ['Editorial Photography', 'Cinema & Commercial Video', 'Digital, Branding & AI Solutions'],

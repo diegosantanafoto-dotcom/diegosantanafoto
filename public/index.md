@@ -19,7 +19,7 @@
 
 ## Direct Contact (`/contact`)
 
-- **Email**: [diegosantanaphoto@gmail.com](mailto:diegosantanaphoto@gmail.com)
+- **Email**: [diegosantanafoto@gmail.com](mailto:diegosantanafoto@gmail.com)
 - **Phone / WhatsApp**: [+41 76 215 52 03](tel:+41762155203)
 - **Location**: St. Gallen, Switzerland
 - **Instagram**: [@diegosantanagtr](https://www.instagram.com/diegosantanagtr)
