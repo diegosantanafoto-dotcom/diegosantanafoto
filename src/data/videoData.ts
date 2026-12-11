@@ -195,6 +195,63 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         }
       }
     ]
+  },
+  {
+    id: 'sec-4',
+    sectionTitle: 'Videoclips & Campañas Comerciales',
+    sectionSubtitle: 'Música de Autor & Spots de Temporada',
+    categoryTag: 'Music Sessions & Commercial Spots',
+    description: 'Producción audiovisual para artistas musicales y campañas comerciales de marca.',
+    videos: [
+      {
+        id: 'v4-1',
+        title: 'LUCAS BRIGLIA (Manual de Supervivencia - Cover)',
+        category: 'MUSICAL',
+        client: 'Lucas Briglia',
+        duration: '03:45 min',
+        videoUrl: 'https://www.youtube.com/embed/vnQojyOSlzM',
+        thumbnailUrl: 'https://img.youtube.com/vi/vnQojyOSlzM/maxresdefault.jpg',
+        description: 'Videoclip y sesión acústica producida para Lucas Briglia.',
+        specs: {
+          camera: 'Cinema Camera',
+          resolution: 'Full HD / Cinema',
+          fps: '24 fps',
+          colorGrade: 'Cinematic Grade'
+        }
+      },
+      {
+        id: 'v4-2',
+        title: 'Vanidad de Vanidades — Lucas Briglia',
+        category: 'MUSICAL',
+        client: 'Lucas Briglia',
+        duration: '04:00 min',
+        videoUrl: 'https://www.youtube.com/embed/N7DpxIDCXCM',
+        thumbnailUrl: 'https://i.ytimg.com/vi/N7DpxIDCXCM/hqdefault.jpg',
+        description: 'Video oficial para Lucas Briglia — dirección audiovisual, iluminación y edición.',
+        specs: {
+          camera: 'Cinema Camera',
+          resolution: 'Full HD / Cinema',
+          fps: '24 fps',
+          colorGrade: 'Cinematic Grade'
+        }
+      },
+      {
+        id: 'v4-3',
+        title: 'SPOT PUBLICITARIO PARA EL CC UNICO OUTLET (NAVIDAD)',
+        category: 'PUBLICIDAD',
+        client: 'CC Único Outlet • Moving Films',
+        duration: '00:17 min',
+        videoUrl: 'https://player.vimeo.com/video/269570714',
+        thumbnailUrl: 'https://i.vimeocdn.com/video/700516277-699cced9c1a2ad251c946e4d8fc0a971eb5520c93e7bd3a96527fdf6cd85b35a-d_640',
+        description: 'Spot publicitario de Navidad para el Centro Comercial Único Outlet.',
+        specs: {
+          camera: 'Cinema Camera',
+          resolution: 'Full HD / Cinema',
+          fps: '24 fps',
+          colorGrade: 'Commercial Master'
+        }
+      }
+    ]
   }
 ];
 

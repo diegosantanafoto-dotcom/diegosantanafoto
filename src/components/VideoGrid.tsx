@@ -68,6 +68,18 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
       'v3-3': {
         DE: 'Offizielles Musikvideo für Elite Music — filmische Regie, Lichtsetzung und Color Grading.',
         EN: 'Official music video for Elite Music — cinematic direction, lighting design, and color grading.'
+      },
+      'v4-1': {
+        DE: 'Musikvideo und Akustik-Session für Lucas Briglia — Kamera, Licht und Postproduktion.',
+        EN: 'Music video and acoustic session for Lucas Briglia — cinematography, lighting, and editing.'
+      },
+      'v4-2': {
+        DE: 'Offizielles Musikvideo für Lucas Briglia — filmische Bildgestaltung und Color Grading.',
+        EN: 'Official music video for Lucas Briglia — cinematic visual direction and color grading.'
+      },
+      'v4-3': {
+        DE: 'Weihnachtswerbespot für das Einkaufszentrum Único Outlet — Bildregie, Lichtgestaltung und Kamera.',
+        EN: 'Holiday commercial spot for Único Outlet Shopping Center — cinematography, lighting, and camera operation.'
       }
     };
 
