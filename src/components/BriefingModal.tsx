@@ -67,7 +67,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
             
             {/* MODAL HEADER */}
             <div className="space-y-2 border-b border-gray-200 pb-4">
-              <div className="inline-flex items-center space-x-2 text-xs font-sans font-bold uppercase tracking-widest text-[#A594F9]">
+              <div className="inline-flex items-center space-x-2 text-xs font-sans font-bold uppercase tracking-widest text-[#1F4E3D]">
                 <span>Diego Santana Foto • {t('booking.directBriefing')}</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-extrabold font-outfit text-[#0F0F12] tracking-tight">
@@ -94,7 +94,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={t('booking.namePlaceholder')}
-                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
+                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -111,7 +111,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="client@company.ch"
-                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
+                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+41 76 000 00 00"
-                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
+                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                       type="date"
                       value={formData.date}
                       onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] outline-none transition-colors"
+                      className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] py-2.5 pl-10 pr-4 text-xs font-sans text-[#0F0F12] outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                 <select
                   value={formData.projectType}
                   onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                  className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] py-2.5 px-4 text-xs font-sans text-[#0F0F12] outline-none transition-colors cursor-pointer"
+                  className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] py-2.5 px-4 text-xs font-sans text-[#0F0F12] outline-none transition-colors cursor-pointer"
                 >
                   {isDe ? (
                     <>
@@ -196,7 +196,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                       className={`py-2 px-3 text-xs font-sans border transition-all cursor-pointer ${
                         formData.budget === b 
                           ? 'bg-[#0F0F12] text-white border-[#0F0F12] font-bold' 
-                          : 'bg-gray-50 text-[#666670] border-gray-300 hover:border-[#A594F9]'
+                          : 'bg-gray-50 text-[#666670] border-gray-300 hover:border-[#1F4E3D]'
                       }`}
                     >
                       {b}
@@ -215,14 +215,14 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder={t('booking.notesPlaceholder')}
-                  className="w-full bg-gray-50 border border-gray-300 focus:border-[#A594F9] p-3 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none resize-none transition-colors"
+                  className="w-full bg-gray-50 border border-gray-300 focus:border-[#1F4E3D] p-3 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none resize-none transition-colors"
                 ></textarea>
               </div>
 
               {/* SUBMIT BUTTON */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 bg-[#0F0F12] hover:bg-[#A594F9] text-white font-bold text-xs tracking-widest uppercase transition-colors flex items-center justify-center space-x-2 cursor-pointer font-outfit shadow-md"
+                className="w-full py-3.5 px-4 bg-[#0F0F12] hover:bg-[#1F4E3D] text-white font-bold text-xs tracking-widest uppercase transition-colors flex items-center justify-center space-x-2 cursor-pointer font-outfit shadow-md"
               >
                 <Send className="w-4 h-4" />
                 <span>{t('booking.submit')}</span>
@@ -257,7 +257,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
             <div className="pt-4 border-t border-gray-200">
               <button
                 onClick={handleReset}
-                className="px-6 py-2.5 bg-[#0F0F12] text-white font-outfit font-bold text-xs uppercase tracking-widest hover:bg-[#A594F9] transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-[#0F0F12] text-white font-outfit font-bold text-xs uppercase tracking-widest hover:bg-[#1F4E3D] transition-colors cursor-pointer"
               >
                 {t('booking.backBtn')}
               </button>

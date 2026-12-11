@@ -60,7 +60,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
     <section id="portfolio" className="pt-56 pb-20 bg-white w-full relative">
       
       {/* AMBIENT LENS FLARE BACKGROUND SPOT IN SOFT LAVENDER */}
-      <div className="absolute top-10 left-1/3 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(165,148,249,0.12),transparent_70%)] pointer-events-none"></div>
+      <div className="absolute top-10 left-1/3 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(31,78,61,0.12),transparent_70%)] pointer-events-none"></div>
 
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 relative z-10">
         
@@ -74,7 +74,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`py-1 transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#A594F9] font-bold border-b-2 border-[#A594F9] pb-1'
+                    ? 'text-[#1F4E3D] font-bold border-b-2 border-[#1F4E3D] pb-1'
                     : 'hover:text-[#0F0F12]'
                 }`}
               >
@@ -121,7 +121,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     </span>
                     <h3 className="text-sm font-bold text-white flex items-center justify-between font-outfit">
                       <span>{item.title}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#A594F9]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#1F4E3D]" />
                     </h3>
                   </div>
 

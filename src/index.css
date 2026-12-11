@@ -4,7 +4,7 @@
   :root {
     --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
-    --color-lavender: #A594F9;
+    --color-accent: #1F4E3D;
   }
 
   body {
@@ -22,16 +22,16 @@
     font-family: var(--font-serif);
   }
 
-  .text-lavender {
-    color: #A594F9;
+  .text-accent {
+    color: #1F4E3D;
   }
 
-  .bg-lavender {
-    background-color: #A594F9;
+  .bg-accent {
+    background-color: #1F4E3D;
   }
 
-  .border-lavender {
-    border-color: #A594F9;
+  .border-accent {
+    border-color: #1F4E3D;
   }
 }
 
@@ -56,7 +56,7 @@ img {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A594F9;
+  background: #1F4E3D;
 }
 
 /* Glassmorphism Header Light */
