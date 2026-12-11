@@ -151,7 +151,7 @@ export function App() {
         )}
 
         {activeTab === '+INFO' && (
-          <AboutGear />
+          <AboutGear onOpenBooking={handleOpenBooking} />
         )}
       </main>
 
