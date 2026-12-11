@@ -94,12 +94,6 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
 
   return (
     <div className="relative space-y-16 sm:space-y-20">
-      {/* APPLE LIQUID GLASS AMBIENT NEON-BLUE LIGHT ORBS */}
-      <div className="pointer-events-none fixed inset-x-0 top-24 h-[520px] overflow-hidden -z-0 opacity-75">
-        <div className="absolute -top-12 left-[8%] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,181,218,0.20),transparent_68%)] blur-3xl"></div>
-        <div className="absolute top-12 right-[6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(0,181,218,0.18),transparent_68%)] blur-3xl"></div>
-      </div>
-
       {/* MODERN ASYMMETRIC LIQUID GLASS EDITORIAL HERO */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <div className="lg:col-span-7 flex flex-col justify-between space-y-6">

@@ -458,10 +458,6 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
 
   return (
     <section id="digital" className="pt-52 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#0F0F12]">
-      
-      {/* AMBIENT BACKGROUND GLOW */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,181,218,0.14),transparent_70%)] pointer-events-none"></div>
-
       <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-14 lg:px-16 space-y-20 relative z-10">
         
         {/* UNIFIED EDITORIAL HEADER */}

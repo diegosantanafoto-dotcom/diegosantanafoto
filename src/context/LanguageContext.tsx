@@ -35,8 +35,8 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'contact.heading': { DE: 'Haben Sie ein visuelles Projekt', EN: 'Do you have a visual project' },
   'contact.headingItalic': { DE: 'im Sinn?', EN: 'in mind?' },
   'contact.description': { 
-    DE: 'Über 15 Jahre Erfahrung in Fotografie, Film, Ton und ganzheitlicher Produktion — in St. Gallen, der gesamten Schweiz und weltweit.', 
-    EN: 'Over 15 years of experience in photography, cinema, sound, and end-to-end production — in St. Gallen, across Switzerland, and worldwide.' 
+    DE: 'Über 15 Jahre Erfahrung in Fotografie, Video und ganzheitlicher Produktion — in St. Gallen, der gesamten Schweiz und weltweit.', 
+    EN: 'Over 15 years of experience in photography, video, and end-to-end production — in St. Gallen, across Switzerland, and worldwide.' 
   },
   'contact.location': { DE: 'Schweiz - International', EN: 'Switzerland - International' },
   'contact.newsletterPlaceholder': { DE: 'Ihre E-Mail-Adresse', EN: 'Your email address' },
@@ -50,17 +50,17 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
 
   // About Section
   'about.tag': { DE: 'Über mich', EN: 'About Me' },
-  'about.role': { DE: 'Fotograf · Videograf · Produzent', EN: 'Photographer · Videographer · Producer' },
+  'about.role': { DE: 'Fotograf · Videograf', EN: 'Photographer · Videographer' },
   'about.headlinePart1': { DE: 'Diego Sánchez Santana', EN: 'Diego Sánchez Santana' },
-  'about.headlinePart2': { DE: 'Über 15 Jahre Erfahrung in Bild & Ton', EN: '15+ Years in Visual & Audio Production' },
+  'about.headlinePart2': { DE: 'Über 15 Jahre Erfahrung in Foto & Video', EN: '15+ Years in Photo & Video Production' },
   'about.operationsBase': { DE: 'Standort', EN: 'Location' },
   'about.bio1': {
-    DE: 'Freiberuflicher Fotograf, Videograf und audiovisueller Produzent in St. Gallen mit über 15 Jahren Erfahrung in Porträts, Unternehmensfotografie und Events.',
-    EN: 'Independent photographer, videographer, and audiovisual producer in St. Gallen with 15+ years of experience in portraits, corporate photography, and events.'
+    DE: 'Freiberuflicher Fotograf und Videograf in St. Gallen mit über 15 Jahren Erfahrung in Porträts, Unternehmensfotografie, Filmproduktionen und Events.',
+    EN: 'Independent photographer and videographer in St. Gallen with 15+ years of experience in portraits, corporate photography, video production, and events.'
   },
   'about.bio2': {
-    DE: 'Ganzheitliche Produktion von Planung und Licht bis Aufnahme, Ton, Postproduktion und KI-gestützten Workflows — u. a. für Stadler IT sowie Ático Norte, Fluge AV und Monkie Films in Madrid.',
-    EN: 'End-to-end production spanning planning, lighting, capture, sound, editing, and AI-enhanced workflows — including projects for Stadler IT and collaborations in Madrid with Ático Norte, Fluge AV, and Monkie Films.'
+    DE: 'Ganzheitliche Produktion von Planung und Licht bis Aufnahme, Postproduktion und KI-gestützten Workflows — u. a. für Stadler IT sowie Ático Norte, Fluge AV und Monkie Films in Madrid.',
+    EN: 'End-to-end production spanning planning, lighting, capture, editing, and AI-enhanced workflows — including projects for Stadler IT and collaborations in Madrid with Ático Norte, Fluge AV, and Monkie Films.'
   },
   'about.ctaBtn': { DE: 'Session oder Projekt buchen', EN: 'Book Session or Project' },
   'about.gearTag': { DE: 'Technischer Standard', EN: 'Technical Standard' },

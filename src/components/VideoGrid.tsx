@@ -88,10 +88,6 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
 
   return (
     <section id="videos" className="pt-56 pb-20 bg-white w-full border-0 cursor-default">
-      
-      {/* BACKGROUND LENS FLARE */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,181,218,0.12),transparent_70%)] pointer-events-none"></div>
-
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-16 relative z-10">
         
         {/* 2 ROWS OF 3 VIDEOS WITH EXTRA SPACING */}

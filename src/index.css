@@ -59,21 +59,21 @@ img {
 
 /* Apple Liquid Glass Header Light */
 .glass-header-clean {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid rgba(0,181,218, 0.14);
-  box-shadow: 0 8px 32px rgba(0,181,218, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.04);
 }
 
 /* Apple Liquid Glass Panel */
 .apple-glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 249, 255, 0.56) 100%);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 20px 60px rgba(0,181,218, 0.10),
+    0 16px 40px rgba(15, 23, 42, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 

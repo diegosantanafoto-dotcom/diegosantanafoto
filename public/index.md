@@ -10,11 +10,11 @@
 
 ## About Diego Sánchez Santana (`/about`)
 
-**Diego Sánchez Santana** is an independent photographer, videographer, and audiovisual producer with **over 15 years of experience**, based in **St. Gallen, Switzerland**. He specializes in portraits, corporate photography, and events, managing the full workflow end-to-end: planning, lighting, capture, audio, editing, and AI-assisted postproduction.
+**Diego Sánchez Santana** is an independent photographer and videographer with **over 15 years of experience**, based in **St. Gallen, Switzerland**. He specializes in portraits, corporate photography, video production, and events, managing the full workflow end-to-end: planning, lighting, capture, editing, and AI-assisted postproduction.
 
 - **Corporate & Podcasts (Switzerland)**: Produced team portraits, corporate videos, interviews, and video podcasts for **Stadler IT**.
 - **Production Houses & Direct Clients (Madrid)**: Collaborated with **Ático Norte**, **Fluge AV**, and **Monkie Films** alongside independent commercial clients.
-- **Audio & AI Integration**: Experienced in sound engineering/audio production and integrating AI tools into modern visual workflows.
+- **Lighting, Editing & AI Integration**: Experienced in lighting design, editing, color grading, and integrating AI tools into modern photo and video workflows.
 
 ## Direct Contact (`/contact`)
 

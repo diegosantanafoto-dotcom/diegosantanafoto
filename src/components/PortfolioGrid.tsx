@@ -60,10 +60,6 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
 
   return (
     <section id="portfolio" className="pt-56 pb-20 bg-white w-full relative">
-      
-      {/* AMBIENT NEON-BLUE GLASS GLOW SPOT */}
-      <div className="absolute top-10 left-1/3 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,181,218,0.12),transparent_70%)] pointer-events-none"></div>
-
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 relative z-10">
         
         {/* CLEAN TEXT-ONLY CATEGORY FILTERS (TITLE REMOVED AS REQUESTED) */}
