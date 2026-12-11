@@ -4,7 +4,8 @@
   :root {
     --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
-    --color-accent: #966B4D;
+    --color-accent: #007BFF;
+    --color-neon-blue: #00C2FF;
   }
 
   body {
@@ -23,24 +24,21 @@
   }
 
   .text-accent {
-    color: #966B4D;
+    color: #007BFF;
   }
 
   .bg-accent {
-    background-color: #966B4D;
+    background-color: #007BFF;
   }
 
   .border-accent {
-    border-color: #966B4D;
+    border-color: #007BFF;
   }
 }
 
-/* SMOOTH HIGH-QUALITY RENDERING FOR PHOTOGRAPHY */
+/* CRISP NATIVE IMAGE RENDERING ON RETINA DISPLAYS */
 img {
-  image-rendering: auto;           /* Browser default smooth interpolation */
-  -ms-interpolation-mode: bicubic; /* IE bicubic smooth scaling */
-  backface-visibility: hidden;
-  transform: translateZ(0);        /* GPU layer for crisp compositing */
+  image-rendering: auto;
 }
 
 /* Custom Scrollbar */
@@ -56,15 +54,42 @@ img {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #966B4D;
+  background: #007BFF;
 }
 
-/* Glassmorphism Header Light */
+/* Apple Liquid Glass Header Light */
 .glass-header-clean {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(240, 240, 243, 0.9);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 153, 255, 0.14);
+  box-shadow: 0 8px 32px rgba(0, 132, 255, 0.06);
+}
+
+/* Apple Liquid Glass Panel */
+.apple-glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 249, 255, 0.56) 100%);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 20px 60px rgba(0, 118, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Dark Apple Liquid Glass HUD */
+.apple-glass-hud {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.38) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 8px 32px rgba(0, 168, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.neon-blue-glow {
+  box-shadow: 0 0 28px rgba(0, 168, 255, 0.32), 0 10px 30px rgba(0, 118, 255, 0.22);
 }
 
 .photo-card-hover {
@@ -73,5 +98,5 @@ img {
 
 .photo-card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 123, 255, 0.14);
 }

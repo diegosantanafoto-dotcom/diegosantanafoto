@@ -221,15 +221,15 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
 
       </div>
 
-      {/* FLOATING BOTTOM MINIMALIST DOCK */}
+      {/* FLOATING BOTTOM APPLE LIQUID GLASS DOCK */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
-        <div className="bg-white/95 backdrop-blur-md px-6 py-2.5 border border-gray-200 shadow-xl rounded-full flex items-center space-x-6 text-xs font-sans">
+        <div className="apple-glass-panel px-6 py-2.5 rounded-full flex items-center space-x-6 text-xs font-sans">
           
           <button
             onClick={() => onOpenBooking(isDe ? 'Projekt reservieren' : 'Book Project')}
-            className="flex items-center space-x-2 font-bold text-[#0F0F12] hover:text-gray-500 transition-colors cursor-pointer"
+            className="flex items-center space-x-2 font-bold text-[#0F0F12] hover:text-[#007BFF] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#00C2FF] shadow-[0_0_10px_#00C2FF] animate-pulse"></span>
             <span>{isDe ? 'Projekt anfragen' : 'Book Project'}</span>
           </button>
 
@@ -237,7 +237,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
 
           <button
             onClick={() => onOpenBooking(isDe ? 'Express-Briefing' : 'Express Briefing')}
-            className="font-bold text-[#0F0F12] hover:text-gray-500 uppercase transition-colors cursor-pointer flex items-center space-x-1.5"
+            className="font-bold text-[#0F0F12] hover:text-[#007BFF] uppercase transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap"
           >
             <span>{isDe ? 'Express-Briefing' : 'Express Briefing'}</span>
           </button>

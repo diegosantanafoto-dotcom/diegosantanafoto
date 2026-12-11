@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                     className={`flex items-center space-x-1 transition-colors duration-200 cursor-pointer uppercase ${
                       isActive 
-                        ? 'font-extrabold text-[#966B4D]' 
+                        ? 'font-extrabold text-[#007BFF]' 
                         : 'text-[#666670] hover:text-[#111111]'
                     }`}
                   >
@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
                           <button
                             key={sub.id}
                             onClick={() => handleSubmenuClick(sub.id)}
-                            className="block w-full text-left px-5 py-3 text-[11px] font-sans font-semibold uppercase tracking-widest text-[#666670] hover:text-[#966B4D] hover:bg-gray-50 transition-colors cursor-pointer"
+                            className="block w-full text-left px-5 py-3 text-[11px] font-sans font-semibold uppercase tracking-widest text-[#666670] hover:text-[#007BFF] hover:bg-gray-50 transition-colors cursor-pointer"
                           >
                             {t(sub.labelKey)}
                           </button>
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => onSelectTab(item)}
                 className={`py-1 transition-colors duration-200 cursor-pointer uppercase ${
                   isActive 
-                    ? 'font-extrabold text-[#966B4D]' 
+                    ? 'font-extrabold text-[#007BFF]' 
                     : 'text-[#666670] hover:text-[#111111]'
                 }`}
               >
@@ -184,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setLang('DE')}
               className={`transition-colors cursor-pointer px-1 ${
-                lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#966B4D]' : 'text-gray-400 hover:text-gray-700'
+                lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#007BFF]' : 'text-gray-400 hover:text-gray-700'
               }`}
               title="Deutsch"
             >
@@ -194,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setLang('EN')}
               className={`transition-colors cursor-pointer px-1 ${
-                lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#966B4D]' : 'text-gray-400 hover:text-gray-700'
+                lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#007BFF]' : 'text-gray-400 hover:text-gray-700'
               }`}
               title="English"
             >
@@ -207,7 +207,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://www.facebook.com/matices.ch"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#111111] hover:text-[#966B4D] transition-colors p-1"
+            className="text-[#111111] hover:text-[#007BFF] transition-colors p-1"
             title="Facebook Diego Santana Foto"
           >
             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://www.instagram.com/diegosantanagtr"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#111111] hover:text-[#966B4D] transition-colors p-1"
+            className="text-[#111111] hover:text-[#007BFF] transition-colors p-1"
             title="Instagram @diegosantanagtr"
           >
             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -233,7 +233,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://youtube.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#111111] hover:text-[#966B4D] transition-colors p-1"
+            className="text-[#111111] hover:text-[#007BFF] transition-colors p-1"
             title="YouTube Diego Santana Foto"
           >
             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -246,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://wa.me/41762155203"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#111111] hover:text-[#966B4D] transition-colors p-1 cursor-pointer"
+            className="text-[#111111] hover:text-[#007BFF] transition-colors p-1 cursor-pointer"
             title="WhatsApp Diego Santana Foto"
           >
             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -299,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`block w-full text-left py-3 border-b border-gray-100 ${
                   activeTab === item 
-                    ? 'font-bold text-[#966B4D]' 
+                    ? 'font-bold text-[#007BFF]' 
                     : 'text-[#666670]'
                 }`}
               >
@@ -311,7 +311,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       key={sub.id}
                       onClick={() => handleSubmenuClick(sub.id)}
-                      className="block w-full text-left py-1 text-xs text-gray-600 hover:text-[#966B4D]"
+                      className="block w-full text-left py-1 text-xs text-gray-600 hover:text-[#007BFF]"
                     >
                       • {t(sub.labelKey)}
                     </button>
@@ -328,14 +328,14 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="text-gray-400 text-[10px]"><Globe className="w-3.5 h-3.5 inline mr-1" /> Sprache / Language:</span>
             <button
               onClick={() => setLang('DE')}
-              className={`cursor-pointer ${lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#966B4D]' : 'text-gray-400'}`}
+              className={`cursor-pointer ${lang === 'DE' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#007BFF]' : 'text-gray-400'}`}
             >
               DEUTSCH (DE)
             </button>
             <span className="text-gray-300">|</span>
             <button
               onClick={() => setLang('EN')}
-              className={`cursor-pointer ${lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#966B4D]' : 'text-gray-400'}`}
+              className={`cursor-pointer ${lang === 'EN' ? 'text-[#0F0F12] font-black underline underline-offset-4 decoration-2 decoration-[#007BFF]' : 'text-gray-400'}`}
             >
               ENGLISH (EN)
             </button>
@@ -345,7 +345,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://wa.me/41762155203"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 bg-[#966B4D] text-white text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2"
+            className="w-full py-3.5 bg-[#007BFF] text-white text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2"
           >
             <span>{t('header.whatsappDirect')}</span>
           </a>

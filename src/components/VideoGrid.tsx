@@ -90,7 +90,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
     <section id="videos" className="pt-56 pb-20 bg-white w-full border-0 cursor-default">
       
       {/* BACKGROUND LENS FLARE */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(150,107,77,0.12),transparent_70%)] pointer-events-none"></div>
+      <div className="absolute top-10 right-10 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(0,168,255,0.12),transparent_70%)] pointer-events-none"></div>
 
       <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-16 relative z-10">
         
@@ -118,7 +118,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
                       
                       {/* PLAY BUTTON OVERLAY */}
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                        <div className="w-14 h-14 rounded-none bg-white/90 group-hover:bg-[#966B4D] text-[#0F0F12] group-hover:text-white flex items-center justify-center transition-all group-hover:scale-110 shadow-xl border-0">
+                        <div className="w-14 h-14 rounded-none bg-white/90 group-hover:bg-[#007BFF] text-[#0F0F12] group-hover:text-white flex items-center justify-center transition-all group-hover:scale-110 shadow-xl border-0">
                           <Play className="w-6 h-6 fill-current ml-1" />
                         </div>
                       </div>
@@ -131,7 +131,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
 
                     {/* CLEAN MINIMAL DESCRIPTION TEXT BELOW */}
                     <div className="space-y-1.5 pt-1 border-0">
-                      <h3 className="text-xl font-bold text-[#0F0F12] group-hover:text-[#966B4D] transition-colors font-outfit leading-snug cursor-default">
+                      <h3 className="text-xl font-bold text-[#0F0F12] group-hover:text-[#007BFF] transition-colors font-outfit leading-snug cursor-default">
                         {video.title}
                       </h3>
 
@@ -159,7 +159,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
           {/* TOP RIGHT CLOSE BUTTON */}
           <button
             onClick={() => setSelectedVideo(null)}
-            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#966B4D] transition-colors cursor-pointer focus:outline-none"
+            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#007BFF] transition-colors cursor-pointer focus:outline-none"
             aria-label={t('video.close')}
           >
             <X className="w-7 h-7 stroke-[1.5]" />

@@ -35,8 +35,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
         {/* HEADER */}
         <div className="p-6 sm:p-8 border-b border-gray-100 flex items-start justify-between bg-gray-50/50 shrink-0">
           <div className="space-y-1">
-            <div className="flex items-center space-x-2 text-xs font-sans text-[#966B4D] font-bold uppercase tracking-widest">
-              <ShieldCheck className="w-4 h-4 text-[#966B4D]" />
+            <div className="flex items-center space-x-2 text-xs font-sans text-[#007BFF] font-bold uppercase tracking-widest">
+              <ShieldCheck className="w-4 h-4 text-[#007BFF]" />
               <span>{t('legal.badge')}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-outfit text-[#0F0F12]">
@@ -49,7 +49,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
 
           <button
             onClick={onClose}
-            className="p-2.5 bg-gray-100 hover:bg-[#966B4D] text-[#0F0F12] hover:text-white transition-colors cursor-pointer rounded-none"
+            className="p-2.5 bg-gray-100 hover:bg-[#007BFF] text-[#0F0F12] hover:text-white transition-colors cursor-pointer rounded-none"
             aria-label={t('modal.close')}
           >
             <X className="w-5 h-5" />
