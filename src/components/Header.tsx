@@ -176,8 +176,8 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* RIGHT SIDE: LANGUAGE SWITCHER -> SOCIAL -> WHATSAPP -> SHOPPING CART */}
-        <div className="hidden xl:flex items-center space-x-7 text-[#111111]">
+        {/* RIGHT SIDE: LANGUAGE SWITCHER -> SOCIAL -> WHATSAPP */}
+        <div className="hidden lg:flex items-center space-x-4 xl:space-x-7 text-[#111111]">
           
           {/* LANGUAGE SWITCHER: DE / EN */}
           <div className="flex items-center space-x-1.5 border border-gray-200/90 bg-gray-50/50 px-2.5 py-1 text-[11px] font-sans font-bold tracking-widest shadow-2xs">
