@@ -38,7 +38,7 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
     DE: 'Über 15 Jahre Erfahrung in Fotografie, Film, Ton und ganzheitlicher Produktion — in St. Gallen, der gesamten Schweiz und weltweit.', 
     EN: 'Over 15 years of experience in photography, cinema, sound, and end-to-end production — in St. Gallen, across Switzerland, and worldwide.' 
   },
-  'contact.location': { DE: 'Schweiz & International', EN: 'Switzerland & International' },
+  'contact.location': { DE: 'Schweiz - International', EN: 'Switzerland - International' },
   'contact.newsletterPlaceholder': { DE: 'Ihre E-Mail-Adresse', EN: 'Your email address' },
   'contact.newsletterButton': { DE: 'Abonnieren', EN: 'Subscribe' },
   'contact.newsletterSuccess': { DE: 'Vielen Dank fürs Abonnieren. Wir melden uns in Kürze.', EN: 'Thank you for subscribing. We will be in touch shortly.' },
