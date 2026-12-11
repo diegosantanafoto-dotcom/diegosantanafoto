@@ -1,0 +1,37 @@
+{
+  "serverInfo": {
+    "name": "diegosantanafoto-studio",
+    "title": "Diego Santana Foto — Visual Direction, Photography & Digital Studio",
+    "version": "1.0.0"
+  },
+  "description": "Visual direction, editorial photography, cinema production, and digital/AI studio by Diego Santana & Jessi in St. Gallen, Switzerland.",
+  "websiteUrl": "https://diegosantanafoto.com",
+  "documentationUrl": "https://diegosantanafoto.com/llms.txt",
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://diegosantanafoto.com"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_studio_info",
+      "description": "Get studio details, location, languages (DE/EN), and contact channels for diegosantanafoto.com."
+    },
+    {
+      "name": "list_portfolio_categories",
+      "description": "List available photography, cinema, and digital/AI service categories."
+    },
+    {
+      "name": "open_project_briefing",
+      "description": "Open the interactive project briefing form in the browser with an optional project category."
+    }
+  ]
+}

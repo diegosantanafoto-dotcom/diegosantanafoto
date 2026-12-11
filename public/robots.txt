@@ -1,0 +1,9 @@
+# Robots.txt for diegosantanafoto.com — Visual Direction, Photography & Film (St. Gallen, Switzerland)
+User-agent: *
+Allow: /
+
+# AI Content Signals
+Content-Signal: search=yes, ai-train=no
+
+# Sitemap
+Sitemap: https://diegosantanafoto.com/sitemap.xml

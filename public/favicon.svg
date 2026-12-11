@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="22" fill="#0F0F12"/>
+  <text x="64" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="2" fill="#FFFFFF">DS</text>
+  <circle cx="102" cy="26" r="7" fill="#A594F9"/>
+</svg>

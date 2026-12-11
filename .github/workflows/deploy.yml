@@ -1,0 +1,38 @@
+name: Build & Verify Diego Santana Foto
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    name: Build & Verify (Hostinger Auto-Deploy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build project
+        run: npm run build
+
+      - name: Verify production bundle
+        run: |
+          test -f dist/index.html
+          test -f dist/.well-known/mcp/server-card.json
+          test -f dist/llms.txt
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt

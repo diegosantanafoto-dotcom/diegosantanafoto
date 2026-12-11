@@ -1,0 +1,134 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.join(__dirname, '..');
+
+const text = fs.readFileSync(path.join(ROOT, 'src/data/portfolioData.ts'), 'utf8');
+
+// Parse items from portfolioData.ts
+const items = [];
+const regex = /id:\s*['"]([^'"]+)['"][\s\S]*?category:\s*['"]([^'"]+)['"][\s\S]*?imageUrl:\s*['"]([^'"]+)['"]/g;
+let m;
+while ((m = regex.exec(text)) !== null) {
+  items.push({ id: m[1], category: m[2], imageUrl: m[3] });
+}
+
+// 1. FILTER OUT logos, text cards, brand posters, and MASSAGE session photos
+const homeCleanItems = items.filter(item => {
+  const file = item.imageUrl.split('/').pop();
+  const lowerFile = file.toLowerCase();
+  const lowerId = item.id.toLowerCase();
+
+  // Exclude ALL photos from 'marcas' and 'lifestyle' folders for the Home page
+  if (item.category === 'marcas' || item.category === 'lifestyle') return false;
+
+  // Exclude massage / spa session photos as explicitly requested
+  if (lowerId.includes('san07116') || lowerId.includes('san07328') || lowerId.includes('san07341')) return false;
+  if (lowerFile.includes('masaje') || lowerFile.includes('spa')) return false;
+
+  return true;
+});
+
+// 2. DEDUPLICATE PHOTO STEMS (Filter out duplicate URLs and near-identical burst/variant photos)
+function getShotGroupKey(item) {
+  const folder = item.imageUrl.split('/')[2];
+  const filename = item.imageUrl.split('/').pop().split('?')[0];
+  const name = path.parse(filename).name;
+
+  let clean = name
+    .replace(/[\s\-_]+copia.*$/i, '')
+    .replace(/[\s\-_]+editar.*$/i, '')
+    .replace(/[\s\-_]+editada.*$/i, '')
+    .replace(/[\s\-_]+final.*$/i, '')
+    .replace(/[\s\-_]+retocada.*$/i, '')
+    .replace(/\s*\(\d+\)$/, '');
+
+  clean = clean.replace(/\s+\d+$/, '');
+  clean = clean.replace(/([a-z0-9]{2,})[\-_](\d)$/i, '$1');
+
+  return `${folder}/${clean}`.toLowerCase();
+}
+
+const shotGroups = new Map();
+homeCleanItems.forEach(item => {
+  const key = getShotGroupKey(item);
+  if (!shotGroups.has(key)) shotGroups.set(key, []);
+  shotGroups.get(key).push(item);
+});
+
+// Pick the single best representative photo per shot group
+const deduplicatedHomeItems = [];
+for (const [, list] of shotGroups.entries()) {
+  list.sort((a, b) => {
+    const aBad = a.id.includes('copia') || a.imageUrl.includes('copia') || /[\s\-_]\d$/.test(a.id);
+    const bBad = b.id.includes('copia') || b.imageUrl.includes('copia') || /[\s\-_]\d$/.test(b.id);
+    if (aBad && !bBad) return 1;
+    if (!aBad && bBad) return -1;
+    return a.id.length - b.id.length;
+  });
+  deduplicatedHomeItems.push(list[0]);
+}
+
+console.log(`🧹 Deduplicated Home list: ${deduplicatedHomeItems.length} unique photos (massage session excluded).`);
+
+// Helper to get session key for interleaving
+function getSessionKey(item) {
+  const file = item.imageUrl.split('/').pop();
+  const base = file.split('.')[0].split(' ')[0].split('-')[0];
+  return `${item.category}_${base}`;
+}
+
+// 3. VERSION 4: LAYOUT EDITORIAL DE GALERÍA DE AUTOR (COMPOSICIÓN POR TRÍADAS)
+// Organiza las fotos en tríadas armónicas: [Retrato / Moda / Boda] de alto impacto visual
+const excludedModa = ['moda-1-63', 'moda-1-19'];
+const excludedRetratos = ['retratos-1-41', 'retratos-1-22'];
+const excludedBodas = ['bodas-1-24', 'bodas-1-33'];
+
+const poolModa = deduplicatedHomeItems.filter(i => i.category === 'moda' && !excludedModa.includes(i.id)).sort(() => Math.random() - 0.5);
+const poolRetratos = deduplicatedHomeItems.filter(i => i.category === 'retratos' && !excludedRetratos.includes(i.id)).sort(() => Math.random() - 0.5);
+const poolBodas = deduplicatedHomeItems.filter(i => i.category === 'bodas' && !excludedBodas.includes(i.id)).sort(() => Math.random() - 0.5);
+
+// Put previous opening photos back at the end of pools
+const prevModa = deduplicatedHomeItems.find(i => i.id === 'moda-1-63');
+if (prevModa) poolModa.push(prevModa);
+
+const prevRetratos = deduplicatedHomeItems.find(i => i.id === 'retratos-1-41');
+if (prevRetratos) poolRetratos.push(prevRetratos);
+
+const prevBodas = deduplicatedHomeItems.find(i => i.id === 'bodas-1-24');
+if (prevBodas) poolBodas.push(prevBodas);
+
+const finalHomeList = [];
+let turn = 0;
+
+while (poolModa.length > 0 || poolRetratos.length > 0 || poolBodas.length > 0) {
+  // Pattern 1: Moda -> Boda -> Retrato
+  // Pattern 2: Retrato -> Moda -> Boda
+  // Pattern 3: Boda -> Retrato -> Moda
+  const order = turn % 3 === 0
+    ? [poolModa, poolBodas, poolRetratos]
+    : turn % 3 === 1
+    ? [poolRetratos, poolModa, poolBodas]
+    : [poolBodas, poolRetratos, poolModa];
+
+  for (const pool of order) {
+    if (pool.length > 0) {
+      finalHomeList.push(pool.shift());
+    }
+  }
+
+  turn++;
+}
+
+console.log(`✅ Generated Home List (Versión 4: Galería de Autor por Tríadas) with ${finalHomeList.length} items.`);
+
+// Export home list IDs to homeGalleryData.ts
+const fileContent = `// AUTO-GENERATED by scripts/generate-home-order.js — DO NOT EDIT MANUALLY
+export const HOME_GALLERY_IDS: string[] = ${JSON.stringify(finalHomeList.map(i => i.id), null, 2)};
+`;
+
+fs.writeFileSync(path.join(ROOT, 'src/data/homeGalleryData.ts'), fileContent, 'utf8');
+console.log('✅ Wrote src/data/homeGalleryData.ts');

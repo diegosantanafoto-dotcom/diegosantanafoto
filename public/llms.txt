@@ -1,0 +1,26 @@
+# Diego Santana Foto — diegosantanafoto.com
+
+> Visual direction, editorial photography, cinema production, and digital/AI studio founded by Diego Santana & Jessi in St. Gallen, Switzerland. Serving Switzerland & worldwide clients in German (DE) and English (EN).
+
+## Core Services
+
+- [Portfolio](https://diegosantanafoto.com/portfolio): Editorial weddings, lifestyle, portraits, fashion, and brand campaigns.
+- [Projects & Studio Notes](https://diegosantanafoto.com/projects): Editorial journal, lighting methodology, medium format production, and color workflow.
+- [Videos & Cinema](https://diegosantanafoto.com/videos): Commercials, brand films, podcasts, fashion spots, and music videos in 4K/6K.
+- [Digital & AI Solutions](https://diegosantanafoto.com/digital): AI assistants, automated booking workflows, bespoke branding, web development, and social media production in CHF.
+
+## Studio, Contact & Legal
+
+- [About Diego & Jessi](https://diegosantanafoto.com/about): Studio background, artistic and technical direction, and operations base in St. Gallen, Switzerland.
+- [Contact & Booking](https://diegosantanafoto.com/contact): Direct project inquiries, consultation booking, and availability in Switzerland & Europe.
+- [Impressum / Legal Notice](https://diegosantanafoto.com/impressum): Swiss commercial and legal operator details (Diego Santana Foto / Diego Santana Visual Studio).
+- [Privacy Policy / Datenschutz](https://diegosantanafoto.com/privacy): Swiss nLPD/FADP & EU GDPR data protection notice.
+
+## Contact Details
+
+- Email: mailto:hallomatices@gmail.com
+- Phone / WhatsApp: tel:+41762155203
+- Location: St. Gallen, Switzerland
+- Facebook: https://www.facebook.com/matices.ch
+- Markdown Alternate: https://diegosantanafoto.com/index.md
+- MCP Server Card: https://diegosantanafoto.com/.well-known/mcp/server-card.json
