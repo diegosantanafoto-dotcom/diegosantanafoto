@@ -12,8 +12,9 @@
 
 - [About Diego Sánchez Santana](https://diegosantanafoto.com/about): Studio background, artistic and technical direction, and operations base in St. Gallen, Switzerland.
 - [Contact & Booking](https://diegosantanafoto.com/contact): Direct project inquiries, consultation booking, and availability in Switzerland & Europe.
-- [Impressum / Legal Notice](https://diegosantanafoto.com/impressum): Swiss commercial and legal operator details (Diego Santana Foto / Diego Santana Visual Studio).
-- [Privacy Policy / Datenschutz](https://diegosantanafoto.com/privacy): Swiss nLPD/FADP & EU GDPR data protection notice.
+- [Impressum / Legal Notice](https://diegosantanafoto.com/impressum): Swiss UWG Art. 3(1)(s) & EU operator details (Diego Sánchez Santana / Diego Santana Foto).
+- [Privacy Policy / Datenschutz](https://diegosantanafoto.com/privacy): Swiss revDSG/nDSG & EU GDPR/ePrivacy compliance notice.
+- [Cookie Policy / Cookies](https://diegosantanafoto.com/cookies): Transparent inventory of essential storage keys and 2-click video player opt-in.
 
 ## Contact Details
 

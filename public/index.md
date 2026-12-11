@@ -28,5 +28,6 @@
 
 - [Impressum (`/impressum`)](https://diegosantanafoto.com/impressum)
 - [Datenschutz / Privacy Policy (`/privacy`)](https://diegosantanafoto.com/privacy)
+- [Cookie Policy (`/cookies`)](https://diegosantanafoto.com/cookies)
 - [Sitemap](https://diegosantanafoto.com/sitemap.xml)
 - [llms.txt](https://diegosantanafoto.com/llms.txt)

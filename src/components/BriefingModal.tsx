@@ -7,13 +7,15 @@ interface BriefingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialType?: string;
+  onOpenLegal?: (tab: 'IMPRESSUM' | 'PRIVACY' | 'COOKIES') => void;
 }
 
-export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, initialType }) => {
+export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, initialType, onOpenLegal }) => {
   const { lang, t } = useLanguage();
   const isDe = lang === 'DE';
 
   const [submitted, setSubmitted] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -218,6 +220,44 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                   className="w-full bg-gray-50 border border-gray-300 focus:border-[#00B5DA] p-3 text-xs font-sans text-[#0F0F12] placeholder-gray-400 outline-none resize-none transition-colors"
                 ></textarea>
               </div>
+
+              {/* GDPR / nDSG CONSENT CHECKBOX */}
+              <label className="flex items-start space-x-2.5 text-[11px] font-sans text-[#555560] leading-relaxed cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  required
+                  checked={privacyAccepted}
+                  onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                  className="mt-0.5 accent-[#0F0F12] cursor-pointer shrink-0"
+                />
+                <span>
+                  {isDe ? (
+                    <>
+                      Ich habe die{' '}
+                      <button
+                        type="button"
+                        onClick={() => onOpenLegal?.('PRIVACY')}
+                        className="underline font-semibold text-[#0F0F12] hover:text-[#00B5DA] cursor-pointer"
+                      >
+                        Datenschutzerklärung
+                      </button>{' '}
+                      zur Kenntnis genommen und bin mit der Verarbeitung meiner Angaben zur Beantwortung meiner Anfrage (DSG / DSGVO) einverstanden. *
+                    </>
+                  ) : (
+                    <>
+                      I acknowledge the{' '}
+                      <button
+                        type="button"
+                        onClick={() => onOpenLegal?.('PRIVACY')}
+                        className="underline font-semibold text-[#0F0F12] hover:text-[#00B5DA] cursor-pointer"
+                      >
+                        Privacy Policy
+                      </button>{' '}
+                      and consent to the processing of my details to respond to my inquiry (FADP / GDPR). *
+                    </>
+                  )}
+                </span>
+              </label>
 
               {/* SUBMIT BUTTON */}
               <button

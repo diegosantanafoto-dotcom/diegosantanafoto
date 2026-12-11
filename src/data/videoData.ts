@@ -39,7 +39,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Stadler IT AG • Moving Films',
         duration: '01:50 min',
         videoUrl: 'https://player.vimeo.com/video/1126177678',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/2068537239-f636742352e41d8283a5c781eae2b285562cec1b469c49ac9155f8e6c4f828b6-d_640x360',
+        thumbnailUrl: '/images/videos/v2-1.jpg',
         description: "Vídeo de presentación corporativa y lanzamiento oficial UEGO'S 2025.",
         specs: {
           camera: 'RED V-Raptor 8K',
@@ -55,8 +55,8 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Stadler IT AG',
         duration: '04:30 min',
         videoUrl: 'https://www.youtube.com/embed/HRl13VpE1tM',
-        thumbnailUrl: 'https://img.youtube.com/vi/HRl13VpE1tM/hqdefault.jpg',
-        description: 'Entrevista y producción audiovisual sobre seguridad, servidores y colaboración IT.',
+        thumbnailUrl: '/images/videos/v1-2.jpg',
+        description: 'Corporate-Interview und Videopodcast über IT-Sicherheit, Server und Zusammenarbeit.',
         specs: {
           camera: 'Sony FX3 Cinema Line',
           resolution: '4K DCI Uncompressed',
@@ -71,7 +71,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Diego Santana Foto',
         duration: '01:30 min',
         videoUrl: 'https://www.youtube.com/embed/YR17Vmzz2Rc',
-        thumbnailUrl: 'https://img.youtube.com/vi/YR17Vmzz2Rc/maxresdefault.jpg',
+        thumbnailUrl: '/images/videos/v3-1.jpg',
         description: 'Teaser cinematográfico de boda para Iris & Dario en Málaga.',
         specs: {
           camera: 'Sony FX Cinema Line',
@@ -96,7 +96,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Moving Films',
         duration: '02:10 min',
         videoUrl: 'https://player.vimeo.com/video/478007185',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/992703208-271da54e1a24dba5a9666be3c3607dc2c232e4af14bae18d87cc84cb2e3c58d7-d_640x360',
+        thumbnailUrl: '/images/videos/v2-3.jpg',
         description: 'Cobertura cinemática de gran apertura comercial y gala en Madrid.',
         specs: {
           camera: 'Sony FX6 Cinema Line',
@@ -112,7 +112,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Moving Films',
         duration: '01:45 min',
         videoUrl: 'https://player.vimeo.com/video/823539920',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/1802057483-249cdef60f4288fca017e446de7e897c949099a5e86f6e5876557480a9b3a65d-d_640x360',
+        thumbnailUrl: '/images/videos/v2-2.jpg',
         description: 'Producción audiovisual y spot documental publicitario para campaña.',
         specs: {
           camera: 'RED V-Raptor 8K VV',
@@ -128,7 +128,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Elite Music',
         duration: '03:20 min',
         videoUrl: 'https://www.youtube.com/embed/if4Tt5wGylQ',
-        thumbnailUrl: 'https://img.youtube.com/vi/if4Tt5wGylQ/hqdefault.jpg',
+        thumbnailUrl: '/images/videos/v1-3.jpg',
         description: 'Videoclip oficial con iluminación de estudio y estética cinemática urbana.',
         specs: {
           camera: 'Sony FX6 Cinema Line',
@@ -153,7 +153,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'CC Único Outlet • Moving Films',
         duration: '00:15 min',
         videoUrl: 'https://player.vimeo.com/video/269572343',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/700517816-ed692b62bea77a499a29ba7795164dbecda63cb68ce20ce57b607dda57984532-d_640',
+        thumbnailUrl: '/images/videos/v3-2.jpg',
         description: 'Spot publicitario con Carolina Cruz para el Centro Comercial Único Outlet.',
         specs: {
           camera: 'Cinema Camera',
@@ -169,7 +169,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Elite Music',
         duration: '03:30 min',
         videoUrl: 'https://www.youtube.com/embed/zC9tjolYhYw',
-        thumbnailUrl: 'https://img.youtube.com/vi/zC9tjolYhYw/maxresdefault.jpg',
+        thumbnailUrl: '/images/videos/v3-3.jpg',
         description: 'Videoclip oficial producido para Elite Music — dirección, iluminación y color.',
         specs: {
           camera: 'Sony FX Cinema Line',
@@ -185,7 +185,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Moving Films',
         duration: '01:30 min',
         videoUrl: 'https://player.vimeo.com/video/647066144',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/1342591596-252e61e071e4745ab0d98f7e2224e0827da35190d8fcb75017a4f5c892a70772-d_640x360',
+        thumbnailUrl: '/images/videos/v1-1.jpg',
         description: 'Spot oficial y cobertura cinematográfica editorial de moda nupcial.',
         specs: {
           camera: 'RED Komodo 6K',
@@ -210,7 +210,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Lucas Briglia',
         duration: '03:45 min',
         videoUrl: 'https://www.youtube.com/embed/vnQojyOSlzM',
-        thumbnailUrl: 'https://img.youtube.com/vi/vnQojyOSlzM/maxresdefault.jpg',
+        thumbnailUrl: '/images/videos/v4-1.jpg',
         description: 'Videoclip y sesión acústica producida para Lucas Briglia.',
         specs: {
           camera: 'Cinema Camera',
@@ -226,7 +226,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'Lucas Briglia',
         duration: '04:00 min',
         videoUrl: 'https://www.youtube.com/embed/N7DpxIDCXCM',
-        thumbnailUrl: 'https://i.ytimg.com/vi/N7DpxIDCXCM/hqdefault.jpg',
+        thumbnailUrl: '/images/videos/v4-2.jpg',
         description: 'Video oficial para Lucas Briglia — dirección audiovisual, iluminación y edición.',
         specs: {
           camera: 'Cinema Camera',
@@ -242,7 +242,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         client: 'CC Único Outlet • Moving Films',
         duration: '00:17 min',
         videoUrl: 'https://player.vimeo.com/video/269570714',
-        thumbnailUrl: 'https://i.vimeocdn.com/video/700516277-699cced9c1a2ad251c946e4d8fc0a971eb5520c93e7bd3a96527fdf6cd85b35a-d_640',
+        thumbnailUrl: '/images/videos/v4-3.jpg',
         description: 'Spot publicitario de Navidad para el Centro Comercial Único Outlet.',
         specs: {
           camera: 'Cinema Camera',

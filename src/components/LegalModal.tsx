@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, FileText, Cookie, Lock } from 'lucide-react';
+import { X, ShieldCheck, FileText, Cookie, Lock, SlidersHorizontal } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export type LegalTab = 'IMPRESSUM' | 'PRIVACY' | 'COOKIES';
@@ -8,15 +8,20 @@ interface LegalModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialTab?: LegalTab;
+  onOpenCookieSettings?: () => void;
 }
 
-export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initialTab = 'IMPRESSUM' }) => {
+export const LegalModal: React.FC<LegalModalProps> = ({
+  isOpen,
+  onClose,
+  initialTab = 'IMPRESSUM',
+  onOpenCookieSettings,
+}) => {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<LegalTab>(initialTab);
 
   const isDe = lang === 'DE';
 
-  // Sync initial tab when modal opens
   React.useEffect(() => {
     setActiveTab(initialTab);
   }, [initialTab, isOpen]);
@@ -97,7 +102,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
 
         {/* TAB CONTENT BODY */}
         <div className="p-6 sm:p-10 space-y-6 overflow-y-auto font-sans text-xs sm:text-sm text-[#444449] leading-relaxed font-light">
-          
+
           {/* TAB 1: IMPRESSUM */}
           {activeTab === 'IMPRESSUM' && (
             <div className="space-y-6 animate-in fade-in duration-150">
@@ -105,35 +110,46 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. Angaben gemäß Schweizer Recht (Impressum)
+                      1. Impressum — Angaben gemäss Art. 3 Abs. 1 lit. s UWG (Schweiz) &amp; EU-Informationspflichten
                     </h3>
                     <p>
-                      Gemäß den Bestimmungen des Schweizerischen Obligationenrechts (OR) und den geltenden Vorschriften für den elektronischen Geschäftsverkehr werden folgende Angaben zum Betreiber dieser Website gemacht:
+                      Nachfolgend erhalten Sie alle gesetzlich vorgeschriebenen Angaben zum verantwortlichen Betreiber dieser Website für die Schweiz und den Europäischen Wirtschaftsraum (EWR / EU):
                     </p>
-                    <div className="mt-3 p-4 bg-gray-50 border border-gray-100 space-y-1 font-mono text-xs text-[#0F0F12]">
-                      <p><strong>Inhaber der Domain & Marke:</strong> Diego Sánchez Santana (diegosantanafoto.com / Diego Santana Visual Studio)</p>
-                      <p><strong>Standort / Sitz:</strong> St. Gallen, Schweiz / Weltweite Einsätze</p>
-                      <p><strong>Kontakt-E-Mail:</strong> diegosantanafoto@gmail.com</p>
+                    <div className="mt-3 p-4 bg-gray-50 border border-gray-200 space-y-1 font-mono text-xs text-[#0F0F12] rounded-none">
+                      <p><strong>Anbieter / Inhaber:</strong> Diego Sánchez Santana — Diego Santana Foto</p>
+                      <p><strong>Rechtsform:</strong> Einzelunternehmen / Freiberuflicher Fotograf &amp; Videograf</p>
+                      <p><strong>Standort / Sitz:</strong> St. Gallen, Kanton St. Gallen, Schweiz</p>
+                      <p><strong>E-Mail:</strong> diegosantanafoto@gmail.com</p>
                       <p><strong>Telefon / WhatsApp:</strong> +41 76 215 52 03</p>
-                      <p><strong>Tätigkeitsfeld:</strong> Kommerzielle Fotografie, audiovisuelle Filmproduktion, Art Direction und digitale Lösungen.</p>
+                      <p><strong>Website:</strong> https://diegosantanafoto.com</p>
+                      <p><strong>Tätigkeitsbereich:</strong> Kommerzielle Fotografie, Video- &amp; Filmproduktion, Art Direction und digitale Lösungen.</p>
                     </div>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Urheberrechte & Geistiges Eigentum
+                      2. Urheberrechte &amp; Geistiges Eigentum
                     </h3>
                     <p>
-                      Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos, Videos, Grafiken oder anderen Dateien auf der Website <strong>diegosantanafoto.com</strong> gehören ausschließlich dem Betreiber oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen.
+                      Die Urheber- und alle anderen Rechte an Inhalten, Fotografien, Videos, Texten, Logos, Grafiken oder Quellcodes auf <strong>diegosantanafoto.com</strong> gehören ausschliesslich Diego Sánchez Santana oder den ausdrücklich genannten Rechtsinhabern. Jede Vervielfältigung, Bearbeitung, Verbreitung oder öffentliche Wiedergabe bedarf der vorherigen schriftlichen Zustimmung.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Haftungsausschluss für Links
+                      3. Haftung für Inhalte &amp; externe Links
                     </h3>
                     <p>
-                      Verweise und Links auf Webseiten Dritter liegen außerhalb unseres Verantwortungsbereichs. Es wird jegliche Verantwortung für solche Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des Nutzers.
+                      Wir erstellen alle Inhalte mit grösster Sorgfalt, übernehmen jedoch keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs; bei Rechtsverletzungen werden entsprechende Links umgehend entfernt.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      4. Verbraucherstreitbeilegung (EU) &amp; Gerichtsstand
+                    </h3>
+                    <p>
+                      Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Es gilt Schweizer Recht unter Ausschluss des UN-Kaufrechts (CISG); für Verbraucher in der EU bleiben zwingende gesetzliche Verbraucherschutzvorschriften ihres Wohnsitzstaates unberührt.
                     </p>
                   </div>
                 </>
@@ -141,35 +157,46 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. Legal Entity & Identification (Impressum - Switzerland)
+                      1. Legal Notice (Impressum) — Swiss UWG Art. 3(1)(s) &amp; EU E-Commerce Disclosures
                     </h3>
                     <p>
-                      In compliance with the Swiss Code of Obligations (OR) and international e-commerce guidelines, the following identifying details of the website owner are provided:
+                      In compliance with Swiss federal law (UWG / Code of Obligations) and European Union transparency obligations, the operator and responsible entity for this website is:
                     </p>
-                    <div className="mt-3 p-4 bg-gray-50 border border-gray-100 space-y-1 font-mono text-xs text-[#0F0F12]">
-                      <p><strong>Domain & Brand Holder:</strong> Diego Sánchez Santana (diegosantanafoto.com / Diego Santana Visual Studio)</p>
-                      <p><strong>Registered Base:</strong> St. Gallen, Switzerland / Worldwide Coverage</p>
-                      <p><strong>Contact Email:</strong> diegosantanafoto@gmail.com</p>
+                    <div className="mt-3 p-4 bg-gray-50 border border-gray-200 space-y-1 font-mono text-xs text-[#0F0F12] rounded-none">
+                      <p><strong>Operator / Owner:</strong> Diego Sánchez Santana — Diego Santana Foto</p>
+                      <p><strong>Legal Status:</strong> Sole Proprietorship / Independent Photographer &amp; Videographer</p>
+                      <p><strong>Domicile:</strong> St. Gallen, Canton of St. Gallen, Switzerland</p>
+                      <p><strong>Email:</strong> diegosantanafoto@gmail.com</p>
                       <p><strong>Phone / WhatsApp:</strong> +41 76 215 52 03</p>
-                      <p><strong>Activity:</strong> Commercial photography, cinema audiovisual production, art direction, and digital solutions.</p>
+                      <p><strong>Website:</strong> https://diegosantanafoto.com</p>
+                      <p><strong>Scope of Activity:</strong> Commercial photography, cinema &amp; video production, art direction, and digital solutions.</p>
                     </div>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Intellectual Property Rights
+                      2. Intellectual Property &amp; Copyright
                     </h3>
                     <p>
-                      All content published on <strong>diegosantanafoto.com</strong> — including photographs, video productions, graphic designs, texts, logos, and source code — is the exclusive property of the owner or licensed third parties. Any unauthorized reproduction, distribution, or transformation is strictly prohibited without prior written consent.
+                      All copyrights and intellectual property rights to photographs, films, texts, graphics, trademarks, and code published on <strong>diegosantanafoto.com</strong> remain the exclusive property of Diego Sánchez Santana or expressly credited rights holders. Reproduction, redistribution, or commercial adaptation requires prior written authorization.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Disclaimer for External Links
+                      3. Liability &amp; External Links
                     </h3>
                     <p>
-                      This website may contain links to third-party websites. <strong>Diego Santana Foto</strong> exercises no control over these websites and assumes no liability for their content, privacy policies, or operational standards.
+                      While all content is curated with utmost care, no warranty is assumed regarding completeness or current accuracy. We hold no control over external third-party links and disclaim liability for their content or privacy practices.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      4. Dispute Resolution (EU) &amp; Applicable Law
+                    </h3>
+                    <p>
+                      We are neither obliged nor willing to participate in consumer dispute resolution proceedings before an arbitration board. Swiss substantive law governs this website (excluding CISG); mandatory consumer protection rights applicable in an EU visitor&apos;s country of habitual residence remain unaffected.
                     </p>
                   </div>
                 </>
@@ -180,12 +207,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
           {/* TAB 2: PRIVACY POLICY */}
           {activeTab === 'PRIVACY' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium flex items-center space-x-2">
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium flex items-center space-x-2 rounded-none">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
                   {isDe
-                    ? 'Konformität mit dem Schweizer Datenschutzgesetz (DSG) und der EU-DSGVO.'
-                    : 'Compliance with the Swiss Federal Act on Data Protection (FADP / nLPD) and EU GDPR.'}
+                    ? 'Konform mit dem revidierten Schweizer Datenschutzgesetz (revDSG / nLPD) sowie der EU-Datenschutz-Grundverordnung (DSGVO / GDPR) und ePrivacy.'
+                    : 'Compliant with the Swiss Federal Act on Data Protection (FADP / revDSG) and EU General Data Protection Regulation (GDPR) & ePrivacy rules.'}
                 </span>
               </div>
 
@@ -193,28 +220,58 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. Datenschutzübersicht
+                      1. Verantwortliche Stelle
                     </h3>
                     <p>
-                      Gestützt auf Artikel 13 der Schweizerischen Bundesverfassung und die datenschutzrechtlichen Bestimmungen des Bundes (Datenschutzgesetz, DSG) hat jede Person Anspruch auf Schutz ihrer Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen Daten. Wir halten diese Bestimmungen strikt ein.
+                      Verantwortlich für die Datenverarbeitung auf <strong>diegosantanafoto.com</strong> im Sinne des Schweizer Datenschutzgesetzes (DSG) und Art. 4 Ziff. 7 DSGVO ist: <strong>Diego Sánchez Santana</strong>, St. Gallen, Schweiz, E-Mail: <strong>diegosantanafoto@gmail.com</strong>, Telefon: <strong>+41 76 215 52 03</strong>.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Erhebung & Verarbeitung personenbezogener Daten
+                      2. Rechtsgrundlagen (Schweiz &amp; EU/EWR)
                     </h3>
                     <p>
-                      Persönliche Daten werden streng vertraulich behandelt und weder an Dritte verkauft noch weitergegeben. Beim Ausfüllen von Formularen (Buchung, Kontakt, Newsletter) erheben wir nur diejenigen Daten, die für die Bearbeitung Ihrer Anfrage oder Projektrealisierung erforderlich sind (z.B. Name, E-Mail-Adresse, Telefonnummer).
+                      Wir verarbeiten Personendaten rechtmässig und zweckgebunden gemäss Art. 6 und 31 DSG (Schweiz) sowie für Besucher aus der EU/dem EWR auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, z. B. für Newsletter und externe Videos), lit. b (Vertragserfüllung / vorvertragliche Projektanfragen) und lit. f (berechtigtes Interesse am sicheren, stabilen Websitebetrieb).
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Ihre Rechte (Auskunft, Berichtigung & Löschung)
+                      3. Hosting, TLS-Verschlüsselung &amp; Server-Logdaten
                     </h3>
                     <p>
-                      Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Kontaktieren Sie uns hierzu unter <strong>diegosantanafoto@gmail.com</strong>.
+                      Diese Website wird bei Hostinger (mit SSL-/TLS-Verschlüsselung via HTTPS) betrieben. Beim Aufruf speichert der Webserver technisch notwendige Zugriffsdaten (IP-Adresse, Datum/Uhrzeit, abgerufene URL, HTTP-Status, Browser-Typ) zur Gewährleistung der Betriebssicherheit und Abwehr von Angriffen (Art. 6 Abs. 1 lit. f DSGVO). Eine Zusammenführung mit anderen Datenquellen findet nicht statt. Alle Schriftarten werden lokal vom eigenen Server geladen — es erfolgt keine Verbindung zu Google Fonts.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      4. Kontakt, Briefing-Formular &amp; Newsletter
+                    </h3>
+                    <p>
+                      Wenn Sie uns per Formular, E-Mail oder WhatsApp kontaktieren oder den Newsletter abonnieren, verarbeiten wir Ihre angegebenen Daten (Name, E-Mail, Telefonnummer, Projektangaben) ausschliesslich zur Bearbeitung Ihres Auftrags bzw. Ihrer Anfrage. Es erfolgt kein Verkauf und keine Weitergabe an unbeteiligte Dritte. Sie können eine erteilte Einwilligung jederzeit per E-Mail widerrufen.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      5. Externe Video-Einbettungen &amp; Drittlandübermittlung (2-Klick-Lösung)
+                    </h3>
+                    <p>
+                      Vorschaubilder auf der Videoseite werden lokal ausgeliefert. Video-Player von <strong>YouTube</strong> (Google Ireland Limited / Google LLC, USA, eingebunden im erweiterten Datenschutzmodus <code>youtube-nocookie.com</code>) und <strong>Vimeo</strong> (Vimeo Inc., USA, mit <code>dnt=1</code>) werden erst geladen, nachdem Sie über das Cookie-Banner oder direkt im Videoplayer eingewilligt haben (Art. 6 Abs. 1 lit. a DSGVO / § 25 TTDSG). Bei Aktivierung können Daten in die USA übermittelt werden; die Absicherung erfolgt über das EU-US bzw. Swiss-US Data Privacy Framework sowie Standardvertragsklauseln nach Art. 16 DSG / Art. 46 DSGVO.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      6. Speicherdauer &amp; Ihre Rechte (Auskunft, Löschung, Beschwerderecht)
+                    </h3>
+                    <p>
+                      Personenbezogene Daten werden nur so lange gespeichert, wie dies für den jeweiligen Zweck oder aufgrund gesetzlicher Aufbewahrungspflichten (z. B. 10 Jahre gemäss Schweizer OR) erforderlich ist. Sie haben das Recht auf Auskunft (Art. 25 DSG / Art. 15 DSGVO), Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenherausgabe/-übertragbarkeit sowie Widerspruch und jederzeitigen Widerruf erteilter Einwilligungen unter <strong>diegosantanafoto@gmail.com</strong>.
+                    </p>
+                    <p className="mt-2">
+                      Zudem besteht ein Beschwerderecht beim <strong>Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)</strong>, Feldeggweg 1, 3003 Bern, Schweiz, oder bei der zuständigen EU-Datenschutzaufsichtsbehörde Ihres Wohnsitzes.
                     </p>
                   </div>
                 </>
@@ -222,28 +279,58 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. Privacy Overview
+                      1. Data Controller
                     </h3>
                     <p>
-                      Based on Article 13 of the Swiss Federal Constitution and the provisions of Swiss federal data protection legislation (Data Protection Act, FADP/DSG), every person has the right to privacy and protection against misuse of personal data. We strictly adhere to these principles.
+                      The controller responsible for data processing on <strong>diegosantanafoto.com</strong> under the Swiss Federal Act on Data Protection (FADP / revDSG) and Art. 4(7) EU GDPR is: <strong>Diego Sánchez Santana</strong>, St. Gallen, Switzerland, Email: <strong>diegosantanafoto@gmail.com</strong>, Phone: <strong>+41 76 215 52 03</strong>.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Collection & Processing of Personal Data
+                      2. Legal Bases (Switzerland &amp; EU/EEA)
                     </h3>
                     <p>
-                      Personal data is treated strictly confidentially and will never be sold or transferred to third parties. When completing inquiry forms (briefing, contact, newsletter), we collect only the information necessary to fulfill your request or produce your visual project (name, email address, phone number).
+                      Personal data is processed lawfully and strictly for defined purposes in accordance with Articles 6 and 31 of the Swiss FADP, and for EU/EEA visitors on the legal bases of Art. 6(1)(a) GDPR (explicit consent for optional external video embeds and newsletter), Art. 6(1)(b) (contractual performance and pre-contractual project inquiries), and Art. 6(1)(f) (legitimate interest in secure, reliable website operation).
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Your Rights (Access, Correction & Deletion)
+                      3. Hosting, TLS Encryption &amp; Server Log Files
                     </h3>
                     <p>
-                      You have the right to request free information at any time about your stored personal data, its origin, recipient, and the purpose of data processing, as well as the right to correction or deletion of such data. Contact us at <strong>diegosantanafoto@gmail.com</strong>.
+                      This site is hosted on Hostinger with full HTTPS/TLS transport encryption. Technical access logs (IP address, timestamp, requested URL, status code, user agent) are processed solely to guarantee security and system stability (Art. 6(1)(f) GDPR). Web fonts are self-hosted directly from our domain — no visitor IP address is transmitted to Google Fonts.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      4. Contact Forms, Briefings &amp; Newsletter
+                    </h3>
+                    <p>
+                      Data submitted via project briefings, email, WhatsApp, or newsletter subscription (name, email, phone number, project brief) is processed exclusively to respond to your inquiry or manage your visual production. Personal data is never sold or shared with unauthorized third parties, and consent may be revoked at any time via email.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      5. External Video Players &amp; International Transfers (2-Click Privacy Gate)
+                    </h3>
+                    <p>
+                      Video preview thumbnails are cached and served locally. External players from <strong>YouTube</strong> (Google Ireland Limited / Google LLC, USA, using privacy-enhanced <code>youtube-nocookie.com</code>) and <strong>Vimeo</strong> (Vimeo Inc., USA, with <code>dnt=1</code>) remain blocked until you explicitly consent via the cookie banner or the 2-click player gate (Art. 6(1)(a) GDPR). US transfers rely on the EU-US / Swiss-US Data Privacy Framework and Standard Contractual Clauses under Art. 16 Swiss FADP / Art. 46 GDPR.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
+                      6. Retention &amp; Your Rights (Access, Erasure, Supervisory Authorities)
+                    </h3>
+                    <p>
+                      Personal data is retained only as long as needed for its stated purpose or mandatory Swiss statutory retention periods (e.g., 10 years under the Swiss Code of Obligations). You hold full rights to access (Art. 25 FADP / Art. 15 GDPR), rectification, erasure, restriction, data portability, objection, and withdrawal of consent by contacting <strong>diegosantanafoto@gmail.com</strong>.
+                    </p>
+                    <p className="mt-2">
+                      You also have the right to lodge a complaint with the <strong>Swiss Federal Data Protection and Information Commissioner (FDPIC / EDÖB)</strong>, Feldeggweg 1, 3003 Bern, Switzerland, or your competent EU Data Protection Authority.
                     </p>
                   </div>
                 </>
@@ -258,60 +345,106 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. Was sind Cookies?
+                      1. Cookie- &amp; Speicher-Transparenz (ePrivacy / TTDSG &amp; DSG)
                     </h3>
                     <p>
-                      Cookies sind kleine Textdateien, die beim Besuch von <strong>diegosantanafoto.com</strong> auf Ihrem Endgerät abgelegt werden. Sie dienen dazu, die Benutzererfahrung reibungslos, flüssig und sicher zu gestalten sowie Ihre bevorzugte Spracheinstellung zu speichern.
+                      <strong>diegosantanafoto.com</strong> setzt keine Werbe-, Tracking- oder Analytics-Cookies ein. Wir verwenden lediglich minimalen lokalen Browserspeicher für essenzielle Funktionen sowie – ausschliesslich nach Ihrer Einwilligung – externe Video-Einbettungen beim Abspielen.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Verwendete Cookies
+                      2. Verzeichnis der eingesetzten Speicher-Einträge &amp; Dienste
                     </h3>
-                    <div className="space-y-2 pl-4 border-l-2 border-gray-200">
-                      <p><strong>Notwendige funktionale Cookies:</strong> Ermöglichen die grundlegende Navigation, Sprachauswahl (DE/EN) und Darstellung visueller Inhalte.</p>
-                      <p><strong>Performance & Medien:</strong> Stellen das flüssige Laden und Abspielen eingebetteter Videoformate (z.B. Vimeo/YouTube) sicher.</p>
+                    <div className="space-y-3">
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]"><code>dsf_lang</code> — Notwendig (Lokal / First-Party)</p>
+                        <p className="text-xs text-[#555560] mt-1">Speichert die gewählte Website-Sprache (DE oder EN). Speicherdauer: dauerhaft bis zur Löschung. Kein Personenbezug.</p>
+                      </div>
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]"><code>dsf_cookie_consent</code> — Notwendig (Lokal / First-Party)</p>
+                        <p className="text-xs text-[#555560] mt-1">Dokumentiert Ihre gewählten Datenschutz-Präferenzen und Einwilligungszeitstempel gemäss Art. 7 DSGVO / DSG.</p>
+                      </div>
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]">YouTube-Nocookie &amp; Vimeo Player (<code>dnt=1</code>) — Optional (Externe Medien)</p>
+                        <p className="text-xs text-[#555560] mt-1">Wird nur nach ausdrücklicher Zustimmung (Opt-in) geladen. Bei Ablehnung bleiben Videos durch eine 2-Klick-Schranke geschützt.</p>
+                      </div>
                     </div>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Verwaltung von Cookies
+                      3. Einwilligung jederzeit ändern oder widerrufen
                     </h3>
-                    <p>
-                      Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben oder generell ausschließen.
+                    <p className="mb-4">
+                      Gemäss Art. 7 Abs. 3 DSGVO können Sie Ihre Entscheidung jederzeit genauso einfach widerrufen oder anpassen, wie Sie sie erteilt haben:
                     </p>
+                    {onOpenCookieSettings && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenCookieSettings();
+                        }}
+                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-outfit font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" />
+                        <span>Cookie-Einstellungen öffnen</span>
+                      </button>
+                    )}
                   </div>
                 </>
               ) : (
                 <>
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      1. What are Cookies?
+                      1. Cookie &amp; Storage Transparency (EU ePrivacy &amp; Swiss FADP)
                     </h3>
                     <p>
-                      Cookies are small text files stored on your device when you visit <strong>diegosantanafoto.com</strong>. They serve to ensure a smooth, fluid, and secure user experience, as well as preserving your preferred language settings.
+                      <strong>diegosantanafoto.com</strong> uses zero advertising, tracking, or analytics cookies. We rely strictly on minimal essential browser storage and—only upon your explicit opt-in—external cinema video embeds.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      2. Types of Cookies Used
+                      2. Inventory of Active Storage Keys &amp; Third-Party Services
                     </h3>
-                    <div className="space-y-2 pl-4 border-l-2 border-gray-200">
-                      <p><strong>Essential Functional Cookies:</strong> Enable core navigation, language selection (DE/EN), and high-resolution visual display.</p>
-                      <p><strong>Performance & Media:</strong> Ensure smooth streaming and playback of embedded cinema showreel players (e.g. Vimeo/YouTube).</p>
+                    <div className="space-y-3">
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]"><code>dsf_lang</code> — Strictly Necessary (Local / First-Party)</p>
+                        <p className="text-xs text-[#555560] mt-1">Preserves your selected site language (DE or EN). Duration: persistent until cleared. Contains no personal identifiers.</p>
+                      </div>
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]"><code>dsf_cookie_consent</code> — Strictly Necessary (Local / First-Party)</p>
+                        <p className="text-xs text-[#555560] mt-1">Records your privacy preferences and timestamp as proof of consent under Art. 7 GDPR / Swiss FADP.</p>
+                      </div>
+                      <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-none">
+                        <p className="font-bold text-[#0F0F12]">YouTube-Nocookie &amp; Vimeo Player (<code>dnt=1</code>) — Optional (External Media)</p>
+                        <p className="text-xs text-[#555560] mt-1">Loaded only upon explicit opt-in consent. Without consent, embedded videos remain blocked behind a 2-click privacy gate.</p>
+                      </div>
                     </div>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-[#0F0F12] font-outfit uppercase tracking-wider mb-2">
-                      3. Managing Cookies
+                      3. Withdraw or Modify Consent Anytime
                     </h3>
-                    <p>
-                      You can configure your browser to inform you about the setting of cookies and choose to accept or decline cookies on an individual or universal basis.
+                    <p className="mb-4">
+                      Under Art. 7(3) GDPR, withdrawing or updating your consent is as easy as granting it:
                     </p>
+                    {onOpenCookieSettings && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenCookieSettings();
+                        }}
+                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-outfit font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" />
+                        <span>Open Cookie Settings</span>
+                      </button>
+                    )}
                   </div>
                 </>
               )}

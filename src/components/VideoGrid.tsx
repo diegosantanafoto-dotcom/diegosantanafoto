@@ -3,6 +3,7 @@ import { VIDEO_SECTIONS } from '../data/videoData';
 import type { VideoItem } from '../data/videoData';
 import { Play, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { PrivacyVideoEmbed } from './PrivacyVideoEmbed';
 
 interface VideoGridProps {
   onOpenBooking: (type?: string) => void;
@@ -13,12 +14,6 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
 
   const isDe = lang === 'DE';
-
-  // HELPER TO CONVERT YOUTUBE URL TO AUTOPLAY WITH FULLSCREEN & SHARE CONTROLS
-  const getCleanAutoplayEmbedUrl = (url: string) => {
-    const separator = url.includes('?') ? '&' : '?';
-    return `${url}${separator}autoplay=1&controls=1&rel=0&playsinline=1`;
-  };
 
   const getCategoryBadge = (cat: string) => {
     const c = cat.toUpperCase();
@@ -170,13 +165,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-5xl aspect-[16/9] bg-black rounded-none shadow-2xl overflow-hidden border-0 cursor-default"
           >
-            <iframe
-              src={getCleanAutoplayEmbedUrl(selectedVideo.videoUrl)}
-              title={selectedVideo.title}
-              className="w-full h-full border-0 outline-none"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
+            <PrivacyVideoEmbed url={selectedVideo.videoUrl} title={selectedVideo.title} />
           </div>
 
         </div>

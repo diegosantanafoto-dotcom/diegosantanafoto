@@ -5,19 +5,26 @@ import { useLanguage } from '../context/LanguageContext';
 interface ContactDockProps {
   onOpenBooking: (type?: string) => void;
   onOpenLegal?: (tab?: 'IMPRESSUM' | 'PRIVACY' | 'COOKIES') => void;
+  onOpenCookieSettings?: () => void;
   onSelectTab?: (tab: 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO') => void;
 }
 
-export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenLegal, onSelectTab }) => {
+export const ContactDock: React.FC<ContactDockProps> = ({
+  onOpenBooking,
+  onOpenLegal,
+  onOpenCookieSettings,
+  onSelectTab,
+}) => {
   const { lang, t } = useLanguage();
   const [quickEmail, setQuickEmail] = useState('');
+  const [newsletterConsent, setNewsletterConsent] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
 
   const isDe = lang === 'DE';
 
   const handleQuickSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (quickEmail) setSubscribed(true);
+    if (quickEmail && newsletterConsent) setSubscribed(true);
   };
 
   return (
@@ -66,25 +73,64 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
             </div>
           </div>
 
-          {/* QUICK NEWSLETTER INPUT */}
+          {/* QUICK NEWSLETTER INPUT WITH CONSENT */}
           <div className="pt-6 max-w-md mx-auto">
             {!subscribed ? (
-              <form onSubmit={handleQuickSubscribe} className="flex border-b border-gray-300 focus-within:border-[#0F0F12] py-2">
-                <input
-                  type="email"
-                  required
-                  value={quickEmail}
-                  onChange={(e) => setQuickEmail(e.target.value)}
-                  placeholder={t('contact.newsletterPlaceholder')}
-                  className="flex-1 bg-transparent text-xs font-sans font-medium text-[#0F0F12] placeholder-gray-400 outline-none"
-                />
-                <button
-                  type="submit"
-                  className="text-xs font-sans font-bold text-[#0F0F12] hover:text-gray-500 uppercase tracking-widest pl-2 cursor-pointer flex items-center space-x-1"
-                >
-                  <span>{t('contact.newsletterButton')}</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
+              <form onSubmit={handleQuickSubscribe} className="space-y-3 text-left">
+                <div className="flex border-b border-gray-300 focus-within:border-[#0F0F12] py-2">
+                  <input
+                    type="email"
+                    required
+                    value={quickEmail}
+                    onChange={(e) => setQuickEmail(e.target.value)}
+                    placeholder={t('contact.newsletterPlaceholder')}
+                    className="flex-1 bg-transparent text-xs font-sans font-medium text-[#0F0F12] placeholder-gray-400 outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="text-xs font-sans font-bold text-[#0F0F12] hover:text-gray-500 uppercase tracking-widest pl-2 cursor-pointer flex items-center space-x-1"
+                  >
+                    <span>{t('contact.newsletterButton')}</span>
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <label className="flex items-start space-x-2 text-[10px] font-sans text-gray-500 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={newsletterConsent}
+                    onChange={(e) => setNewsletterConsent(e.target.checked)}
+                    className="mt-0.5 accent-[#0F0F12] cursor-pointer shrink-0"
+                  />
+                  <span>
+                    {isDe ? (
+                      <>
+                        Einverstanden mit der Zusendung per E-Mail gemäss{' '}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLegal?.('PRIVACY')}
+                          className="underline hover:text-[#0F0F12] cursor-pointer"
+                        >
+                          Datenschutzerklärung
+                        </button>{' '}
+                        (jederzeit widerrufbar).
+                      </>
+                    ) : (
+                      <>
+                        I consent to email updates per the{' '}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLegal?.('PRIVACY')}
+                          className="underline hover:text-[#0F0F12] cursor-pointer"
+                        >
+                          Privacy Policy
+                        </button>{' '}
+                        (revocable anytime).
+                      </>
+                    )}
+                  </span>
+                </label>
               </form>
             ) : (
               <p className="text-xs font-sans text-[#0F0F12] font-bold">
@@ -216,6 +262,15 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
             >
               {t('legal.cookies')}
             </a>
+            {onOpenCookieSettings && (
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="hover:text-[#0F0F12] underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                {t('legal.cookieSettings')}
+              </button>
+            )}
           </div>
         </div>
 

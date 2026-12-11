@@ -9,6 +9,8 @@ import { ContactDock } from './components/ContactDock';
 import { BriefingModal } from './components/BriefingModal';
 import { LegalModal } from './components/LegalModal';
 import type { LegalTab } from './components/LegalModal';
+import { CookieBanner } from './components/CookieBanner';
+import { useConsent } from './context/ConsentContext';
 
 type AppTab = 'HOME' | 'PORTFOLIO' | 'VÍDEOS' | 'DIGITAL' | '+INFO';
 
@@ -42,7 +44,9 @@ export function App() {
   const [bookingModalOpen, setBookingModalOpen] = useState<boolean>(false);
   const [bookingInitialType, setBookingInitialType] = useState<string | undefined>(undefined);
 
-  // LEGAL MODAL STATE (SWISS nLPD & COMPLIANCE)
+  const { openPreferences } = useConsent();
+
+  // LEGAL MODAL STATE (SWISS nLPD & EU GDPR COMPLIANCE)
   const [legalModalOpen, setLegalModalOpen] = useState<boolean>(Boolean(initialRoute.legalTab));
   const [legalInitialTab, setLegalInitialTab] = useState<LegalTab>(initialRoute.legalTab || 'IMPRESSUM');
 
@@ -159,6 +163,7 @@ export function App() {
       <ContactDock
         onOpenBooking={handleOpenBooking}
         onOpenLegal={handleOpenLegal}
+        onOpenCookieSettings={openPreferences}
         onSelectTab={handleSelectTab}
       />
 
@@ -167,14 +172,19 @@ export function App() {
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         initialType={bookingInitialType}
+        onOpenLegal={handleOpenLegal}
       />
 
-      {/* SWISS COMPLIANCE LEGAL MODAL (nLPD / FADP, IMPRESSUM & COOKIES) */}
+      {/* SWISS nDSG & EU GDPR LEGAL MODAL (IMPRESSUM, PRIVACY & COOKIES) */}
       <LegalModal
         isOpen={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
         initialTab={legalInitialTab}
+        onOpenCookieSettings={openPreferences}
       />
+
+      {/* SWISS & EU PRIVACY / COOKIE CONSENT BANNER & PREFERENCES POPUP */}
+      <CookieBanner onOpenLegal={handleOpenLegal} />
 
     </div>
   );

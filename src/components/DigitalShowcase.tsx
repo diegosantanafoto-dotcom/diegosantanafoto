@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Cpu, Palette, Globe, Share2, CheckCircle2, ArrowRight, Layers, Sparkles, X, Check, Camera, Zap, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { PrivacyVideoEmbed } from './PrivacyVideoEmbed';
 
 interface DigitalService {
   id: string;
@@ -1044,13 +1045,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-5xl aspect-[16/9] bg-black shadow-2xl overflow-hidden cursor-default border border-white/20"
           >
-            <iframe
-              src={previewVideoUrl}
-              title="Showcase Video"
-              className="w-full h-full border-0 outline-none"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
+            <PrivacyVideoEmbed url={previewVideoUrl} title="Showcase Video" />
           </div>
         </div>
       )}

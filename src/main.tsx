@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { LanguageProvider } from './context/LanguageContext'
+import { ConsentProvider } from './context/ConsentContext'
 import { registerStudioWebMcpTools } from './utils/webmcp'
 
 registerStudioWebMcpTools()
@@ -10,7 +11,9 @@ registerStudioWebMcpTools()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LanguageProvider>
-      <App />
+      <ConsentProvider>
+        <App />
+      </ConsentProvider>
     </LanguageProvider>
   </StrictMode>,
 )

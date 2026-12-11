@@ -105,12 +105,13 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'booking.backBtn': { DE: 'Zurück zur Website', EN: 'Back to Website' },
 
   // Legal
-  'legal.badge': { DE: 'Schweizer Rechtskonformität (DSG / nLPD & DSGVO)', EN: 'Swiss Legal Compliance (nLPD / FADP & GDPR)' },
+  'legal.badge': { DE: 'Schweiz (DSG / nLPD) & EU (DSGVO / ePrivacy)', EN: 'Switzerland (FADP / nDSG) & EU (GDPR / ePrivacy)' },
   'legal.title': { DE: 'Rechtliche Hinweise & Datenschutz', EN: 'Legal Notice & Privacy' },
-  'legal.subtitle': { DE: 'diegosantanafoto.com • St. Gallen, Schweiz & Weltweit', EN: 'diegosantanafoto.com • St. Gallen, Switzerland & Worldwide' },
+  'legal.subtitle': { DE: 'diegosantanafoto.com • St. Gallen, Schweiz & EU/EWR', EN: 'diegosantanafoto.com • St. Gallen, Switzerland & EU/EEA' },
   'legal.impressum': { DE: 'Impressum', EN: 'Legal Notice / Impressum' },
   'legal.privacy': { DE: 'Datenschutz', EN: 'Privacy Policy' },
-  'legal.cookies': { DE: 'Cookies', EN: 'Cookie Policy' }
+  'legal.cookies': { DE: 'Cookies', EN: 'Cookie Policy' },
+  'legal.cookieSettings': { DE: 'Cookie-Einstellungen', EN: 'Cookie Settings' }
 };
 
 const LanguageContext = createContext<LanguageContextType>({
