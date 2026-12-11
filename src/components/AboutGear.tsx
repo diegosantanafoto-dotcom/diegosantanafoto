@@ -19,15 +19,15 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* EDITORIAL SINGLE PORTRAIT OF DIEGO SÁNCHEZ SANTANA */}
-          <div className="lg:col-span-5 relative group">
+          <div className="lg:col-span-5 relative group max-w-md mx-auto lg:mx-0 w-full">
             
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-none shadow-xl bg-gray-200 relative border-0">
+            <div className="w-full overflow-hidden rounded-none shadow-xl bg-gray-200 relative border-0">
               <img
                 src="/images/team/diego-santana.jpg"
                 alt="Diego Sánchez Santana — Diego Santana Foto"
-                className="w-full h-full object-cover object-top rounded-none hover:scale-105 transition-all duration-700 select-none cursor-default"
+                className="w-full h-auto block rounded-none hover:scale-105 transition-all duration-700 select-none cursor-default"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white pointer-events-none">
                 <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#A594F9]">
                   {t('about.role')}
                 </span>
