@@ -458,7 +458,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
   ];
 
   return (
-    <section id="digital" className="pt-32 sm:pt-36 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#111111]">
+    <section id="digital" className="pt-36 sm:pt-44 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#111111]">
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-20 relative z-10">
         
         {/* UNIFIED EDITORIAL HEADER */}

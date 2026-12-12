@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { LATEST_JOURNAL_SESSION } from '../data/journalData';
 import type { PortfolioItem } from '../data/portfolioData';
 import { LightboxModal } from './LightboxModal';
@@ -9,6 +9,28 @@ interface LatestSessionBlogProps {
   onOpenBooking: (type?: string) => void;
 }
 
+function useMasonryColumnCount(): number {
+  const [cols, setCols] = useState<number>(() => {
+    if (typeof window === 'undefined') return 4;
+    if (window.innerWidth >= 1024) return 4;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  });
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth >= 1024) setCols(4);
+      else if (window.innerWidth >= 640) setCols(2);
+      else setCols(1);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return cols;
+}
+
 export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBooking }) => {
   const { lang } = useLanguage();
   const isDe = lang === 'DE';
@@ -16,17 +38,29 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const session = LATEST_JOURNAL_SESSION;
   const items = session.galleryImages;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const colCount = useMasonryColumnCount();
 
-  // Build flat global index lookup so clicking inside any Model/Color group opens the continuous Lightbox seamlessly
-  const groupOffsets = useMemo(() => {
-    const offsets: number[] = [];
-    let running = 0;
-    for (const grp of session.imageGroups) {
-      offsets.push(running);
-      running += grp.images.length;
-    }
-    return offsets;
-  }, [session.imageGroups]);
+  // Pack all 129 Model+Color ordered photos into shortest columns left-to-right so groups stay strictly together top-to-bottom without leaving empty white gaps
+  const columns = useMemo(() => {
+    const buckets: { imageUrl: string; globalIdx: number }[][] = Array.from(
+      { length: colCount },
+      () => []
+    );
+    const heights = new Array(colCount).fill(0);
+
+    items.forEach((img, globalIdx) => {
+      let shortest = 0;
+      for (let c = 1; c < colCount; c++) {
+        if (heights[c] < heights[shortest]) {
+          shortest = c;
+        }
+      }
+      buckets[shortest].push({ imageUrl: img.imageUrl, globalIdx });
+      heights[shortest] += img.isHorizontal ? 2 / 3 : 3 / 2;
+    });
+
+    return buckets;
+  }, [items, colCount]);
 
   const galleryAsPortfolioItems: PortfolioItem[] = useMemo(
     () =>
@@ -57,52 +91,45 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-12 sm:space-y-14 pt-1">
-      {/* FULL-WIDTH BALANCED EDITORIAL INTRO IN CORMORANT GARAMOND ALIGNED ABOVE THE 4-COLUMN GRID */}
-      <div className="w-full">
+    <div className="relative space-y-12 sm:space-y-14 pt-2">
+      {/* FULL-WIDTH SINGLE-COLUMN EDITORIAL INTRO IN CORMORANT GARAMOND */}
+      <div className="w-full space-y-4">
         <h1 className="sr-only">{isDe ? session.titleDe : session.titleEn}</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-start">
-          {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
-            <h2
-              key={pIdx}
-              className="font-cormorant font-normal text-xl sm:text-2xl lg:text-[26px] text-[#111111] leading-[1.45] tracking-normal"
-            >
-              {paragraph}
-            </h2>
-          ))}
-        </div>
+        {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
+          <h2
+            key={pIdx}
+            className="w-full font-cormorant font-normal text-xl sm:text-2xl lg:text-[27px] text-[#111111] leading-[1.45] tracking-normal"
+          >
+            {paragraph}
+          </h2>
+        ))}
       </div>
 
-      {/* 4-COLUMN BORDERLESS SHARP-CORNER MASONRY GROUPED STRICTLY BY MODEL & COLOR */}
-      <div className="space-y-12 sm:space-y-16">
-        {session.imageGroups.map((group, gIdx) => {
-          const offset = groupOffsets[gIdx] || 0;
-          return (
-            <div
-              key={group.id}
-              className="columns-1 sm:columns-2 lg:columns-4 gap-6 space-y-6"
-            >
-              {group.images.map((img, idx) => {
-                const globalIdx = offset + idx;
-                return (
-                  <div
-                    key={img.imageUrl}
-                    onClick={() => setLightboxIndex(globalIdx)}
-                    className="break-inside-avoid cursor-pointer group overflow-hidden rounded-none border-0 shadow-none bg-transparent"
-                  >
-                    <img
-                      src={img.imageUrl}
-                      alt={`${isDe ? session.titleDe : session.titleEn} — ${globalIdx + 1}`}
-                      loading={globalIdx < 12 ? 'eager' : 'lazy'}
-                      className="w-full h-auto block rounded-none border-0 transition-opacity duration-300 group-hover:opacity-90"
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+      {/* CONTINUOUS GAP-FREE 4-COLUMN MASONRY ORDERED SEQUENTIALLY BY MODEL & COLOR */}
+      <div
+        className={`grid gap-6 items-start ${
+          colCount === 4 ? 'grid-cols-4' : colCount === 2 ? 'grid-cols-2' : 'grid-cols-1'
+        }`}
+      >
+        {columns.map((colItems, colIdx) => (
+          <div key={colIdx} className="space-y-6">
+            {colItems.map(({ imageUrl, globalIdx }) => (
+              <div
+                key={imageUrl}
+                onClick={() => setLightboxIndex(globalIdx)}
+                className="cursor-pointer group overflow-hidden rounded-none border-0 shadow-none bg-transparent"
+              >
+                <img
+                  src={imageUrl}
+                  alt={`${isDe ? session.titleDe : session.titleEn} — ${globalIdx + 1}`}
+                  loading={globalIdx < 16 ? 'eager' : 'lazy'}
+                  className="w-full h-auto block rounded-none border-0 transition-opacity duration-300 group-hover:opacity-90"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
 
       {/* QUIET EDITORIAL CTA BELOW PROJECT GALLERY */}

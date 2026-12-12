@@ -47,7 +47,7 @@ export const HomeGallery: React.FC<HomeGalleryProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <section id="home-gallery" className="pt-28 sm:pt-32 pb-20 bg-white w-full relative">
+    <section id="home-gallery" className="pt-36 sm:pt-44 pb-20 bg-white w-full relative">
       <h1 className="sr-only">
         Diego Santana Foto — Visuelle Regie, Redaktionelle Fotografie &amp; Filmproduktion in St. Gallen, Schweiz
       </h1>

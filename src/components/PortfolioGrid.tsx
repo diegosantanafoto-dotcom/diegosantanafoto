@@ -59,7 +59,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   };
 
   return (
-    <section id="portfolio" className="pt-28 sm:pt-32 pb-20 bg-white w-full relative">
+    <section id="portfolio" className="pt-36 sm:pt-44 pb-20 bg-white w-full relative">
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 relative z-10">
         
         {/* CLEAN TEXT-ONLY CATEGORY FILTERS */}
