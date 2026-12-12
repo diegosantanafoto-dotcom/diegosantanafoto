@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
         ? 'bg-white py-5 border-b border-gray-100'
         : isScrolled
           ? 'glass-header-clean py-4 shadow-xs'
-          : 'bg-white py-10 sm:py-12'
+          : 'bg-white pt-12 pb-8 sm:pt-14 sm:pb-10'
     }`}>
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 flex items-center justify-between">
         

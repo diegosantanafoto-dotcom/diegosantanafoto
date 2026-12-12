@@ -50,7 +50,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenLegal }) => {
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{isDe ? 'Datenschutz · Schweiz (DSG) & EU (DSGVO)' : 'Privacy · Switzerland (FADP) & EU (GDPR)'}</span>
             </div>
-            <h3 className="text-base sm:text-lg font-extrabold font-outfit text-[#0F0F12]">
+            <h3 className="text-xl sm:text-2xl font-medium font-cormorant text-[#111111]">
               {isDe ? 'Ihre Privatsphäre- & Cookie-Einstellungen' : 'Your Privacy & Cookie Preferences'}
             </h3>
             <p className="text-xs font-sans text-[#555560] leading-relaxed max-w-3xl">
@@ -151,7 +151,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenLegal }) => {
             <button
               type="button"
               onClick={() => setShowDetails(!showDetails)}
-              className="px-4 py-2.5 border border-gray-300 bg-white hover:border-[#00B5DA] text-[#0F0F12] text-[11px] font-sans font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-none inline-flex items-center space-x-1.5"
+              className="px-4 py-2.5 border border-gray-300 bg-white hover:border-[#00B5DA] text-[#0F0F12] text-[11px] font-sans font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer rounded-none inline-flex items-center space-x-1.5"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{showDetails ? (isDe ? 'Weniger' : 'Hide') : (isDe ? 'Einstellungen' : 'Preferences')}</span>
@@ -160,7 +160,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenLegal }) => {
             <button
               type="button"
               onClick={acceptEssentialOnly}
-              className="px-5 py-2.5 border border-[#0F0F12] bg-white hover:bg-gray-100 text-[#0F0F12] text-[11px] font-outfit font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-none"
+              className="px-5 py-2.5 border border-[#0F0F12] bg-white hover:bg-gray-100 text-[#0F0F12] text-[11px] font-sans font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer rounded-none"
             >
               {isDe ? 'Nur Notwendige' : 'Essential Only'}
             </button>
@@ -169,7 +169,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenLegal }) => {
               <button
                 type="button"
                 onClick={() => savePreferences(mediaToggle)}
-                className="px-5 py-2.5 border border-[#00B5DA] bg-[#00B5DA] hover:bg-[#0099B8] text-white text-[11px] font-outfit font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-none"
+                className="px-5 py-2.5 border border-[#00B5DA] bg-[#00B5DA] hover:bg-[#0099B8] text-white text-[11px] font-sans font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer rounded-none"
               >
                 {isDe ? 'Auswahl speichern' : 'Save Preferences'}
               </button>
@@ -178,7 +178,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenLegal }) => {
             <button
               type="button"
               onClick={acceptAll}
-              className="px-5 py-2.5 border border-[#0F0F12] bg-[#0F0F12] hover:bg-[#00B5DA] hover:border-[#00B5DA] text-white text-[11px] font-outfit font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-none"
+              className="px-5 py-2.5 border border-[#0F0F12] bg-[#0F0F12] hover:bg-[#00B5DA] hover:border-[#00B5DA] text-white text-[11px] font-sans font-medium uppercase tracking-[0.18em] transition-colors cursor-pointer rounded-none"
             >
               {isDe ? 'Alle akzeptieren' : 'Accept All'}
             </button>

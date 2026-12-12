@@ -13,7 +13,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
   const notableCredits = ['Stadler IT (Schweiz)', 'Ático Norte', 'Fluge AV', 'Monkie Films'];
 
   return (
-    <section id="about" className="relative pt-48 sm:pt-52 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
+    <section id="about" className="relative pt-48 sm:pt-56 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         
         {/* CENTERED HERO SECTION: DIEGO SÁNCHEZ SANTANA */}
@@ -34,7 +34,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
           <div className="lg:col-span-7 space-y-6">
             
             <div className="space-y-3 border-b border-gray-200 pb-6">
-              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-[0.2em] text-[#00B5DA] font-extrabold">
+              <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-[0.22em] text-[#00B5DA] font-medium">
                 <span>{t('about.tag')}</span>
               </div>
 
@@ -111,7 +111,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
               <div className="pt-2">
                 <button
                   onClick={() => onOpenBooking(isDe ? 'Beratungsgespräch mit Diego Santana' : 'Consultation with Diego Santana')}
-                  className="px-8 py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer inline-flex items-center space-x-3 rounded-none font-outfit shadow-xl"
+                  className="px-8 py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-medium text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer inline-flex items-center space-x-3 rounded-none font-sans shadow-xl"
                 >
                   <span>{isDe ? 'Mit Diego Santana sprechen' : 'Connect with Diego Santana'}</span>
                   <ArrowRight className="w-4 h-4" />

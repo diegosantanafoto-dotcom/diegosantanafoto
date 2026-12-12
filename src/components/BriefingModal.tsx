@@ -47,32 +47,32 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-white/86 flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-300 text-[#111111] cursor-default"
+      className="fixed inset-0 z-[80] bg-white/92 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-8 overflow-y-auto animate-in fade-in duration-300 text-[#111111] cursor-default"
     >
       
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-white border border-gray-200 shadow-2xl p-6 sm:p-8 my-8 rounded-none cursor-default"
+        className="relative w-full max-w-2xl bg-white border border-gray-200 shadow-2xl p-8 sm:p-10 md:p-12 my-8 rounded-none cursor-default"
       >
         
         {/* CLOSE BUTTON */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-gray-500 hover:text-black hover:bg-gray-100 transition-colors cursor-pointer"
+          className="absolute top-6 right-6 p-2 text-gray-500 hover:text-black hover:bg-gray-100 transition-colors cursor-pointer"
           aria-label={t('modal.close')}
         >
           <X className="w-5 h-5" />
         </button>
 
         {!submitted ? (
-          <div className="space-y-6">
+          <div className="space-y-7">
             
             {/* MODAL HEADER */}
-            <div className="space-y-2 border-b border-gray-200 pb-4">
-              <div className="inline-flex items-center space-x-2 text-xs font-sans font-bold uppercase tracking-widest text-[#00B5DA]">
+            <div className="space-y-2 border-b border-gray-200 pb-6">
+              <div className="inline-flex items-center space-x-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-[#00B5DA]">
                 <span>Diego Santana Foto • {t('booking.directBriefing')}</span>
               </div>
-              <h3 className="text-2xl sm:text-4xl font-extrabold font-outfit text-[#0F0F12] tracking-tight">
+              <h3 className="text-3xl sm:text-4xl font-normal font-cormorant text-[#111111] tracking-normal">
                 {initialType ? `${isDe ? 'Anfrage:' : 'Booking:'} ${initialType}` : t('booking.title')}
               </h3>
               <p className="text-xs font-sans text-[#666670] font-light leading-relaxed">
@@ -81,11 +81,11 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
             </div>
 
             {/* FORM */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                     {t('booking.name')}
                   </label>
                   <div className="relative">
@@ -102,7 +102,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                     {t('booking.email')}
                   </label>
                   <div className="relative">
@@ -121,7 +121,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                     {t('booking.phone')}
                   </label>
                   <div className="relative">
@@ -137,7 +137,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                  <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                     {t('booking.date')}
                   </label>
                   <div className="relative">
@@ -154,7 +154,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
 
               {/* PROJECT CATEGORY SELECTOR */}
               <div>
-                <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                   {t('booking.category')}
                 </label>
                 <select
@@ -186,7 +186,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
 
               {/* ESTIMATED BUDGET RANGE IN CHF */}
               <div>
-                <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                   {t('booking.budget')}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -209,7 +209,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
 
               {/* NOTES */}
               <div>
-                <label className="block text-[11px] font-sans font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-gray-500 mb-1.5">
                   {t('booking.notes')}
                 </label>
                 <textarea
@@ -262,7 +262,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
               {/* SUBMIT BUTTON */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-bold text-xs tracking-widest uppercase transition-colors flex items-center justify-center space-x-2 cursor-pointer font-outfit shadow-md"
+                className="w-full py-3.5 px-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-medium text-xs tracking-[0.2em] uppercase transition-colors flex items-center justify-center space-x-2 cursor-pointer font-sans shadow-md"
               >
                 <Send className="w-4 h-4" />
                 <span>{t('booking.submit')}</span>
@@ -278,7 +278,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-2xl font-outfit font-extrabold text-[#0F0F12]">
+              <h3 className="text-3xl font-cormorant font-normal text-[#111111]">
                 {t('booking.successTitle')}
               </h3>
               <p className="text-xs font-sans text-[#666670] max-w-md mx-auto leading-relaxed">
@@ -297,7 +297,7 @@ export const BriefingModal: React.FC<BriefingModalProps> = ({ isOpen, onClose, i
             <div className="pt-4 border-t border-gray-200">
               <button
                 onClick={handleReset}
-                className="px-6 py-2.5 bg-[#0F0F12] text-white font-outfit font-bold text-xs uppercase tracking-widest hover:bg-[#00B5DA] transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-[#0F0F12] text-white font-sans font-medium text-xs uppercase tracking-[0.2em] hover:bg-[#00B5DA] transition-colors cursor-pointer"
               >
                 {t('booking.backBtn')}
               </button>

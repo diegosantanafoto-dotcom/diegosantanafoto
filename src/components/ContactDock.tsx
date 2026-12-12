@@ -49,7 +49,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8 font-sans text-xs font-medium pt-4">
             <a
               href="mailto:diegosantanafoto@gmail.com"
-              className="flex items-center space-x-2 text-[#0F0F12] hover:text-gray-500 transition-colors font-bold text-sm"
+              className="flex items-center space-x-2 text-[#111111] hover:text-[#00B5DA] transition-colors font-medium text-sm"
             >
               <Mail className="w-4 h-4 text-gray-400" />
               <span>diegosantanafoto@gmail.com</span>
@@ -59,7 +59,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({
 
             <a
               href="tel:+41762155203"
-              className="flex items-center space-x-2 text-[#0F0F12] hover:text-gray-500 transition-colors font-bold text-sm"
+              className="flex items-center space-x-2 text-[#111111] hover:text-[#00B5DA] transition-colors font-medium text-sm"
             >
               <Phone className="w-4 h-4 text-gray-400" />
               <span>+41 76 215 52 03</span>
@@ -88,7 +88,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({
                   />
                   <button
                     type="submit"
-                    className="text-xs font-sans font-bold text-[#0F0F12] hover:text-gray-500 uppercase tracking-widest pl-2 cursor-pointer flex items-center space-x-1"
+                    className="text-xs font-sans font-medium text-[#111111] hover:text-[#00B5DA] uppercase tracking-[0.2em] pl-2 cursor-pointer flex items-center space-x-1"
                   >
                     <span>{t('contact.newsletterButton')}</span>
                     <Send className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({
           
           <button
             onClick={() => onOpenBooking(isDe ? 'Projekt reservieren' : 'Book Project')}
-            className="flex items-center space-x-2 font-bold text-[#0F0F12] hover:text-[#00B5DA] transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center space-x-2 font-medium text-[#111111] hover:text-[#00B5DA] transition-colors cursor-pointer whitespace-nowrap"
           >
             <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_10px_#00B5DA] animate-pulse"></span>
             <span>{isDe ? 'Projekt anfragen' : 'Book Project'}</span>
@@ -292,7 +292,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({
 
           <button
             onClick={() => onOpenBooking(isDe ? 'Express-Briefing' : 'Express Briefing')}
-            className="font-bold text-[#0F0F12] hover:text-[#00B5DA] uppercase transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap"
+            className="font-medium text-[#111111] hover:text-[#00B5DA] uppercase tracking-[0.14em] transition-colors cursor-pointer flex items-center space-x-1.5 whitespace-nowrap"
           >
             <span>{isDe ? 'Express-Briefing' : 'Express Briefing'}</span>
           </button>

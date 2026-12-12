@@ -82,7 +82,7 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
   };
 
   return (
-    <section id="videos" className="pt-48 sm:pt-52 pb-20 bg-white w-full border-0 cursor-default">
+    <section id="videos" className="pt-48 sm:pt-56 pb-20 bg-white w-full border-0 cursor-default">
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-16 relative z-10">
         
         {/* 2 ROWS OF 3 VIDEOS WITH EXTRA SPACING */}
@@ -119,14 +119,14 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
                       </div>
 
                       {/* CATEGORY GLASS PILL IN TOP RIGHT CORNER */}
-                      <div className="absolute top-3.5 right-3.5 z-10 apple-glass-hud px-3.5 py-1 rounded-full text-[10px] font-sans text-white uppercase tracking-widest font-extrabold select-none">
+                      <div className="absolute top-3.5 right-3.5 z-10 apple-glass-hud px-3.5 py-1 rounded-full text-[10px] font-sans text-white uppercase tracking-[0.2em] font-medium select-none">
                         <span>{getCategoryBadge(video.category)}</span>
                       </div>
                     </div>
 
                     {/* CLEAN MINIMAL DESCRIPTION TEXT BELOW */}
                     <div className="space-y-1.5 pt-1 border-0">
-                      <h3 className="text-xl font-bold text-[#0F0F12] group-hover:text-[#00B5DA] transition-colors font-outfit leading-snug cursor-pointer">
+                      <h3 className="text-2xl font-medium text-[#111111] group-hover:text-[#00B5DA] transition-colors font-cormorant leading-snug cursor-pointer">
                         {video.title}
                       </h3>
 

@@ -458,7 +458,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
   ];
 
   return (
-    <section id="digital" className="pt-48 sm:pt-52 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#111111]">
+    <section id="digital" className="pt-48 sm:pt-56 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#111111]">
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-20 relative z-10">
         
         {/* UNIFIED EDITORIAL HEADER */}
@@ -519,7 +519,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                         <IconComponent className="w-6 h-6 text-[#00B5DA]" />
                       </div>
                       <div>
-                        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F0F12] font-outfit leading-snug group-hover:text-[#00B5DA] transition-colors">
+                        <h2 className="text-2xl sm:text-3xl font-medium text-[#111111] font-cormorant leading-snug group-hover:text-[#00B5DA] transition-colors">
                           {service.title}
                         </h2>
                         <p className="text-xs font-sans text-gray-500 font-medium pt-0.5">
@@ -556,7 +556,7 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                 <div className="p-7 pt-0">
                   <button
                     onClick={() => openPacksModalWithTab(service.packType)}
-                    className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none font-outfit shadow-md flex items-center justify-center space-x-2"
+                    className="w-full py-4 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-medium text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer rounded-none font-sans shadow-md flex items-center justify-center space-x-2"
                   >
                     <Zap className="w-4 h-4" />
                     <span>{t('digital.viewPack')}</span>
@@ -571,12 +571,12 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
         {/* FEATURED BANNER FOR PACK 360º VIP */}
         <div className="p-8 sm:p-14 bg-white border border-gray-200 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center md:text-left">
-            <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-widest text-[#00B5DA] font-extrabold">
+            <div className="inline-flex items-center space-x-2 text-xs font-sans uppercase tracking-[0.2em] text-[#00B5DA] font-medium">
               <Sparkles className="w-4 h-4 text-[#00B5DA]" />
               <span>{PACK_360.name}</span>
             </div>
             
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0F0F12] font-outfit">
+            <h3 className="text-3xl sm:text-4xl font-normal text-[#111111] font-cormorant">
               {PACK_360.categoryTag}
             </h3>
 
@@ -632,13 +632,13 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
                 <span>{isDe ? 'Offizielle Tarife & Digitale Pakete (in CHF)' : 'Official Tariffs & Digital Packages (in CHF)'}</span>
               </div>
               
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F0F12] font-outfit">
+              <h2 className="text-3xl sm:text-4xl font-normal text-[#111111] font-cormorant">
                 {isDe ? 'Digitale Pakete von Diego Santana Foto' : 'Explore Digital Packages by Diego Santana Foto'}
               </h2>
             </div>
 
             {/* TAB NAVIGATION IN MODAL */}
-            <div className="flex border-b border-gray-200 space-x-4 overflow-x-auto text-xs sm:text-sm font-sans font-extrabold uppercase tracking-wider">
+            <div className="flex border-b border-gray-200 space-x-4 overflow-x-auto text-xs font-sans font-medium uppercase tracking-[0.18em]">
               {[
                 { id: '360', label: 'Pack 360º VIP (CHF 5.000)' },
                 { id: 'ia', label: isDe ? 'KI & Assistenten (3 Pakete)' : 'AI & Assistants (3 Packs)' },

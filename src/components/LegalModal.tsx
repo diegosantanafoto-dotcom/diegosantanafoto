@@ -44,7 +44,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#00B5DA]" />
               <span>{t('legal.badge')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-outfit text-[#0F0F12]">
+            <h2 className="text-3xl sm:text-4xl font-normal font-cormorant text-[#111111]">
               {t('legal.title')}
             </h2>
             <p className="text-xs text-gray-500 font-sans">
@@ -62,7 +62,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* TAB NAVIGATION */}
-        <div className="flex border-b border-gray-200 bg-white px-6 sm:px-8 space-x-6 text-xs font-sans font-bold uppercase tracking-wider overflow-x-auto shrink-0">
+        <div className="flex border-b border-gray-200 bg-white px-6 sm:px-8 space-x-6 text-xs font-sans font-medium uppercase tracking-[0.18em] overflow-x-auto shrink-0">
           <button
             onClick={() => setActiveTab('IMPRESSUM')}
             className={`py-4 border-b-2 transition-colors flex items-center space-x-2 cursor-pointer whitespace-nowrap ${
@@ -386,7 +386,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                           onClose();
                           onOpenCookieSettings();
                         }}
-                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-outfit font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
+                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-sans font-medium text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
                       >
                         <SlidersHorizontal className="w-4 h-4" />
                         <span>Cookie-Einstellungen öffnen</span>
@@ -439,7 +439,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                           onClose();
                           onOpenCookieSettings();
                         }}
-                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-outfit font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
+                        className="px-6 py-3 bg-[#0F0F12] hover:bg-[#00B5DA] text-white font-sans font-medium text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer rounded-none inline-flex items-center space-x-2"
                       >
                         <SlidersHorizontal className="w-4 h-4" />
                         <span>Open Cookie Settings</span>

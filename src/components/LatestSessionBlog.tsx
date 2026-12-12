@@ -91,19 +91,24 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-12 sm:space-y-14 pt-2">
-      {/* FULL-WIDTH SINGLE-COLUMN EDITORIAL INTRO IN CORMORANT GARAMOND */}
-      <div className="w-full space-y-4">
-        <h1 className="sr-only">{isDe ? session.titleDe : session.titleEn}</h1>
+    <div className="relative space-y-10 sm:space-y-12 pt-2">
+      {/* EDITORIAL TITLE (SOMMER 2026 / SUMMER 2026) IN CORMORANT + ITALIC PAIRING + FULL-WIDTH INTRO */}
+      <div className="w-full space-y-6">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cormorant font-normal text-[#111111] leading-tight tracking-normal">
+          {isDe ? 'Sommer' : 'Summer'}{' '}
+          <span className="font-editorial-italic font-normal text-[#00B5DA]">2026</span>
+        </h1>
 
-        {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
-          <h2
-            key={pIdx}
-            className="w-full font-cormorant font-normal text-xl sm:text-2xl lg:text-[27px] text-[#111111] leading-[1.45] tracking-normal"
-          >
-            {paragraph}
-          </h2>
-        ))}
+        <div className="space-y-4">
+          {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
+            <h2
+              key={pIdx}
+              className="w-full font-cormorant font-normal text-xl sm:text-2xl lg:text-[26px] text-[#111111] leading-[1.45] tracking-normal"
+            >
+              {paragraph}
+            </h2>
+          ))}
+        </div>
       </div>
 
       {/* CONTINUOUS GAP-FREE 4-COLUMN MASONRY ORDERED SEQUENTIALLY BY MODEL & COLOR */}

@@ -109,8 +109,8 @@ export const LATEST_JOURNAL_SESSION: JournalSession = {
   dateEn: 'NEW · 2026 Campaign',
   locationDe: 'Outdoor & Garage Editorial · Schweiz',
   locationEn: 'Outdoor & Garage Editorial · Switzerland',
-  titleDe: 'Handgefertigte Taschen & Klassische Automobile',
-  titleEn: 'Handcrafted Bags & Classic Motors',
+  titleDe: 'Sommer 2026',
+  titleEn: 'Summer 2026',
   subtitleDe: 'Textur, Farbe & Bewegung',
   subtitleEn: 'Craftsmanship, Texture & Motion',
   storyDe: [
