@@ -17,6 +17,17 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const items = session.galleryImages;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  // Build flat global index lookup so clicking inside any Model/Color group opens the continuous Lightbox seamlessly
+  const groupOffsets = useMemo(() => {
+    const offsets: number[] = [];
+    let running = 0;
+    for (const grp of session.imageGroups) {
+      offsets.push(running);
+      running += grp.images.length;
+    }
+    return offsets;
+  }, [session.imageGroups]);
+
   const galleryAsPortfolioItems: PortfolioItem[] = useMemo(
     () =>
       items.map((img, idx) => ({
@@ -46,7 +57,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-10 sm:space-y-12 pt-1">
+    <div className="relative space-y-12 sm:space-y-14 pt-1">
       {/* FULL-WIDTH BALANCED EDITORIAL INTRO IN CORMORANT GARAMOND ALIGNED ABOVE THE 4-COLUMN GRID */}
       <div className="w-full">
         <h1 className="sr-only">{isDe ? session.titleDe : session.titleEn}</h1>
@@ -63,22 +74,35 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
         </div>
       </div>
 
-      {/* 4-COLUMN BORDERLESS SHARP-CORNER MASONRY GALLERY (NO SLIDER, NO BORDERS, NO OVERLAYS) */}
-      <div className="columns-1 sm:columns-2 lg:columns-4 gap-6 space-y-6">
-        {items.map((img, idx) => (
-          <div
-            key={img.imageUrl}
-            onClick={() => setLightboxIndex(idx)}
-            className="break-inside-avoid cursor-pointer group overflow-hidden rounded-none border-0 shadow-none bg-transparent"
-          >
-            <img
-              src={img.imageUrl}
-              alt={`${isDe ? session.titleDe : session.titleEn} — ${idx + 1}`}
-              loading={idx < 8 ? 'eager' : 'lazy'}
-              className="w-full h-auto block rounded-none border-0 transition-opacity duration-300 group-hover:opacity-90"
-            />
-          </div>
-        ))}
+      {/* 4-COLUMN BORDERLESS SHARP-CORNER MASONRY GROUPED STRICTLY BY MODEL & COLOR */}
+      <div className="space-y-12 sm:space-y-16">
+        {session.imageGroups.map((group, gIdx) => {
+          const offset = groupOffsets[gIdx] || 0;
+          return (
+            <div
+              key={group.id}
+              className="columns-1 sm:columns-2 lg:columns-4 gap-6 space-y-6"
+            >
+              {group.images.map((img, idx) => {
+                const globalIdx = offset + idx;
+                return (
+                  <div
+                    key={img.imageUrl}
+                    onClick={() => setLightboxIndex(globalIdx)}
+                    className="break-inside-avoid cursor-pointer group overflow-hidden rounded-none border-0 shadow-none bg-transparent"
+                  >
+                    <img
+                      src={img.imageUrl}
+                      alt={`${isDe ? session.titleDe : session.titleEn} — ${globalIdx + 1}`}
+                      loading={globalIdx < 12 ? 'eager' : 'lazy'}
+                      className="w-full h-auto block rounded-none border-0 transition-opacity duration-300 group-hover:opacity-90"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
       </div>
 
       {/* QUIET EDITORIAL CTA BELOW PROJECT GALLERY */}
@@ -101,7 +125,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
         </button>
       </div>
 
-      {/* TRANSLUCENT WHITE FULLSCREEN LIGHTBOX (HIDES HEADER & DOCK) */}
+      {/* TRANSLUCENT WHITE FULLSCREEN LIGHTBOX VIA PORTAL (HIDES HEADER & DOCK) */}
       <LightboxModal
         item={activeLightboxItem}
         onClose={() => setLightboxIndex(null)}
