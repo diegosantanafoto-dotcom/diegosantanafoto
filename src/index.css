@@ -2,25 +2,36 @@
 
 @layer base {
   :root {
-    --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-outfit: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     --color-accent: #00B5DA;
     --color-neon-blue: #00B5DA;
   }
 
   body {
     background-color: #FFFFFF;
-    color: #0F0F12;
+    color: #111111;
     font-family: var(--font-sans);
-    letter-spacing: -0.01em;
+    letter-spacing: 0em;
   }
 
   h1, h2, h3 {
     font-family: var(--font-sans);
   }
 
-  .font-serif-title {
+  .font-serif-title,
+  .font-cormorant {
     font-family: var(--font-serif);
+  }
+
+  .font-outfit {
+    font-family: var(--font-outfit);
+  }
+
+  .font-editorial-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
   }
 
   .text-accent {

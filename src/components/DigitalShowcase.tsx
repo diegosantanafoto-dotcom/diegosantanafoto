@@ -458,17 +458,17 @@ export const DigitalShowcase: React.FC<DigitalShowcaseProps> = ({ onOpenBooking 
   ];
 
   return (
-    <section id="digital" className="pt-52 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#0F0F12]">
-      <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-14 lg:px-16 space-y-20 relative z-10">
+    <section id="digital" className="pt-32 sm:pt-36 pb-28 bg-[#FAFAFC] w-full border-0 cursor-default text-[#111111]">
+      <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-20 relative z-10">
         
         {/* UNIFIED EDITORIAL HEADER */}
         <div className="border-b border-gray-200 pb-10 max-w-4xl space-y-4">
-          <div className="inline-flex items-center space-x-2.5 text-sm font-sans uppercase tracking-[0.2em] text-[#00B5DA] font-extrabold">
+          <div className="inline-flex items-center space-x-2.5 text-xs font-sans uppercase tracking-[0.22em] text-[#00B5DA] font-semibold">
             <Layers className="w-4 h-4" />
             <span>{t('digital.tag')}</span>
           </div>
           
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-[#0F0F12] font-outfit tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-6xl font-normal text-[#111111] font-cormorant tracking-normal leading-[1.08]">
             {isDe ? 'Integrierte Digitale Lösungen:' : 'Integrated Digital Services:'} <br />
             <span className="font-editorial-italic font-normal text-4xl sm:text-6xl text-[#00B5DA]">
               {isDe ? 'KI, Marke, Web & Social Media' : 'AI, Brand, Web & Social Media'}

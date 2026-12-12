@@ -13,7 +13,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
   const notableCredits = ['Stadler IT (Schweiz)', 'Ático Norte', 'Fluge AV', 'Monkie Films'];
 
   return (
-    <section id="about" className="relative pt-40 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
+    <section id="about" className="relative pt-32 sm:pt-36 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         
         {/* CENTERED HERO SECTION: DIEGO SÁNCHEZ SANTANA */}
@@ -38,7 +38,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
                 <span>{t('about.tag')}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F0F12] font-outfit leading-tight tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-[#111111] font-cormorant leading-[1.08] tracking-tight">
                 {t('about.headlinePart1')} <br />
                 <span className="font-editorial-italic font-normal text-3xl sm:text-5xl text-[#00B5DA]">
                   {t('about.headlinePart2')}

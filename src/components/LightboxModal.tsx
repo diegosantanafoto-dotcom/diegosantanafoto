@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import type { PortfolioItem } from '../data/portfolioData';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface LightboxModalProps {
@@ -8,7 +8,7 @@ interface LightboxModalProps {
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
-  onOpenBooking: (type?: string) => void;
+  onOpenBooking?: (type?: string) => void;
 }
 
 export const LightboxModal: React.FC<LightboxModalProps> = ({
@@ -34,13 +34,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   if (!item) return null;
 
-  // Detect landscape (horizontal) photos by their aspect ratio class
-  const isLandscape =
-    item.aspectRatioClass.includes('16/10') ||
-    item.aspectRatioClass.includes('16/9') ||
-    item.aspectRatioClass.includes('3/2') ||
-    item.aspectRatioClass.includes('4/3');
-
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
@@ -54,12 +47,11 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     const deltaX = touchEndX - touchStartX.current;
     const deltaY = touchEndY - touchStartY.current;
 
-    // Trigger swipe if horizontal movement is > 40px and dominant over vertical movement
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
       if (deltaX < 0) {
-        onNext(); // Deslizar a la izquierda -> foto siguiente
+        onNext();
       } else {
-        onPrev(); // Deslizar a la derecha -> foto anterior
+        onPrev();
       }
     }
 
@@ -74,30 +66,52 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-50 flex items-center justify-center cursor-default select-none touch-pan-y"
-          style={{ backgroundColor: '#ffffff' }}
+          className="fixed inset-0 z-[80] bg-white/92 backdrop-blur-[2px] flex items-center justify-center cursor-default select-none touch-pan-y"
         >
-
-          {/* BOTÓN CERRAR */}
+          {/* MINIMAL TOP-RIGHT CLOSE */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
-            className="absolute top-6 right-6 z-50 p-2 text-[#111111] hover:text-[#00B5DA] transition-colors cursor-pointer focus:outline-none"
+            className="fixed top-6 right-6 z-[90] p-2 text-[#111111]/75 hover:text-[#111111] transition-colors cursor-pointer focus:outline-none"
             aria-label="Close"
           >
-            <X className="w-7 h-7 stroke-[1.5]" />
+            <X className="w-6 h-6 stroke-[1.25]" />
           </button>
 
-          {/* FOTO CON DESLIZAMIENTO / SWIPE */}
-          <div
-            className="relative z-10 flex items-center justify-center w-full h-full p-4"
+          {/* LEFT EDGE CHEVRON */}
+          <button
             onClick={(e) => {
-              // Tap o clic en pantalla: mitad derecha pasa siguiente, mitad izquierda anterior
+              e.stopPropagation();
+              onPrev();
+            }}
+            className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[90] p-2 text-[#111111]/65 hover:text-[#111111] transition-colors cursor-pointer focus:outline-none"
+            aria-label="Previous image"
+          >
+            <ChevronLeft className="w-6 h-6 stroke-[1.25]" />
+          </button>
+
+          {/* RIGHT EDGE CHEVRON */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[90] p-2 text-[#111111]/65 hover:text-[#111111] transition-colors cursor-pointer focus:outline-none"
+            aria-label="Next image"
+          >
+            <ChevronRight className="w-6 h-6 stroke-[1.25]" />
+          </button>
+
+          {/* PURE CENTERED UNCROPPED IMAGE — NO BORDERS, NO HEADER, NO CAPTIONS */}
+          <div
+            className="relative z-10 flex items-center justify-center w-full h-full px-12 sm:px-20 py-10"
+            onClick={(e) => {
               e.stopPropagation();
               const rect = e.currentTarget.getBoundingClientRect();
               const clickX = e.clientX - rect.left;
@@ -112,33 +126,25 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               key={item.id}
               src={item.imageUrl}
               alt={item.title}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.6}
+              dragElastic={0.45}
               onDragEnd={(_e, { offset }) => {
-                const swipeThreshold = 40;
-                if (offset.x < -swipeThreshold) {
+                if (offset.x < -40) {
                   onNext();
-                } else if (offset.x > swipeThreshold) {
+                } else if (offset.x > 40) {
                   onPrev();
                 }
               }}
-              className="select-none cursor-grab active:cursor-grabbing object-contain"
-              style={
-                isLandscape
-                  ? { width: '85vw', maxHeight: '88vh' }
-                  : { maxHeight: '88vh', maxWidth: '80vw' }
-              }
+              className="w-auto h-auto max-w-[84vw] max-h-[88vh] object-contain rounded-none border-0 shadow-none select-none cursor-pointer"
             />
           </div>
-
         </motion.div>
       )}
     </AnimatePresence>
   );
 };
-

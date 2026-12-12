@@ -90,24 +90,24 @@ export const Header: React.FC<HeaderProps> = ({
       isMobileMenuOpen
         ? 'bg-white py-5 border-b border-gray-100'
         : isScrolled
-          ? 'glass-header-clean py-5 shadow-sm'
-          : 'bg-white py-8 border-b border-gray-100'
+          ? 'glass-header-clean py-4 shadow-xs'
+          : 'bg-white py-6 border-b border-gray-100/70'
     }`}>
-      <div className="w-full max-w-[100vw] px-6 sm:px-10 md:px-16 flex items-center justify-between">
+      <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 flex items-center justify-between">
         
-        {/* LEFT: BRAND WORDMARK (Diego Santana - ACTS AS HOME BUTTON) */}
+        {/* LEFT: BRAND WORDMARK IN ELEGANT CORMORANT SERIF (ACTS AS HOME BUTTON) */}
         <button
           onClick={() => onSelectTab('HOME')}
-          className="group flex items-center space-x-2 focus:outline-none text-left cursor-pointer"
+          className="group flex items-center focus:outline-none text-left cursor-pointer"
           title={t('header.homeTitle')}
         >
-          <span className="font-outfit text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111] group-hover:opacity-75 transition-opacity">
+          <span className="font-cormorant uppercase text-xl sm:text-[26px] font-normal tracking-[0.22em] text-[#111111] group-hover:opacity-70 transition-opacity">
             Diego Santana
           </span>
         </button>
 
         {/* CENTER-RIGHT NAVIGATION */}
-        <nav className="hidden lg:flex items-center space-x-10 text-xs font-sans font-semibold tracking-[0.2em]">
+        <nav className="hidden lg:flex items-center space-x-10 text-[11px] font-sans font-normal tracking-[0.22em]">
           {navItems.map((item) => {
             const isActive = activeTab === item;
             const displayLabel = t(navItemKeyMap[item] || item);

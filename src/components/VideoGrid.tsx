@@ -82,8 +82,8 @@ export const VideoGrid: React.FC<VideoGridProps> = () => {
   };
 
   return (
-    <section id="videos" className="pt-56 pb-20 bg-white w-full border-0 cursor-default">
-      <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-16 relative z-10">
+    <section id="videos" className="pt-32 sm:pt-36 pb-20 bg-white w-full border-0 cursor-default">
+      <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-16 relative z-10">
         
         {/* 2 ROWS OF 3 VIDEOS WITH EXTRA SPACING */}
         <div className="space-y-24">

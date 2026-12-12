@@ -33,12 +33,12 @@ export const ContactDock: React.FC<ContactDockProps> = ({
       {/* AMBIENT LENS FLARE */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-[radial-gradient(circle_at_center,rgba(240,240,245,0.7),transparent_70%)] pointer-events-none"></div>
 
-      <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 space-y-16 relative z-10">
+      <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 space-y-16 relative z-10">
         
         {/* MAIN CONTACT BLOCK */}
         <div className="max-w-4xl mx-auto text-center space-y-8">
           
-          <h2 className="text-3xl sm:text-6xl font-extrabold text-[#0F0F12] leading-tight tracking-tight">
+          <h2 className="text-4xl sm:text-6xl font-cormorant font-normal text-[#111111] leading-tight tracking-normal">
             {t('contact.heading')} <span className="font-editorial-italic font-normal">{t('contact.headingItalic')}</span>
           </h2>
 

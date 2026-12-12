@@ -122,12 +122,12 @@ export const LATEST_JOURNAL_SESSION: JournalSession = {
   subtitleDe: 'Textur, Farbe & Bewegung',
   subtitleEn: 'Craftsmanship, Texture & Motion',
   storyDe: [
-    'Für diese Kampagne entstand eine vollständige Editorial-Serie rund um handgefertigte, geflochtene Taschen mit Holzgriffen. Die Idee war klar: Jedes Model und jede Taschenfarbe traf auf ein eigenes klassisches Fahrzeug — vom offenen Vintage-Roadster über die gelbe Corvette bis zum verchromten Cruiser.',
-    'Zwischen tiefem Garagenlicht und voller Nachmittagssonne lag der Fokus auf dem Kontrast aus geflochtenen Fasern, warmen Holzgriffen und glänzendem Chrom. Oben im Slider stehen die stärksten Kampagnenmotive zuerst, begleitet von der gesamten Serie in kompakter Vorschau direkt darunter.'
+    'Für diese Editorial-Kampagne rund um handgefertigte, geflochtene Taschen mit Holzgriffen entstand eine umfangreiche Bildserie zwischen tiefem Garagenlicht und voller Nachmittagssonne.',
+    'Jedes Model und jede Taschenfarbe wurde mit einem eigenen klassischen Fahrzeug kombiniert — vom offenen Vintage-Roadster und dem bordeauxroten Vorkriegs-Cabriolet über die gelbe Corvette und den orangefarbenen SS-Klassiker bis zum verchromten Cruiser.'
   ],
   storyEn: [
-    'This editorial campaign celebrated an artisanal collection of hand-woven bags finished with sculpted wood handles. Each model and colorway was intentionally paired with an iconic vehicle—from open-top vintage roadsters and a yellow Corvette to an orange SS muscle pickup and a chrome cruiser motorcycle.',
-    'Shifting between moody garage shadows and crisp sunlit reflections, every frame highlights the interplay between woven textures, timber craft, and automotive lines. Browse the full uncropped showcase above with our signature campaign frames featured first.'
+    'For this editorial campaign dedicated to handcrafted woven bags finished with sculpted wood handles, we produced a cohesive visual series shifting between moody garage light and crisp afternoon sun.',
+    'Each model and bag colorway was thoughtfully paired with an iconic classic vehicle—from open-top vintage roadsters and a burgundy pre-war cabriolet to a yellow Corvette, an orange SS pickup, and a chrome cruiser motorcycle.'
   ],
   slides: HERO_PRIORITY_INDICES.map((num) => ({
     imageUrl: `/images/journal/bolsos/bolsos-${String(num).padStart(3, '0')}.jpg?v=3`,

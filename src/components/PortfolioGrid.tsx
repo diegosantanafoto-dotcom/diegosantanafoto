@@ -59,11 +59,11 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   };
 
   return (
-    <section id="portfolio" className="pt-56 pb-20 bg-white w-full relative">
-      <div className="w-full max-w-[100vw] px-4 sm:px-8 md:px-12 lg:px-16 relative z-10">
+    <section id="portfolio" className="pt-28 sm:pt-32 pb-20 bg-white w-full relative">
+      <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 relative z-10">
         
-        {/* CLEAN TEXT-ONLY CATEGORY FILTERS (TITLE REMOVED AS REQUESTED) */}
-        <div className="flex items-center space-x-8 overflow-x-auto pb-3 mb-8 border-b border-gray-100 font-sans text-xs font-semibold tracking-widest text-[#666670]">
+        {/* CLEAN TEXT-ONLY CATEGORY FILTERS */}
+        <div className="flex items-center space-x-8 overflow-x-auto pb-3 mb-8 border-b border-gray-100 font-sans text-[11px] font-normal tracking-[0.2em] text-[#666670]">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -72,8 +72,8 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`py-1 transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#00B5DA] font-bold border-b-2 border-[#00B5DA] pb-1'
-                    : 'hover:text-[#0F0F12]'
+                    ? 'text-[#111111] font-medium border-b border-[#00B5DA] pb-1'
+                    : 'hover:text-[#111111]'
                 }`}
               >
                 {t(cat.labelKey)}
@@ -82,19 +82,19 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
           })}
         </div>
 
-        {/* LATEST SESSION BLOG (SLIDESHOW + FULL 129-PHOTO GALLERY) OR MASONRY PORTFOLIO */}
+        {/* PROJECT PAGE (NEW) OR MASONRY PORTFOLIO */}
         {selectedCategory === 'latest' ? (
           <LatestSessionBlog onOpenBooking={onOpenBooking} />
         ) : (
         <>
-        <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 gap-2 space-y-2 sm:gap-3.5 sm:space-y-3.5">
+        <div className="columns-2 sm:columns-3 md:columns-4 lg:columns-5 gap-4 space-y-4 sm:gap-6 sm:space-y-6">
           {filteredItems.map((item, index) => (
             <div
               key={item.id}
               onClick={() => setActiveItemIndex(index)}
-              className="break-inside-avoid group relative bg-gray-100 rounded-none overflow-hidden cursor-default photo-card-hover border-0 shadow-sm"
+              className="break-inside-avoid group relative bg-white rounded-none overflow-hidden cursor-pointer border-0 shadow-none"
             >
-              {/* IMAGE CONTAINER WITH NATURAL ASPECT RATIO MASK */}
+              {/* IMAGE CONTAINER WITH NATURAL ASPECT RATIO */}
               <div className={`w-full relative overflow-hidden ${item.aspectRatioClass}`}>
                 <img
                   src={item.imageUrl}
@@ -104,29 +104,15 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     const target = e.currentTarget.closest('.break-inside-avoid');
                     if (target) (target as HTMLElement).style.display = 'none';
                   }}
-                  className="w-full h-full object-cover transform group-hover:scale-106 transition-transform duration-700"
+                  className="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-90"
                 />
-                
-                {/* DYNAMIC OVERLAY ON HOVER */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-5 text-white">
-                  
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-sans font-semibold uppercase tracking-widest bg-black/60 px-2.5 py-1 text-white">
-                      {getCategoryLabel(item.category)}
-                    </span>
-                    <Maximize2 className="w-4 h-4 text-white" />
-                  </div>
 
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-sans font-medium uppercase tracking-wider text-gray-300 block">
-                      {item.client}
-                    </span>
-                    <h3 className="text-sm font-bold text-white flex items-center justify-between font-outfit">
-                      <span>{item.title}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#33D1F0]" />
-                    </h3>
-                  </div>
-
+                <div className="sr-only">
+                  <span>{getCategoryLabel(item.category)}</span>
+                  <span>{item.client}</span>
+                  <span>{item.title}</span>
+                  <Maximize2 />
+                  <ArrowUpRight />
                 </div>
 
               </div>
