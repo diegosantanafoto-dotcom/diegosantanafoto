@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
         ? 'bg-white py-5 border-b border-gray-100'
         : isScrolled
           ? 'glass-header-clean py-4 shadow-xs'
-          : 'bg-white py-6 border-b border-gray-100/70'
+          : 'bg-white py-10 sm:py-12'
     }`}>
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 flex items-center justify-between">
         
@@ -101,13 +101,13 @@ export const Header: React.FC<HeaderProps> = ({
           className="group flex items-center focus:outline-none text-left cursor-pointer"
           title={t('header.homeTitle')}
         >
-          <span className="font-cormorant uppercase text-xl sm:text-[26px] font-normal tracking-[0.22em] text-[#111111] group-hover:opacity-70 transition-opacity">
+          <span className="font-cormorant uppercase text-xl sm:text-[26px] font-medium tracking-[0.22em] text-[#111111] group-hover:opacity-70 transition-opacity">
             Diego Santana
           </span>
         </button>
 
         {/* CENTER-RIGHT NAVIGATION */}
-        <nav className="hidden lg:flex items-center space-x-10 text-[11px] font-sans font-normal tracking-[0.22em]">
+        <nav className="hidden lg:flex items-center space-x-10 text-xs font-sans font-medium tracking-[0.2em]">
           {navItems.map((item) => {
             const isActive = activeTab === item;
             const displayLabel = t(navItemKeyMap[item] || item);
@@ -128,8 +128,8 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                     className={`flex items-center space-x-1 transition-colors duration-200 cursor-pointer uppercase ${
                       isActive 
-                        ? 'font-extrabold text-[#00B5DA]' 
-                        : 'text-[#666670] hover:text-[#111111]'
+                        ? 'font-semibold text-[#00B5DA]' 
+                        : 'text-[#555560] hover:text-[#111111]'
                     }`}
                   >
                     <span>{displayLabel}</span>
@@ -166,8 +166,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => onSelectTab(item)}
                 className={`py-1 transition-colors duration-200 cursor-pointer uppercase ${
                   isActive 
-                    ? 'font-extrabold text-[#00B5DA]' 
-                    : 'text-[#666670] hover:text-[#111111]'
+                    ? 'font-semibold text-[#00B5DA]' 
+                    : 'text-[#555560] hover:text-[#111111]'
                 }`}
               >
                 {displayLabel}

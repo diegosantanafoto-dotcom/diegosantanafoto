@@ -59,11 +59,11 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   };
 
   return (
-    <section id="portfolio" className="pt-36 sm:pt-44 pb-20 bg-white w-full relative">
+    <section id="portfolio" className="pt-48 sm:pt-52 pb-20 bg-white w-full relative">
       <div className="w-full max-w-[1766px] mx-auto px-6 sm:px-10 md:px-14 relative z-10">
         
         {/* CLEAN TEXT-ONLY CATEGORY FILTERS */}
-        <div className="flex items-center space-x-8 overflow-x-auto pb-3 mb-8 border-b border-gray-100 font-sans text-[11px] font-normal tracking-[0.2em] text-[#666670]">
+        <div className="flex items-center space-x-8 overflow-x-auto pb-3 mb-8 border-b border-gray-100 font-sans text-xs font-medium tracking-[0.2em] text-[#555560]">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -72,7 +72,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`py-1 transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#111111] font-medium border-b border-[#00B5DA] pb-1'
+                    ? 'text-[#111111] font-semibold border-b-2 border-[#00B5DA] pb-1'
                     : 'hover:text-[#111111]'
                 }`}
               >

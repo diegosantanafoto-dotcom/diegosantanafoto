@@ -13,7 +13,7 @@ export const AboutGear: React.FC<AboutGearProps> = ({ onOpenBooking }) => {
   const notableCredits = ['Stadler IT (Schweiz)', 'Ático Norte', 'Fluge AV', 'Monkie Films'];
 
   return (
-    <section id="about" className="relative pt-36 sm:pt-44 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
+    <section id="about" className="relative pt-48 sm:pt-52 pb-24 bg-[#FAFAFC] border-t border-gray-200/60 overflow-hidden cursor-default">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         
         {/* CENTERED HERO SECTION: DIEGO SÁNCHEZ SANTANA */}
