@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { PortfolioItem } from '../data/portfolioData';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,7 +33,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [item, onClose, onPrev, onNext]);
 
-  if (!item) return null;
+  useEffect(() => {
+    if (!item || typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [item]);
+
+  if (!item || typeof document === 'undefined') return null;
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -59,7 +69,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     touchStartY.current = null;
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {item && (
         <motion.div
@@ -145,6 +155,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

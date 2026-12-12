@@ -46,19 +46,21 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-12 sm:space-y-16 pt-2">
-      {/* EDITORIAL TEXT INTRO IN CORMORANT GARAMOND — CLEAN MINIMAL PROJECT HEADER (MATCHING ESTUDIO LUMINA) */}
-      <div className="max-w-4xl space-y-6">
+    <div className="relative space-y-10 sm:space-y-12 pt-1">
+      {/* FULL-WIDTH BALANCED EDITORIAL INTRO IN CORMORANT GARAMOND ALIGNED ABOVE THE 4-COLUMN GRID */}
+      <div className="w-full">
         <h1 className="sr-only">{isDe ? session.titleDe : session.titleEn}</h1>
 
-        {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
-          <h2
-            key={pIdx}
-            className="font-cormorant font-normal text-2xl sm:text-[30px] lg:text-[34px] text-[#111111] leading-[1.38] tracking-normal"
-          >
-            {paragraph}
-          </h2>
-        ))}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-start">
+          {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
+            <h2
+              key={pIdx}
+              className="font-cormorant font-normal text-xl sm:text-2xl lg:text-[26px] text-[#111111] leading-[1.45] tracking-normal"
+            >
+              {paragraph}
+            </h2>
+          ))}
+        </div>
       </div>
 
       {/* 4-COLUMN BORDERLESS SHARP-CORNER MASONRY GALLERY (NO SLIDER, NO BORDERS, NO OVERLAYS) */}
