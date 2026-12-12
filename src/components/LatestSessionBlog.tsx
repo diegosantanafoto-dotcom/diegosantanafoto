@@ -93,70 +93,10 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-16 sm:space-y-20">
-      {/* MODERN ASYMMETRIC LIQUID GLASS EDITORIAL HERO */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full apple-glass-panel text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
-              <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_12px_#00B5DA] animate-pulse"></span>
-              <span>{isDe ? session.dateDe : session.dateEn}</span>
-              <span className="text-gray-300">•</span>
-              <span className="text-[#666670] font-semibold">{isDe ? session.locationDe : session.locationEn}</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F0F12] font-outfit tracking-tight leading-[1.06]">
-              {isDe ? session.titleDe : session.titleEn}
-              <span className="block font-editorial-italic font-normal text-2xl sm:text-4xl lg:text-5xl mt-2 bg-gradient-to-r from-[#0099B8] via-[#00B5DA] to-[#00B5DA] bg-clip-text text-transparent">
-                {isDe ? session.subtitleDe : session.subtitleEn}
-              </span>
-            </h1>
-          </div>
-
-          {/* METADATA GLASS CHIPS */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <span className="px-4 py-2 rounded-full apple-glass-panel text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
-              <Camera className="w-3.5 h-3.5 text-[#00B5DA]" />
-              <span>{session.galleryImages.length} {isDe ? 'Aufnahmen in HD' : 'HD Frames'}</span>
-            </span>
-            <span className="px-4 py-2 rounded-full apple-glass-panel text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#00B5DA]" />
-              <span>{isDe ? '7 Fahrzeug- & Model-Sets' : '7 Vehicle & Model Sets'}</span>
-            </span>
-          </div>
-        </div>
-
-        {/* FLOATING APPLE LIQUID GLASS STORY CARD */}
-        <div className="lg:col-span-5 apple-glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div className="space-y-3.5 text-sm font-sans text-[#4A4A55] leading-relaxed">
-            {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
-              <p key={pIdx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="pt-2 flex items-center justify-between border-t border-[#00B5DA]/10">
-            <span className="text-[11px] font-sans uppercase tracking-widest font-bold text-[#00B5DA]">
-              {isDe ? 'Kampagnen-Journal' : 'Campaign Journal'}
-            </span>
-            <button
-              onClick={() =>
-                onOpenBooking(
-                  isDe
-                    ? `Kampagnen-Anfrage (${session.titleDe})`
-                    : `Campaign Inquiry (${session.titleEn})`
-                )
-              }
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white text-[11px] font-bold uppercase tracking-widest neon-blue-glow hover:brightness-110 transition-all cursor-pointer"
-            >
-              {isDe ? 'Produktion buchen' : 'Book Production'}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* WIDESCREEN APPLE LIQUID GLASS HORIZONTAL SLIDESHOW (2800PX RETINA FRAMES) */}
-      <div className="relative z-10 space-y-5">
-        <div className="relative w-full aspect-[3/2] max-h-[80vh] rounded-3xl bg-[#090D16] overflow-hidden neon-blue-glow border border-[#00B5DA]/25 group">
+    <div className="relative space-y-14 sm:space-y-16">
+      {/* WIDESCREEN HORIZONTAL SLIDESHOW FIRST AT TOP — PURE PHOTO WITHOUT ANY OVERLAID TEXT */}
+      <div className="relative z-10 space-y-4">
+        <div className="relative w-full aspect-[3/2] max-h-[82vh] bg-[#0F0F12] overflow-hidden shadow-2xl border border-gray-200 rounded-none group">
           <img
             src={currentSlide.imageUrl}
             alt={isDe ? currentSlide.captionDe : currentSlide.captionEn}
@@ -164,47 +104,31 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
             className="w-full h-full object-cover transition-all duration-700 cursor-zoom-in"
           />
 
-          {/* SPECULAR GLASS RIM SHINE */}
-          <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/25"></div>
-
-          {/* TOP FLOATING LIQUID GLASS HUD */}
-          <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 flex items-center justify-between pointer-events-none">
-            <div className="apple-glass-hud rounded-full px-4 py-2 text-white flex items-center space-x-3 pointer-events-auto">
-              <span className="w-2 h-2 rounded-full bg-[#00B5DA] shadow-[0_0_10px_#00B5DA]"></span>
-              <span className="text-[11px] font-sans font-extrabold uppercase tracking-widest">
-                {String(slideIndex + 1).padStart(2, '0')} / {String(session.slides.length).padStart(2, '0')}
-              </span>
-              <span className="hidden sm:inline text-white/40">|</span>
-              <span className="hidden sm:inline text-[11px] font-sans font-semibold text-white/90 tracking-wide">
-                {isDe ? currentSlide.vehicleLabelDe : currentSlide.vehicleLabelEn}
-              </span>
-            </div>
-
-            <div className="flex items-center space-x-2 pointer-events-auto">
-              <button
-                onClick={() => setIsAutoPlaying((prev) => !prev)}
-                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA]/80 transition-all cursor-pointer"
-                aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
-                title={isAutoPlaying ? 'Pause' : 'Play'}
-              >
-                {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-              </button>
-              <button
-                onClick={() => openSlideInLightbox(currentSlide.imageUrl)}
-                className="p-2.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA]/80 transition-all cursor-pointer"
-                aria-label="Open full view"
-                title={isDe ? 'Vollbild öffnen' : 'Open full screen'}
-              >
-                <Maximize2 className="w-4 h-4" />
-              </button>
-            </div>
+          {/* MINIMAL ICON-ONLY PLAY/PAUSE & FULLSCREEN CONTROLS ON HOVER (NO TEXT OVER PHOTO) */}
+          <div className="absolute top-4 right-4 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <button
+              onClick={() => setIsAutoPlaying((prev) => !prev)}
+              className="p-2.5 apple-glass-hud text-white hover:bg-[#00B5DA]/90 transition-all cursor-pointer rounded-none"
+              aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
+              title={isAutoPlaying ? 'Pause' : 'Play'}
+            >
+              {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            </button>
+            <button
+              onClick={() => openSlideInLightbox(currentSlide.imageUrl)}
+              className="p-2.5 apple-glass-hud text-white hover:bg-[#00B5DA]/90 transition-all cursor-pointer rounded-none"
+              aria-label="Open full view"
+              title={isDe ? 'Vollbild öffnen' : 'Open full screen'}
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* LIQUID GLASS SIDE NAVIGATION ARROWS */}
+          {/* MINIMAL NAVIGATION ARROWS ON SIDES */}
           <button
             onClick={handlePrevSlide}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer rounded-none opacity-80 group-hover:opacity-100"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -212,40 +136,36 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           <button
             onClick={handleNextSlide}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 rounded-full apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer rounded-none opacity-80 group-hover:opacity-100"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
+        </div>
 
-          {/* BOTTOM FLOATING GLASS CAPTION BAR & NEON PROGRESS */}
-          <div className="absolute bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pointer-events-none">
-            <div className="apple-glass-hud rounded-2xl px-5 py-3 text-white max-w-2xl">
-              <p className="text-xs sm:text-sm font-sans font-medium tracking-wide text-white">
-                {isDe ? currentSlide.captionDe : currentSlide.captionEn}
-              </p>
-            </div>
-
-            <div className="apple-glass-hud rounded-full px-3.5 py-2 flex items-center space-x-1.5 pointer-events-auto self-start sm:self-auto">
-              {session.slides.map((s, idx) => (
-                <button
-                  key={s.imageUrl}
-                  onClick={() => {
-                    setIsAutoPlaying(false);
-                    setSlideIndex(idx);
-                  }}
-                  aria-label={`Slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === slideIndex
-                      ? 'w-7 bg-[#00B5DA] shadow-[0_0_10px_#00B5DA]'
-                      : 'w-2 bg-white/40 hover:bg-white/75'
-                  }`}
-                />
-              ))}
-            </div>
+        {/* SLIDE DOTS & THUMBNAIL STRIP CLEANLY BELOW THE BIG PHOTO */}
+        <div className="flex items-center justify-between pt-1">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-widest text-gray-500">
+            {String(slideIndex + 1).padStart(2, '0')} / {String(session.slides.length).padStart(2, '0')}
+          </span>
+          <div className="flex items-center space-x-1.5">
+            {session.slides.map((s, idx) => (
+              <button
+                key={s.imageUrl}
+                onClick={() => {
+                  setIsAutoPlaying(false);
+                  setSlideIndex(idx);
+                }}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                  idx === slideIndex
+                    ? 'w-8 bg-[#00B5DA]'
+                    : 'w-2.5 bg-gray-300 hover:bg-gray-500'
+                }`}
+              />
+            ))}
           </div>
         </div>
 
-        {/* GLASS THUMBNAIL STRIP */}
         <div className="grid grid-cols-7 gap-2 sm:gap-3.5 pt-1">
           {session.slides.map((slide, idx) => (
             <button
@@ -254,9 +174,9 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
                 setIsAutoPlaying(false);
                 setSlideIndex(idx);
               }}
-              className={`aspect-[3/2] rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer ${
+              className={`aspect-[3/2] rounded-none overflow-hidden transition-all duration-300 cursor-pointer ${
                 idx === slideIndex
-                  ? 'ring-2 ring-[#00B5DA] shadow-[0_0_20px_rgba(0,181,218,0.45)] opacity-100 scale-[1.03]'
+                  ? 'ring-2 ring-[#00B5DA] opacity-100 scale-[1.02]'
                   : 'opacity-55 hover:opacity-100 ring-1 ring-gray-200'
               }`}
               aria-label={`Slide ${idx + 1}`}
@@ -268,6 +188,73 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               />
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* EDITORIAL TITLE, METADATA & CAMPAIGN STORY TEXTS BELOW THE SLIDESHOW */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-4 border-t border-gray-100">
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="space-y-4">
+            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-none apple-glass-panel border border-gray-200 text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
+              <span className="w-2 h-2 rounded-full bg-[#00B5DA]"></span>
+              <span>{isDe ? session.dateDe : session.dateEn}</span>
+              <span className="text-gray-300">•</span>
+              <span className="text-[#666670] font-semibold">{isDe ? session.locationDe : session.locationEn}</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F0F12] font-outfit tracking-tight leading-[1.06]">
+              {isDe ? session.titleDe : session.titleEn}
+              <span className="block font-editorial-italic font-normal text-2xl sm:text-4xl lg:text-5xl mt-2 text-[#00B5DA]">
+                {isDe ? session.subtitleDe : session.subtitleEn}
+              </span>
+            </h1>
+
+            <p className="text-xs sm:text-sm font-sans text-[#666670] pt-1">
+              <strong className="text-[#0F0F12] font-semibold">
+                {isDe ? currentSlide.vehicleLabelDe : currentSlide.vehicleLabelEn}
+              </strong>{' '}
+              — {isDe ? currentSlide.captionDe : currentSlide.captionEn}
+            </p>
+          </div>
+
+          {/* METADATA CHIPS */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <span className="px-4 py-2 rounded-none apple-glass-panel border border-gray-200 text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
+              <Camera className="w-3.5 h-3.5 text-[#00B5DA]" />
+              <span>{session.galleryImages.length} {isDe ? 'Aufnahmen in HD' : 'HD Frames'}</span>
+            </span>
+            <span className="px-4 py-2 rounded-none apple-glass-panel border border-gray-200 text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#00B5DA]" />
+              <span>{isDe ? '7 Fahrzeug- & Model-Sets' : '7 Vehicle & Model Sets'}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* STORY CARD BELOW */}
+        <div className="lg:col-span-5 apple-glass-panel border border-gray-200 rounded-none p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div className="space-y-3.5 text-sm font-sans text-[#4A4A55] leading-relaxed">
+            {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
+              <p key={pIdx}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="pt-4 flex items-center justify-between border-t border-gray-200">
+            <span className="text-[11px] font-sans uppercase tracking-widest font-bold text-[#00B5DA]">
+              {isDe ? 'Kampagnen-Journal' : 'Campaign Journal'}
+            </span>
+            <button
+              onClick={() =>
+                onOpenBooking(
+                  isDe
+                    ? `Kampagnen-Anfrage (${session.titleDe})`
+                    : `Campaign Inquiry (${session.titleEn})`
+                )
+              }
+              className="px-5 py-2.5 rounded-none bg-[#0F0F12] hover:bg-[#00B5DA] text-white text-[11px] font-bold uppercase tracking-widest transition-colors cursor-pointer"
+            >
+              {isDe ? 'Produktion buchen' : 'Book Production'}
+            </button>
+          </div>
         </div>
       </div>
 
