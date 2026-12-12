@@ -9,57 +9,55 @@ interface LatestSessionBlogProps {
   onOpenBooking: (type?: string) => void;
 }
 
-type GalleryFilter = 'all' | 'horizontal' | 'vertical';
-
 export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBooking }) => {
   const { lang } = useLanguage();
   const isDe = lang === 'DE';
 
   const session = LATEST_JOURNAL_SESSION;
-  const [slideIndex, setSlideIndex] = useState(0);
+  const items = session.galleryImages;
+
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [galleryFilter, setGalleryFilter] = useState<GalleryFilter>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!isAutoPlaying) return;
     const timer = setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % session.slides.length);
+      setActiveIndex((prev) => (prev + 1) % items.length);
     }, 5200);
     return () => clearInterval(timer);
-  }, [isAutoPlaying, session.slides.length]);
+  }, [isAutoPlaying, items.length]);
 
-  const currentSlide = session.slides[slideIndex];
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null) return;
+      if (e.key === 'ArrowLeft') {
+        setIsAutoPlaying(false);
+        setActiveIndex((prev) => (prev === 0 ? items.length - 1 : prev - 1));
+      } else if (e.key === 'ArrowRight') {
+        setIsAutoPlaying(false);
+        setActiveIndex((prev) => (prev === items.length - 1 ? 0 : prev + 1));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [items.length, lightboxIndex]);
+
+  const currentItem = items[activeIndex];
 
   const handlePrevSlide = () => {
     setIsAutoPlaying(false);
-    setSlideIndex((prev) => (prev === 0 ? session.slides.length - 1 : prev - 1));
+    setActiveIndex((prev) => (prev === 0 ? items.length - 1 : prev - 1));
   };
 
   const handleNextSlide = () => {
     setIsAutoPlaying(false);
-    setSlideIndex((prev) => (prev === session.slides.length - 1 ? 0 : prev + 1));
+    setActiveIndex((prev) => (prev === items.length - 1 ? 0 : prev + 1));
   };
-
-  const horizontalCount = useMemo(
-    () => session.galleryImages.filter((item) => item.isHorizontal).length,
-    [session.galleryImages]
-  );
-  const verticalCount = session.galleryImages.length - horizontalCount;
-
-  const filteredGallery = useMemo(() => {
-    if (galleryFilter === 'horizontal') {
-      return session.galleryImages.filter((item) => item.isHorizontal);
-    }
-    if (galleryFilter === 'vertical') {
-      return session.galleryImages.filter((item) => !item.isHorizontal);
-    }
-    return session.galleryImages;
-  }, [galleryFilter, session.galleryImages]);
 
   const galleryAsPortfolioItems: PortfolioItem[] = useMemo(
     () =>
-      filteredGallery.map((img, idx) => ({
+      items.map((img, idx) => ({
         id: `journal-bolsos-${idx + 1}`,
         title: isDe ? session.titleDe : session.titleEn,
         category: 'marcas',
@@ -69,54 +67,52 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
         location: isDe ? session.locationDe : session.locationEn,
         imageUrl: img.imageUrl,
         aspectRatioClass: img.isHorizontal ? 'aspect-[3/2]' : 'aspect-[2/3]',
-        description: isDe ? session.storyDe[0] : session.storyEn[0],
+        description:
+          (isDe ? img.captionDe : img.captionEn) || (isDe ? session.storyDe[0] : session.storyEn[0]),
         exif: {
           camera: 'Lumix Full Frame',
           lens: '24-70mm f/2.8 · 50mm f/1.4',
           aperture: 'f/2.2',
           shutterSpeed: '1/1000s',
           iso: 'ISO 100',
-          lighting: isDe ? 'Tageslicht & Studio-Reflektor' : 'Natural Light & Reflector'
-        }
+          lighting: isDe ? 'Tageslicht & Studio-Reflektor' : 'Natural Light & Reflector',
+        },
       })),
-    [filteredGallery, isDe, session]
+    [items, isDe, session]
   );
-
-  const openSlideInLightbox = (imgUrl: string) => {
-    setGalleryFilter('all');
-    const idx = session.galleryImages.findIndex((item) => item.imageUrl === imgUrl);
-    if (idx !== -1) {
-      setLightboxIndex(idx);
-    }
-  };
 
   const activeLightboxItem = lightboxIndex !== null ? galleryAsPortfolioItems[lightboxIndex] : null;
 
   return (
-    <div className="relative space-y-14 sm:space-y-16">
-      {/* WIDESCREEN HORIZONTAL SLIDESHOW FIRST AT TOP — PURE PHOTO WITHOUT ANY OVERLAID TEXT */}
-      <div className="relative z-10 space-y-4">
-        <div className="relative w-full aspect-[3/2] max-h-[82vh] bg-[#0F0F12] overflow-hidden shadow-2xl border border-gray-200 rounded-none group">
+    <div className="relative space-y-12 sm:space-y-16">
+      {/* HERO SLIDE FIRST AT TOP — PURE FULL UNCROPPED PHOTOGRAPH (NO FRAME, NO GLOW, NO OVERLAID TEXT) */}
+      <div className="relative z-10 space-y-5">
+        <div className="relative w-full flex items-center justify-center group bg-transparent border-0 shadow-none">
           <img
-            src={currentSlide.imageUrl}
-            alt={isDe ? currentSlide.captionDe : currentSlide.captionEn}
-            onClick={() => openSlideInLightbox(currentSlide.imageUrl)}
-            className="w-full h-full object-cover transition-all duration-700 cursor-zoom-in"
+            src={currentItem.imageUrl}
+            alt={
+              (isDe ? currentItem.captionDe : currentItem.captionEn) ||
+              `${isDe ? session.titleDe : session.titleEn} — ${activeIndex + 1}`
+            }
+            loading="eager"
+            decoding="sync"
+            onClick={() => setLightboxIndex(activeIndex)}
+            className="w-auto h-auto max-w-full max-h-[80vh] mx-auto block rounded-none object-contain cursor-zoom-in select-none transition-opacity duration-300"
           />
 
-          {/* MINIMAL ICON-ONLY PLAY/PAUSE & FULLSCREEN CONTROLS ON HOVER (NO TEXT OVER PHOTO) */}
-          <div className="absolute top-4 right-4 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* MINIMAL HOVER-ONLY ICON CONTROLS (ZERO TEXT ON PHOTO) */}
+          <div className="absolute top-3 right-3 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <button
               onClick={() => setIsAutoPlaying((prev) => !prev)}
-              className="p-2.5 apple-glass-hud text-white hover:bg-[#00B5DA]/90 transition-all cursor-pointer rounded-none"
+              className="p-2.5 bg-black/55 hover:bg-[#00B5DA] text-white transition-colors cursor-pointer rounded-none"
               aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
               title={isAutoPlaying ? 'Pause' : 'Play'}
             >
               {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
             <button
-              onClick={() => openSlideInLightbox(currentSlide.imageUrl)}
-              className="p-2.5 apple-glass-hud text-white hover:bg-[#00B5DA]/90 transition-all cursor-pointer rounded-none"
+              onClick={() => setLightboxIndex(activeIndex)}
+              className="p-2.5 bg-black/55 hover:bg-[#00B5DA] text-white transition-colors cursor-pointer rounded-none"
               aria-label="Open full view"
               title={isDe ? 'Vollbild öffnen' : 'Open full screen'}
             >
@@ -124,11 +120,10 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
             </button>
           </div>
 
-          {/* MINIMAL NAVIGATION ARROWS ON SIDES */}
           <button
             onClick={handlePrevSlide}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer rounded-none opacity-80 group-hover:opacity-100"
+            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-3 bg-black/45 hover:bg-[#00B5DA] text-white transition-colors cursor-pointer rounded-none opacity-75 group-hover:opacity-100"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -136,67 +131,55 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           <button
             onClick={handleNextSlide}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 sm:p-3.5 apple-glass-hud text-white hover:bg-[#00B5DA] hover:scale-105 transition-all cursor-pointer rounded-none opacity-80 group-hover:opacity-100"
+            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-3 bg-black/45 hover:bg-[#00B5DA] text-white transition-colors cursor-pointer rounded-none opacity-75 group-hover:opacity-100"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 
-        {/* SLIDE DOTS & THUMBNAIL STRIP CLEANLY BELOW THE BIG PHOTO */}
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-[11px] font-sans font-bold uppercase tracking-widest text-gray-500">
-            {String(slideIndex + 1).padStart(2, '0')} / {String(session.slides.length).padStart(2, '0')}
+        {/* SLIDE COUNTER BAR BELOW THE PHOTO */}
+        <div className="flex items-center justify-between pt-2 border-b border-gray-100 pb-2 text-[11px] font-sans font-bold uppercase tracking-widest text-gray-500">
+          <span>
+            {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
           </span>
-          <div className="flex items-center space-x-1.5">
-            {session.slides.map((s, idx) => (
-              <button
-                key={s.imageUrl}
-                onClick={() => {
-                  setIsAutoPlaying(false);
-                  setSlideIndex(idx);
-                }}
-                aria-label={`Slide ${idx + 1}`}
-                className={`h-1.5 transition-all duration-300 cursor-pointer ${
-                  idx === slideIndex
-                    ? 'w-8 bg-[#00B5DA]'
-                    : 'w-2.5 bg-gray-300 hover:bg-gray-500'
-                }`}
-              />
-            ))}
-          </div>
+          <span className="text-gray-400">
+            {isDe ? 'Klicke ein kleines Bild für die Vollansicht' : 'Select any small frame to view full size'}
+          </span>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 sm:gap-3.5 pt-1">
-          {session.slides.map((slide, idx) => (
+        {/* ALL SESSION PHOTOS AS SMALL COMPACT UNCROPPED SQUARE-CORNER THUMBNAILS (BEST FIRST, NO BOTTOM MASONRY GALLERY) */}
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+          {items.map((item, idx) => (
             <button
-              key={slide.imageUrl}
+              key={item.imageUrl}
               onClick={() => {
                 setIsAutoPlaying(false);
-                setSlideIndex(idx);
+                setActiveIndex(idx);
               }}
-              className={`aspect-[3/2] rounded-none overflow-hidden transition-all duration-300 cursor-pointer ${
-                idx === slideIndex
-                  ? 'ring-2 ring-[#00B5DA] opacity-100 scale-[1.02]'
-                  : 'opacity-55 hover:opacity-100 ring-1 ring-gray-200'
+              aria-label={`Frame ${idx + 1}`}
+              className={`p-0 border-0 bg-transparent rounded-none overflow-hidden transition-all duration-200 cursor-pointer shrink-0 ${
+                idx === activeIndex
+                  ? 'ring-2 ring-[#00B5DA] opacity-100'
+                  : 'opacity-65 hover:opacity-100'
               }`}
-              aria-label={`Slide ${idx + 1}`}
             >
               <img
-                src={slide.imageUrl}
-                alt={isDe ? slide.captionDe : slide.captionEn}
-                className="w-full h-full object-cover"
+                src={item.imageUrl}
+                alt={`${isDe ? session.titleDe : session.titleEn} — ${idx + 1}`}
+                loading="lazy"
+                className="h-14 sm:h-16 w-auto block rounded-none object-contain"
               />
             </button>
           ))}
         </div>
       </div>
 
-      {/* EDITORIAL TITLE, METADATA & CAMPAIGN STORY TEXTS BELOW THE SLIDESHOW */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-4 border-t border-gray-100">
+      {/* EDITORIAL TITLE, METADATA & TEXTS CLEANLY BELOW (ZERO GALLERY BELOW THIS BLOCK) */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-6 border-t border-gray-200">
         <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-none apple-glass-panel border border-gray-200 text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
-              <span className="w-2 h-2 rounded-full bg-[#00B5DA]"></span>
+              <span className="w-2 h-2 bg-[#00B5DA] rounded-none"></span>
               <span>{isDe ? session.dateDe : session.dateEn}</span>
               <span className="text-gray-300">•</span>
               <span className="text-[#666670] font-semibold">{isDe ? session.locationDe : session.locationEn}</span>
@@ -209,19 +192,17 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm font-sans text-[#666670] pt-1">
-              <strong className="text-[#0F0F12] font-semibold">
-                {isDe ? currentSlide.vehicleLabelDe : currentSlide.vehicleLabelEn}
-              </strong>{' '}
-              — {isDe ? currentSlide.captionDe : currentSlide.captionEn}
-            </p>
+            {(currentItem.captionDe || currentItem.captionEn) && (
+              <p className="text-xs sm:text-sm font-sans text-[#555560] pt-1">
+                {isDe ? currentItem.captionDe : currentItem.captionEn}
+              </p>
+            )}
           </div>
 
-          {/* METADATA CHIPS */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <span className="px-4 py-2 rounded-none apple-glass-panel border border-gray-200 text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
               <Camera className="w-3.5 h-3.5 text-[#00B5DA]" />
-              <span>{session.galleryImages.length} {isDe ? 'Aufnahmen in HD' : 'HD Frames'}</span>
+              <span>{items.length} {isDe ? 'Aufnahmen' : 'Frames'}</span>
             </span>
             <span className="px-4 py-2 rounded-none apple-glass-panel border border-gray-200 text-xs font-sans font-semibold text-[#0F0F12] flex items-center space-x-2">
               <Sparkles className="w-3.5 h-3.5 text-[#00B5DA]" />
@@ -230,7 +211,6 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
           </div>
         </div>
 
-        {/* STORY CARD BELOW */}
         <div className="lg:col-span-5 apple-glass-panel border border-gray-200 rounded-none p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div className="space-y-3.5 text-sm font-sans text-[#4A4A55] leading-relaxed">
             {(isDe ? session.storyDe : session.storyEn).map((paragraph, pIdx) => (
@@ -258,83 +238,7 @@ export const LatestSessionBlog: React.FC<LatestSessionBlogProps> = ({ onOpenBook
         </div>
       </div>
 
-      {/* FULL 129-PHOTO GALLERY SECTION BELOW WITH LIQUID GLASS SEGMENTED FILTER */}
-      <div className="relative z-10 space-y-8 pt-8 border-t border-gray-100">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-1">
-            <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#00B5DA]">
-              {isDe ? 'Komplette Serie in HD' : 'Full High-Res Gallery'}
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F0F12] font-outfit tracking-tight">
-              {isDe
-                ? `Alle ${session.galleryImages.length} Aufnahmen entdecken`
-                : `Explore All ${session.galleryImages.length} Frames`}
-            </h2>
-          </div>
-
-          {/* APPLE LIQUID GLASS SEGMENTED FILTER */}
-          <div className="apple-glass-panel rounded-full p-1.5 inline-flex items-center space-x-1 self-start md:self-auto">
-            <button
-              onClick={() => setGalleryFilter('all')}
-              className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                galleryFilter === 'all'
-                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
-                  : 'text-[#666670] hover:text-[#0F0F12]'
-              }`}
-            >
-              {isDe ? `Alle (${session.galleryImages.length})` : `All (${session.galleryImages.length})`}
-            </button>
-            <button
-              onClick={() => setGalleryFilter('horizontal')}
-              className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                galleryFilter === 'horizontal'
-                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
-                  : 'text-[#666670] hover:text-[#0F0F12]'
-              }`}
-            >
-              {isDe ? `Querformat (${horizontalCount})` : `Horizontal (${horizontalCount})`}
-            </button>
-            <button
-              onClick={() => setGalleryFilter('vertical')}
-              className={`px-4 py-2 rounded-full text-[11px] font-sans font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                galleryFilter === 'vertical'
-                  ? 'bg-gradient-to-r from-[#0099B8] to-[#03B8DF] text-white shadow-[0_4px_16px_rgba(0,181,218,0.35)]'
-                  : 'text-[#666670] hover:text-[#0F0F12]'
-              }`}
-            >
-              {isDe ? `Porträts (${verticalCount})` : `Vertical (${verticalCount})`}
-            </button>
-          </div>
-        </div>
-
-        {/* AIRY HIGH-RES EDITORIAL GALLERY GRID */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5 space-y-5">
-          {filteredGallery.map((img, idx) => (
-            <div
-              key={img.imageUrl}
-              onClick={() => setLightboxIndex(idx)}
-              className="break-inside-avoid group relative rounded-2xl bg-gray-100 overflow-hidden cursor-zoom-in photo-card-hover border border-gray-100"
-            >
-              <img
-                src={img.imageUrl}
-                alt={`${isDe ? session.titleDe : session.titleEn} — ${idx + 1}`}
-                loading="lazy"
-                className="w-full h-auto block transform group-hover:scale-[1.03] transition-transform duration-700"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
-                <span className="apple-glass-hud rounded-full px-3 py-1 text-[10px] font-sans font-bold uppercase tracking-widest text-white">
-                  #{String(idx + 1).padStart(3, '0')}
-                </span>
-                <span className="apple-glass-hud rounded-full p-2 text-white">
-                  <Maximize2 className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* FULLSCREEN LIGHTBOX MODAL FOR ALL 129 PHOTOS */}
+      {/* FULLSCREEN LIGHTBOX WHEN CLICKING HERO PHOTO */}
       {activeLightboxItem && (
         <LightboxModal
           item={activeLightboxItem}

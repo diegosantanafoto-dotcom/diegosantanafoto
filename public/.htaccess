@@ -6,6 +6,9 @@ AddType application/json;charset=UTF-8 .json
 AddType text/plain;charset=UTF-8 .txt
 
 <IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|avif)$">
+    Header set Cache-Control "public, max-age=604800, no-transform"
+  </FilesMatch>
   <FilesMatch "^(index\.html|default\.php)$">
     Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
     Header merge Vary Accept
